@@ -1010,6 +1010,9 @@ textarea::placeholder {
 }
 
 .filter-bar {
+  position: relative;
+  z-index: 2;
+  transform: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1027,6 +1030,49 @@ textarea::placeholder {
   gap: 8px;
   flex-wrap: wrap;
   flex: 1;
+}
+
+.filter-group select.form-control-md {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.dir-filter-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: -4px;
+}
+
+.dir-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--ctl-h-sm);
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dir-filter-chip-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.dir-filter-chip-close:hover {
+  color: var(--text);
 }
 
 /* ── Bilah Proporsi Horizontal (Proportional Track Bars — DESIGN.md §7.2 & §8.0) ── */
@@ -1312,6 +1358,8 @@ th.text-center {
   inset: 0;
   background-color: rgba(15, 18, 20, 0.36);
   display: none;
+  pointer-events: none;
+  visibility: hidden;
   align-items: center;
   justify-content: center;
   z-index: 1000;
@@ -1320,6 +1368,8 @@ th.text-center {
 
 .modal-overlay.active {
   display: flex;
+  pointer-events: auto;
+  visibility: visible;
 }
 
 .modal-box,
@@ -1418,11 +1468,15 @@ th.text-center {
   inset: 0;
   background-color: rgba(15, 18, 20, 0.28);
   display: none;
+  pointer-events: none;
+  visibility: hidden;
   z-index: 950;
 }
 
 .sheet-overlay.active {
   display: block;
+  pointer-events: auto;
+  visibility: visible;
 }
 
 .sheet-panel {

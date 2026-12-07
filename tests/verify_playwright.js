@@ -258,19 +258,39 @@ function buildHtml() {
 
         dir_list: function(params) {
           var self = this;
+          var p = params || {};
           setTimeout(function() {
+            var allItems = [
+              { pegawaiId: 'AWAK-001', nama: 'BAMBANG SUPRIYANTO', nip: '198207152006041002', nipDisplay: '198207152006041002', kelompokJabatan: 'Nakhoda', rumpun: 'DEK', kelasKapal: 'KELAS_I', kategoriKepegawaian: 'PNS', statusPenempatan: 'KAPAL', kapalId: 'KP. Orca 01', durasiKapalTeks: '1 tahun 4 bulan', bstStatus: 'AKTIF', bstExpiry: '2028-05-12', statusAktif: 'AKTIF' },
+              { pegawaiId: 'AWAK-002', nama: 'HENDRO PRASETYO', nip: '198904122014031001', nipDisplay: '198904122014031001', kelompokJabatan: 'KKM', rumpun: 'MESIN', kelasKapal: 'KELAS_I', kategoriKepegawaian: 'PNS', statusPenempatan: 'KAPAL', kapalId: 'KP. Orca 01', durasiKapalTeks: '2 tahun 1 bulan', bstStatus: 'SEGERA_HABIS', bstExpiry: '2026-04-10', statusAktif: 'AKTIF' },
+              { pegawaiId: 'AWAK-003', nama: 'DEDI KURNIAWAN', nip: '199105202019021004', nipDisplay: '199105202019021004', kelompokJabatan: 'Mualim I', rumpun: 'DEK', kelasKapal: 'KELAS_II', kategoriKepegawaian: 'P3K', statusPenempatan: 'KAPAL', kapalId: 'KP. Hiu 01', durasiKapalTeks: '8 bulan', bstStatus: 'AKTIF', bstExpiry: '2029-01-15', statusAktif: 'AKTIF' },
+              { pegawaiId: 'AWAK-004', nama: 'SITI RAHMAWATI', nip: '199508112022032008', nipDisplay: '199508112022032008', kelompokJabatan: 'Juru Mudi', rumpun: 'DEK', kelasKapal: 'KELAS_III', kategoriKepegawaian: 'P3K_PARUH_WAKTU', statusPenempatan: 'KAPAL', kapalId: 'KP. Macan 01', durasiKapalTeks: '4 bulan', bstStatus: 'KEDALUWARSA', bstExpiry: '2025-11-20', statusAktif: 'AKTIF' },
+              { pegawaiId: 'AWAK-005', nama: 'AGUS SETIAWAN', nip: '', nipDisplay: 'NON-ASN / PJLP', kelompokJabatan: 'Juru Masak', rumpun: 'PENUNJANG', kelasKapal: 'KELAS_II', kategoriKepegawaian: 'PJLP', statusPenempatan: 'BELUM_DITEMPATKAN', kapalId: '-', durasiKapalTeks: '-', bstStatus: 'BELUM_TERCATAT', bstExpiry: '', statusAktif: 'AKTIF' }
+            ];
+            var items = allItems.filter(function (it) {
+              if (p.rumpun && it.rumpun !== p.rumpun) return false;
+              if (p.jabatan) {
+                var jf = String(p.jabatan).toUpperCase().split(' ').join('_');
+                var ik = String(it.kelompokJabatan || '').toUpperCase().split(' ').join('_');
+                if (ik !== jf) return false;
+              }
+              if (p.kelasKapal && it.kelasKapal !== p.kelasKapal) return false;
+              if (p.statusAktif && it.statusAktif !== p.statusAktif) return false;
+              return true;
+            });
             self._onSuccess({
               success: true,
               data: {
-                items: [
-                  { pegawaiId: 'AWAK-001', nama: 'BAMBANG SUPRIYANTO', nip: '198207152006041002', nipDisplay: '198207152006041002', kelompokJabatan: 'Nakhoda', rumpun: 'DEK', kelasKapal: 'Kelas I', kategoriKepegawaian: 'PNS', statusPenempatan: 'KAPAL', kapalId: 'KP. Orca 01', durasiKapalTeks: '1 tahun 4 bulan', bstStatus: 'AKTIF', bstExpiry: '2028-05-12', statusAktif: 'AKTIF' },
-                  { pegawaiId: 'AWAK-002', nama: 'HENDRO PRASETYO', nip: '198904122014031001', nipDisplay: '198904122014031001', kelompokJabatan: 'KKM', rumpun: 'MESIN', kelasKapal: 'Kelas I', kategoriKepegawaian: 'PNS', statusPenempatan: 'KAPAL', kapalId: 'KP. Orca 01', durasiKapalTeks: '2 tahun 1 bulan', bstStatus: 'SEGERA_HABIS', bstExpiry: '2026-04-10', statusAktif: 'AKTIF' },
-                  { pegawaiId: 'AWAK-003', nama: 'DEDI KURNIAWAN', nip: '199105202019021004', nipDisplay: '199105202019021004', kelompokJabatan: 'Mualim I', rumpun: 'DEK', kelasKapal: 'Kelas II', kategoriKepegawaian: 'P3K', statusPenempatan: 'KAPAL', kapalId: 'KP. Hiu 01', durasiKapalTeks: '8 bulan', bstStatus: 'AKTIF', bstExpiry: '2029-01-15', statusAktif: 'AKTIF' },
-                  { pegawaiId: 'AWAK-004', nama: 'SITI RAHMAWATI', nip: '199508112022032008', nipDisplay: '199508112022032008', kelompokJabatan: 'Juru Mudi', rumpun: 'DEK', kelasKapal: 'Kelas III', kategoriKepegawaian: 'P3K_PARUH_WAKTU', statusPenempatan: 'KAPAL', kapalId: 'KP. Macan 01', durasiKapalTeks: '4 bulan', bstStatus: 'KEDALUWARSA', bstExpiry: '2025-11-20', statusAktif: 'AKTIF' },
-                  { pegawaiId: 'AWAK-005', nama: 'AGUS SETIAWAN', nip: '', nipDisplay: 'NON-ASN / PJLP', kelompokJabatan: 'Juru Masak', rumpun: 'PENUNJANG', kelasKapal: 'Kelas II', kategoriKepegawaian: 'PJLP', statusPenempatan: 'BELUM_DITEMPATKAN', kapalId: '-', durasiKapalTeks: '-', bstStatus: 'BELUM_TERCATAT', bstExpiry: '', statusAktif: 'AKTIF' }
-                ],
-                total: 5,
+                items: items,
+                total: items.length,
                 stats: { total: 396, dek: 230, mesin: 154, penunjang: 12, onBoard: 378, standby: 18, bstExpired: 14 },
+                availableJabatan: [
+                  { value: 'NAKHODA', label: 'Nakhoda', count: 1 },
+                  { value: 'MUALIM_I', label: 'Mualim I', count: 1 },
+                  { value: 'KKM', label: 'Kepala Kamar Mesin (KKM)', count: 1 },
+                  { value: 'JURU_MUDI', label: 'Juru Mudi', count: 1 },
+                  { value: 'JURU_MASAK', label: 'Juru Masak', count: 1 }
+                ],
                 isPrivileged: true
               }
             });
@@ -1002,12 +1022,28 @@ async function runVisualTests() {
     await page.waitForTimeout(200);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, '03_direktori_desktop.png') });
 
-    // Open Direktori Slide-Over Sheet
+    // Open Direktori Slide-Over Sheet then close and test all dropdown filters (Fase 1 N-1)
     await page.click('#dir-list-tbody tr:first-child button');
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, '03b_direktori_sheet.png') });
     await page.click('#sheet-dir-panel .modal-close');
     await page.waitForTimeout(300);
+
+    await page.selectOption('#dir-filter-jabatan', 'JURU_MUDI');
+    await page.waitForTimeout(200);
+    const jmText = await page.textContent('#dir-list-tbody');
+    if (!jmText || !jmText.includes('SITI RAHMAWATI')) {
+      throw new Error('Filter #dir-filter-jabatan = JURU_MUDI gagal menyaring Juru Mudi');
+    }
+    await page.selectOption('#dir-filter-kelas', 'KELAS_III');
+    await page.selectOption('#dir-filter-status', 'AKTIF');
+    await page.waitForTimeout(200);
+    await page.click('#btn-dir-reset-filter');
+    await page.waitForTimeout(200);
+    const afterResetText = await page.textContent('#dir-list-tbody');
+    if (!afterResetText || !afterResetText.includes('BAMBANG SUPRIYANTO')) {
+      throw new Error('Reset filter direktori gagal memulihkan daftar awak');
+    }
 
     // 4. Kompetensi & BST
     console.log('  [Screen 04] Kompetensi & BST');

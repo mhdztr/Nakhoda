@@ -15,6 +15,9 @@ var DirektoriView = (function () {
   var _currentDetailAwak = null;
   var _skFileData = null;
   var _eventsBound = false;
+  var _loadSeq = 0;
+  var _searchTimer = null;
+  var _availableJabatan = [];
 
   function init() {
     _bindEvents();
@@ -44,9 +47,11 @@ var DirektoriView = (function () {
     var filterDateStart = document.getElementById('dir-filter-date-start');
     var filterDateEnd = document.getElementById('dir-filter-date-end');
     var filterRumpun = document.getElementById('dir-filter-rumpun');
+    var filterJabatan = document.getElementById('dir-filter-jabatan');
     var filterKelas = document.getElementById('dir-filter-kelas');
     var filterPenempatan = document.getElementById('dir-filter-penempatan');
     var filterStatus = document.getElementById('dir-filter-status');
+    var btnResetFilter = document.getElementById('btn-dir-reset-filter');
     var searchInput = document.getElementById('dir-search-input');
     var btnSearch = document.getElementById('btn-dir-search');
     var btnFilterNonaktif = document.getElementById('btn-dir-filter-nonaktif');
@@ -77,16 +82,14 @@ var DirektoriView = (function () {
       };
     }
     if (filterTahun) filterTahun.onchange = function () { load(0); };
-    if (filterDateStart) {
-      filterDateStart.onchange = function () {
-        if (filterDateEnd && filterDateEnd.value) load(0);
-      };
-    }
+    if (filterDateStart) filterDateStart.onchange = function () { load(0); };
     if (filterDateEnd) filterDateEnd.onchange = function () { load(0); };
     if (filterRumpun) filterRumpun.onchange = function () { load(0); };
+    if (filterJabatan) filterJabatan.onchange = function () { load(0); };
     if (filterKelas) filterKelas.onchange = function () { load(0); };
     if (filterPenempatan) filterPenempatan.onchange = function () { load(0); };
     if (filterStatus) filterStatus.onchange = function () { load(0); };
+    if (btnResetFilter) btnResetFilter.onclick = function () { resetFilters(); };
 
     if (fileSkInp) {
       fileSkInp.onchange = function () {
@@ -133,7 +136,16 @@ var DirektoriView = (function () {
     }
     if (searchInput) {
       searchInput.onkeydown = function (e) {
-        if (e.key === 'Enter') load(0);
+        if (e.key === 'Enter') {
+          if (_searchTimer) clearTimeout(_searchTimer);
+          load(0);
+        }
+      };
+      searchInput.oninput = function () {
+        if (_searchTimer) clearTimeout(_searchTimer);
+        _searchTimer = setTimeout(function () {
+          load(0);
+        }, 280);
       };
     }
 
@@ -220,16 +232,113 @@ var DirektoriView = (function () {
     }
   }
 
+  function _populateJabatanFilter(list) {
+    var sel = document.getElementById('dir-filter-jabatan');
+    if (!sel || !Array.isArray(list) || list.length === 0) return;
+    _availableJabatan = list;
+    var prev = sel.value || '';
+    var html = '<option value="">Semua jabatan</option>' + list.map(function (it) {
+      var val = Format.escape(it.value || '');
+      var lbl = Format.escape(it.label || it.value || '');
+      var cnt = Number(it.count) || 0;
+      return '<option value="' + val + '">' + lbl + (cnt > 0 ? ' (' + cnt + ')' : '') + '</option>';
+    }).join('');
+    sel.innerHTML = html;
+    sel.value = prev;
+  }
+
+  function _clearSingleFilter(key) {
+    if (key === 'periode') {
+      var pm = document.getElementById('dir-filter-periode-mode');
+      var ds = document.getElementById('dir-filter-date-start');
+      var de = document.getElementById('dir-filter-date-end');
+      if (pm) pm.value = 'ALL';
+      if (ds) ds.value = '';
+      if (de) de.value = '';
+      _syncPeriodeRangeVisibility();
+    } else if (key === 'perlu') {
+      _perluDilengkapiOnly = false;
+      var btnP = document.getElementById('btn-toggle-perlu');
+      if (btnP) {
+        btnP.textContent = 'Semua personil';
+        btnP.className = 'btn btn-secondary-md';
+      }
+    } else {
+      var el = document.getElementById(key);
+      if (el) el.value = '';
+    }
+    load(0);
+  }
+
+  function _renderActiveFilterChips() {
+    var host = document.getElementById('dir-active-filter-chips');
+    var btnReset = document.getElementById('btn-dir-reset-filter');
+    var chips = [];
+
+    function addSelectChip(elId, prefix) {
+      var el = document.getElementById(elId);
+      if (el && el.value) {
+        var optText = (el.options && el.selectedIndex >= 0) ? el.options[el.selectedIndex].text : el.value;
+        chips.push({ key: elId, label: prefix + ': ' + optText });
+      }
+    }
+
+    var pmEl = document.getElementById('dir-filter-periode-mode');
+    if (pmEl && pmEl.value && pmEl.value !== 'ALL') {
+      var pmText = (pmEl.options && pmEl.selectedIndex >= 0) ? pmEl.options[pmEl.selectedIndex].text : pmEl.value;
+      chips.push({ key: 'periode', label: 'Periode: ' + pmText });
+    }
+    addSelectChip('dir-filter-rumpun', 'Rumpun');
+    addSelectChip('dir-filter-jabatan', 'Jabatan');
+    addSelectChip('dir-filter-kelas', 'Kelas');
+    addSelectChip('dir-filter-penempatan', 'Penempatan');
+    addSelectChip('dir-filter-status', 'Status');
+
+    var qEl = document.getElementById('dir-search-input');
+    if (qEl && qEl.value.trim()) {
+      chips.push({ key: 'dir-search-input', label: 'Cari: "' + qEl.value.trim() + '"' });
+    }
+    if (_perluDilengkapiOnly) {
+      chips.push({ key: 'perlu', label: 'Perlu dilengkapi BST / NIP' });
+    }
+
+    if (btnReset) {
+      btnReset.classList.toggle('hidden', chips.length === 0);
+    }
+    if (!host) return;
+    if (chips.length === 0) {
+      host.classList.add('hidden');
+      host.innerHTML = '';
+      return;
+    }
+
+    host.classList.remove('hidden');
+    host.innerHTML = chips.map(function (c) {
+      return '<span class="dir-filter-chip">' +
+        '<span>' + Format.escape(c.label) + '</span>' +
+        '<button type="button" class="dir-filter-chip-close" data-filter-key="' + Format.escape(c.key) + '" aria-label="Hapus filter ' + Format.escape(c.label) + '">&times;</button>' +
+      '</span>';
+    }).join('');
+
+    host.querySelectorAll('.dir-filter-chip-close').forEach(function (btn) {
+      btn.onclick = function () {
+        _clearSingleFilter(btn.getAttribute('data-filter-key'));
+      };
+    });
+  }
+
   function load(offset) {
     var token = AuthApp.getToken();
     if (!token) return;
 
+    var seq = ++_loadSeq;
     _offset = offset || 0;
     var periodeMode = (document.getElementById('dir-filter-periode-mode') || {}).value || 'ALL';
     var tahun = (document.getElementById('dir-filter-tahun') || {}).value || new Date().getFullYear();
     var startDate = (document.getElementById('dir-filter-date-start') || {}).value || '';
     var endDate = (document.getElementById('dir-filter-date-end') || {}).value || '';
     var rumpun = (document.getElementById('dir-filter-rumpun') || {}).value || '';
+    var jabatan = (document.getElementById('dir-filter-jabatan') || {}).value || '';
     var kelas = (document.getElementById('dir-filter-kelas') || {}).value || '';
     var statusPenempatan = (document.getElementById('dir-filter-penempatan') || {}).value || '';
     var statusAktif = (document.getElementById('dir-filter-status') || {}).value || '';
@@ -245,17 +354,24 @@ var DirektoriView = (function () {
       startDate: startDate,
       endDate: endDate,
       rumpun: rumpun,
+      jabatan: jabatan,
       kelasKapal: kelas,
       statusPenempatan: statusPenempatan,
       statusAktif: statusAktif,
       search: search,
       perluDilengkapi: _perluDilengkapiOnly,
+      includeMeta: !_availableJabatan.length,
       limit: _limit,
       offset: _offset
     })
       .then(function (res) {
+        if (seq !== _loadSeq) return;
         _total = res.total || 0;
 
+        if (Array.isArray(res.availableJabatan) && res.availableJabatan.length > 0) {
+          _populateJabatanFilter(res.availableJabatan);
+        }
+        _renderActiveFilterChips();
         _renderSikapAlerts(res.sikapAlerts || null);
 
         // 1. Update KPI Stat Cards
@@ -294,6 +410,7 @@ var DirektoriView = (function () {
         if (btnNext) btnNext.disabled = (_offset + _limit) >= _total;
       })
       .catch(function (err) {
+        if (seq !== _loadSeq) return;
         var msg = (err && err.message) ? err.message : 'Gagal memuat direktori awak.';
         Toast.error('Gagal memuat direktori awak: ' + msg);
         var tbody = document.getElementById('dir-list-tbody');
@@ -348,7 +465,11 @@ var DirektoriView = (function () {
   }
 
   function resetFilters() {
-    ['dir-filter-rumpun', 'dir-filter-kelas', 'dir-filter-penempatan', 'dir-filter-status', 'dir-search-input'].forEach(function (id) {
+    [
+      'dir-filter-date-start', 'dir-filter-date-end',
+      'dir-filter-rumpun', 'dir-filter-jabatan', 'dir-filter-kelas',
+      'dir-filter-penempatan', 'dir-filter-status', 'dir-search-input'
+    ].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.value = '';
     });
@@ -356,8 +477,12 @@ var DirektoriView = (function () {
     if (pm) pm.value = 'ALL';
     _perluDilengkapiOnly = false;
     var btnPerlu = document.getElementById('btn-toggle-perlu');
-    if (btnPerlu) btnPerlu.textContent = 'Semua personil';
+    if (btnPerlu) {
+      btnPerlu.textContent = 'Semua personil';
+      btnPerlu.className = 'btn btn-secondary-md';
+    }
     _syncPeriodeRangeVisibility();
+    _renderActiveFilterChips();
     load(0);
   }
 

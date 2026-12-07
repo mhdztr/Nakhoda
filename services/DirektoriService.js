@@ -496,6 +496,102 @@ function dir_computeRekapJabatan() {
   return result;
 }
 
+function _normalizeJabatanTokenStrict(raw) {
+  var t = String(raw || '').toUpperCase().trim();
+  if (!t) return '';
+  if (/NAHKODA|NAKHODA/.test(t)) return 'NAKHODA';
+  if (/MUALIM[_\s]*(III|3)\b/.test(t)) return 'MUALIM_III';
+  if (/MUALIM[_\s]*(II|2)\b/.test(t)) return 'MUALIM_II';
+  if (/MUALIM[_\s]*(I|1)\b/.test(t) || /\bMUALIM\b/.test(t)) return 'MUALIM_I';
+  if (/KEPALA[_\s]*KAMAR[_\s]*MESIN|\bKKM\b/.test(t)) return 'KKM';
+  if (/MASINIS[_\s]*(III|3)\b/.test(t)) return 'MASINIS_III';
+  if (/MASINIS[_\s]*(II|2)\b/.test(t)) return 'MASINIS_II';
+  if (/MASINIS[_\s]*(I|1)\b/.test(t) || /\bMASINIS\b/.test(t)) return 'MASINIS_I';
+  if (/MARKONIS|RADIO/.test(t)) return 'MARKONIS';
+  if (/\bSERANG\b/.test(t)) return 'SERANG';
+  if (/JURU[_\s]*MUDI|JURU[_\s]*MUDY/.test(t)) return 'JURU_MUDI';
+  if (/JURU[_\s]*MINYAK|OILER/.test(t)) return 'JURU_MINYAK';
+  if (/JURU[_\s]*MASAK|KOKI|STEWARD|\bCOOK\b/.test(t)) return 'JURU_MASAK';
+  if (/\bKELASI\b/.test(t)) return 'KELASI';
+  return '';
+}
+
+var _JABATAN_DISPLAY_LABELS = {
+  NAKHODA: 'Nakhoda',
+  MUALIM_I: 'Mualim I',
+  MUALIM_II: 'Mualim II',
+  MUALIM_III: 'Mualim III',
+  KKM: 'Kepala Kamar Mesin (KKM)',
+  MASINIS_I: 'Masinis I',
+  MASINIS_II: 'Masinis II',
+  MASINIS_III: 'Masinis III',
+  MARKONIS: 'Markonis',
+  SERANG: 'Serang',
+  JURU_MUDI: 'Juru Mudi',
+  JURU_MINYAK: 'Juru Minyak',
+  JURU_MASAK: 'Juru Masak',
+  KELASI: 'Kelasi'
+};
+
+function _matchJabatanFilter(filterVal, kelJab, jabLengkap) {
+  var f = String(filterVal || '').trim();
+  if (!f) return true;
+  var fUp = f.toUpperCase();
+  var kStr = String(kelJab || '').trim();
+  var jStr = String(jabLengkap || '').trim();
+  if (kStr.toUpperCase() === fUp || jStr.toUpperCase() === fUp) return true;
+
+  var normF = _normalizeJabatanTokenStrict(f);
+  var normItem = _normalizeJabatanTokenStrict(kStr || jStr);
+  if (normF && normItem) {
+    return normF === normItem;
+  }
+  return false;
+}
+
+function _buildAvailableJabatan(enriched) {
+  var counts = {};
+  var extraLabels = {};
+  (enriched || []).forEach(function (it) {
+    var raw = String(it.kelompokJabatan || it.jabatanLengkap || '').trim();
+    if (!raw) return;
+    var tok = _normalizeJabatanTokenStrict(raw);
+    if (tok) {
+      counts[tok] = (counts[tok] || 0) + 1;
+    } else {
+      var up = raw.toUpperCase();
+      counts[up] = (counts[up] || 0) + 1;
+      if (!extraLabels[up]) extraLabels[up] = raw;
+    }
+  });
+
+  var out = [];
+  var seen = {};
+  var stdTokens = (typeof POS_SIJIL_TOKENS !== 'undefined' && Array.isArray(POS_SIJIL_TOKENS))
+    ? POS_SIJIL_TOKENS
+    : Object.keys(_JABATAN_DISPLAY_LABELS);
+
+  stdTokens.forEach(function (tok) {
+    seen[tok] = true;
+    out.push({
+      value: tok,
+      label: _JABATAN_DISPLAY_LABELS[tok] || tok,
+      count: counts[tok] || 0
+    });
+  });
+
+  Object.keys(extraLabels).sort().forEach(function (k) {
+    if (seen[k]) return;
+    out.push({
+      value: k,
+      label: extraLabels[k],
+      count: counts[k] || 0
+    });
+  });
+
+  return out;
+}
+
 function dir_list(params) {
   try {
     var p = params || {};
@@ -514,6 +610,7 @@ function dir_list(params) {
     var computed = _buildAwakComputedMaps();
 
     var rumpunFilter = String(p.rumpun || '').toUpperCase().trim();
+    var jabatanFilter = String(p.jabatan || '').trim();
     var kelasFilter = p.kelasKapal ? normalizeKelasKapal(p.kelasKapal, '') : '';
     var kategoriFilter = p.kategoriKepegawaian ? normalizeAknKategori(p.kategoriKepegawaian) : '';
     var statusFilter = String(p.statusAktif || '').toUpperCase().trim();
@@ -601,6 +698,7 @@ function dir_list(params) {
 
     var filtered = enriched.filter(function (it) {
       if (rumpunFilter && it.rumpun !== rumpunFilter) return false;
+      if (jabatanFilter && !_matchJabatanFilter(jabatanFilter, it.kelompokJabatan, it.jabatanLengkap)) return false;
       if (kelasFilter && it.kelasKapal !== kelasFilter) return false;
       if (kategoriFilter && it.kategoriKepegawaian !== kategoriFilter) return false;
       if (statusFilter && it.statusAktif.toUpperCase() !== statusFilter) return false;
@@ -670,6 +768,17 @@ function dir_list(params) {
           perluDilengkapi: countPerlu
         },
         sikapAlerts: _getCurrentSikapAlerts(rows),
+        availableJabatan: _buildAvailableJabatan(enriched),
+        appliedFilters: {
+          periodeMode: p.periodeMode || 'ALL',
+          rumpun: rumpunFilter,
+          jabatan: jabatanFilter,
+          kelasKapal: kelasFilter,
+          statusPenempatan: penempatanFilter,
+          statusAktif: statusFilter,
+          search: searchStr,
+          perluDilengkapi: filterPerluDilengkapi
+        },
         userRole: session.role,
         isPrivileged: isPrivileged
       }

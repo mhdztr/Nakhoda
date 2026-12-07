@@ -85,6 +85,14 @@ var Modal = (function () {
     document.body.style.overflow = '';
   }
 
+  function closeAll() {
+    var activeModals = document.querySelectorAll('.modal-overlay.active');
+    Array.prototype.forEach.call(activeModals, function (m) {
+      m.classList.remove('active');
+    });
+    document.body.style.overflow = '';
+  }
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       var activeModals = document.querySelectorAll('.modal-overlay.active');
@@ -126,6 +134,7 @@ var Modal = (function () {
   return {
     open: open,
     close: close,
+    closeAll: closeAll,
     confirm: confirm
   };
 })();
@@ -152,6 +161,18 @@ var Sheet = (function () {
     document.body.style.overflow = '';
   }
 
+  function closeAll() {
+    var activeSheets = document.querySelectorAll('.sheet-overlay.active');
+    Array.prototype.forEach.call(activeSheets, function (s) {
+      s.classList.remove('active');
+    });
+    var openPanels = document.querySelectorAll('.sheet-panel:not(.hidden)');
+    Array.prototype.forEach.call(openPanels, function (p) {
+      p.classList.add('hidden');
+    });
+    document.body.style.overflow = '';
+  }
+
   function confirm(opts) {
     var o = opts || {};
     var titleEl = document.getElementById('confirm-modal-title');
@@ -175,6 +196,7 @@ var Sheet = (function () {
   return {
     open: open,
     close: close,
+    closeAll: closeAll,
     confirm: confirm
   };
 })();
@@ -1150,8 +1172,10 @@ var Router = (function () {
     var lblEl = document.getElementById('mobile-route-label');
     if (lblEl) lblEl.textContent = routeLabels[cleanRoute] || 'Nakhoda';
 
-    // Tutup mobile nav jika terbuka
+    // Tutup mobile nav dan overlay modal/sheet yang mungkin masih terbuka
     ShellUI.closeMobileNav();
+    Modal.closeAll();
+    Sheet.closeAll();
 
     // Sembunyikan seluruh view yang ada di dalam #outlet-content
     var allViews = document.querySelectorAll('#outlet-content > .app-view, #outlet-content > .view-panel');
