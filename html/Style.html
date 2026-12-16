@@ -2676,10 +2676,267 @@ th.text-center {
   animation: loaderSpin 0.75s linear infinite;
 }
 
-/* ── Mode Cetak A4 Resmi ── */
+#nd-print-root {
+  display: none;
+}
+
+/* Format Naskah Dinas Resmi Permen KP 13/2025 (Pratinjau & Cetak) */
+.nd-doc {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000000;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+.nd-kop {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  text-align: center;
+  margin: -4mm -6mm 0 -6mm;
+  width: calc(100% + 12mm);
+}
+.nd-kop.is-centered {
+  justify-content: center;
+  margin: 0;
+  width: 100%;
+}
+.nd-kop-logo-wrap {
+  flex: 0 0 40mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nd-kop-logo {
+  height: 36mm;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+.nd-kop-text {
+  flex: 1 1 auto;
+  text-align: center;
+  color: #000000;
+}
+.nd-kop-l1 {
+  font-size: 14pt;
+  font-weight: 700;
+  color: #0000FF;
+  line-height: 1.1;
+}
+.nd-kop-l2 {
+  font-size: 16pt;
+  font-weight: 400;
+  color: #0000FF;
+  line-height: 1.1;
+}
+.nd-kop-addr {
+  font-size: 10pt;
+  font-weight: 400;
+  color: #000000;
+  margin-top: 2px;
+  line-height: 1.18;
+}
+.nd-kop-link {
+  color: #0000FF;
+  text-decoration: underline;
+}
+.nd-kop-rule {
+  border-top: 4pt solid #000000;
+  border-bottom: 1pt solid #000000;
+  height: 2px;
+  margin: 5px -6mm 8mm -6mm;
+  width: calc(100% + 12mm);
+}
+.nd-kop.is-centered + .nd-kop-rule {
+  margin: 5px 0 8mm 0;
+  width: 100%;
+}
+.nd-doc-head {
+  text-align: center;
+  margin-bottom: 5mm;
+}
+.nd-doc-title {
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.nd-doc-subtitle {
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.nd-doc-num {
+  font-size: 12pt;
+  margin-top: 1.5mm;
+}
+.nd-meta-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12pt;
+  line-height: 1.45;
+}
+.nd-meta-tbl td {
+  padding: 0.8mm 0;
+  vertical-align: top;
+  border: none;
+}
+.nd-mk { width: 26mm; }
+.nd-mc { width: 4mm; text-align: center; }
+.nd-meta-rule {
+  border-bottom: 1pt solid #000000;
+  margin: 3.5mm 0 5mm;
+}
+.nd-para {
+  margin: 0 0 3.5mm;
+  font-size: 12pt;
+  text-align: justify;
+  line-height: 1.5;
+}
+.nd-para.nd-indent { text-indent: 12.5mm; }
+.nd-sec-hd {
+  font-size: 12pt;
+  font-weight: 700;
+  margin: 5mm 0 2.5mm;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.nd-subtbl-title {
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 3.5mm 0 1.5mm;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.nd-ol {
+  margin: 0 0 4mm 7mm;
+  padding: 0;
+  font-size: 12pt;
+}
+.nd-ol li {
+  margin-bottom: 2mm;
+  text-align: justify;
+  line-height: 1.5;
+}
+.nd-tbl {
+  table-layout: fixed;
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5pt;
+  line-height: 1.3;
+  margin: 2mm 0 4mm;
+}
+.nd-tbl th, .nd-tbl td {
+  border: 0.7pt solid #000000;
+  padding: 1.4mm 1.8mm;
+  vertical-align: top;
+  color: #000000;
+  overflow-wrap: break-word;
+}
+.nd-tbl.is-portrait-multi {
+  font-size: 9.5pt;
+  line-height: 1.28;
+}
+.nd-tbl.is-portrait-multi th, .nd-tbl.is-portrait-multi td {
+  padding: 1.3mm 1.4mm;
+}
+.nd-tbl th {
+  background: #EAEAEA;
+  font-weight: 700;
+  text-align: left;
+}
+.nd-tbl thead { display: table-header-group; }
+.nd-tbl tr { break-inside: avoid; page-break-inside: avoid; }
+.nd-col-no { text-align: center !important; white-space: nowrap; }
+.nd-num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.nd-center { text-align: center !important; }
+.nd-total-row td { background: #F3F3F3; font-weight: 700; }
+.nd-closing-wrap { break-inside: avoid; page-break-inside: avoid; margin-top: 4mm; }
+.nd-ttd-box {
+  width: 85mm;
+  margin-top: 5mm;
+  margin-left: auto;
+  font-size: 12pt;
+  line-height: 1.45;
+  text-align: left;
+}
+.nd-ttd-an-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12pt;
+  line-height: 1.3;
+}
+.nd-ttd-an-tbl td {
+  padding: 0;
+  border: none;
+  vertical-align: top;
+  text-align: left;
+}
+.nd-ttd-an-col { width: 11mm; }
+.nd-ttd-indent { padding-left: 11mm; }
+.nd-ttd-place { margin-bottom: 1.5mm; }
+.nd-ttd-space { height: 22mm; }
+.nd-ttd-tte {
+  height: 22mm;
+  display: flex;
+  align-items: center;
+  font-family: 'Courier New', monospace;
+  font-size: 10.5pt;
+  color: #222222;
+}
+.nd-ttd-nip { font-size: 11pt; }
+.nd-tembusan { margin-top: 5mm; font-size: 12pt; line-height: 1.35; }
+.nd-tembusan-ol { margin: 1mm 0 0 6mm; padding: 0; }
+
+/* ── Mode Cetak A4 Resmi (Permen KP 13/2025) ── */
 @media print {
-  body {
+  @page {
+    size: 210mm 297mm;
+    margin: 20mm 20mm 25mm 30mm;
+    @bottom-left {
+      content: "Dokumen Internal \2014  Direktorat Pengendalian Operasi Armada, Ditjen PSDKP";
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.5pt;
+      color: #444444;
+    }
+    @bottom-right {
+      content: "Halaman " counter(page) " dari " counter(pages);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.5pt;
+      color: #444444;
+    }
+  }
+  @page nd-f4 {
+    size: 215mm 330mm;
+    margin: 20mm 20mm 25mm 30mm;
+  }
+  html, body.nd-printing {
     background: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.nd-printing > *:not(#nd-print-root) {
+    display: none !important;
+  }
+  body.nd-printing #nd-print-root {
+    display: block !important;
+    width: 100% !important;
+    color: #000000 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+  }
+  body.nd-printing .nd-doc.is-f4 {
+    page: nd-f4;
+  }
+  body.nd-printing .nd-tbl th {
+    background: #EAEAEA !important;
+  }
+  body.nd-printing .nd-total-row td {
+    background: #F3F3F3 !important;
   }
   #app-sidebar,
   #mobile-topbar,
@@ -2688,17 +2945,9 @@ th.text-center {
   .filter-bar,
   #global-top-loader,
   #global-loading-pill,
-  #toaster {
+  #toaster,
+  .modal-overlay {
     display: none !important;
-  }
-  #app-main {
-    padding: 0 !important;
-    max-width: 100% !important;
-  }
-  .print-paper {
-    border: none !important;
-    padding: 0 !important;
-    max-width: 100% !important;
   }
 }
 </style>
