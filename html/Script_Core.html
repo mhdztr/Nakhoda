@@ -140,7 +140,7 @@ var Modal = (function () {
 })();
 
 // ===========================================================================
-// 3. SLIDE-OVER SHEET CONTROLLER (DESIGN.md §6.3 — 480px)
+// 3. DETAIL POP-UP MODAL CONTROLLER (Centered Modal — DESIGN.md v2 §5.2)
 // ===========================================================================
 var Sheet = (function () {
   'use strict';
@@ -148,17 +148,25 @@ var Sheet = (function () {
   function open(panelId, overlayId) {
     var p = document.getElementById(panelId);
     var o = overlayId ? document.getElementById(overlayId) : null;
-    if (p) p.classList.remove('hidden');
     if (o) o.classList.add('active');
+    if (p) {
+      p.classList.remove('hidden');
+      p.classList.add('active');
+    }
     document.body.style.overflow = 'hidden';
   }
 
   function close(panelId, overlayId) {
     var p = document.getElementById(panelId);
     var o = overlayId ? document.getElementById(overlayId) : null;
-    if (p) p.classList.add('hidden');
+    if (p) {
+      p.classList.remove('active');
+      p.classList.add('hidden');
+    }
     if (o) o.classList.remove('active');
-    document.body.style.overflow = '';
+    if (!document.querySelector('.modal-overlay.active') && !document.querySelector('.sheet-overlay.active')) {
+      document.body.style.overflow = '';
+    }
   }
 
   function closeAll() {
@@ -168,9 +176,12 @@ var Sheet = (function () {
     });
     var openPanels = document.querySelectorAll('.sheet-panel:not(.hidden)');
     Array.prototype.forEach.call(openPanels, function (p) {
+      p.classList.remove('active');
       p.classList.add('hidden');
     });
-    document.body.style.overflow = '';
+    if (!document.querySelector('.modal-overlay.active')) {
+      document.body.style.overflow = '';
+    }
   }
 
   function confirm(opts) {
@@ -315,7 +326,7 @@ var GlobalLoader = (function () {
   var LABEL_MAP = {
     'ringkasan_': 'Memuat Ringkasan...',
     'akn_': 'Memuat Komposisi AKN...',
-    'dir_syncSikap': 'Sync data SIKAP...',
+    'dir_syncSikap': 'Menyinkronkan data SIKAP...',
     'dir_': 'Memuat Direktori Awak...',
     'kom_saveSertifikat': 'Menyimpan sertifikat...',
     'kom_': 'Memuat Kompetensi...',
@@ -323,8 +334,8 @@ var GlobalLoader = (function () {
     'sijil_uploadSuratTugas': 'Mengunggah Surat Tugas...',
     'sijil_': 'Memuat Papan Sijil...',
     'keg_': 'Memuat Log Kegiatan...',
-    'lap_': 'Memuat Executive Report...',
-    'admin_': 'Memuat User & Audit Log...',
+    'lap_': 'Memuat Laporan Pimpinan...',
+    'admin_': 'Memuat Pengguna & Aktivitas...',
     'auth_': 'Memeriksa sesi...'
   };
 
@@ -427,7 +438,7 @@ function _markViewSynced(funcName) {
   var now = new Date();
   var h = now.getHours();
   var m = now.getMinutes();
-  el.textContent = 'Updated ' + (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
+  el.textContent = 'Diperbarui ' + (h < 10 ? '0' + h : h) + '.' + (m < 10 ? '0' + m : m);
 }
 
 function rpc(funcName, params) {

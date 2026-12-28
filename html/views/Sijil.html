@@ -1,15 +1,16 @@
-<!-- html/views/Sijil.html — Sub-Modul E: Penugasan Kapal & Matriks Papan Sijil 2D Safe Manning (DESIGN.md §8.1) -->
+<!-- html/views/Sijil.html — Sub-Modul E: Penugasan Kapal & Matriks Papan Sijil 2D -->
 <div id="view-sijil" class="app-view hidden">
-  
-  <!-- Baris Judul & Temuan Data (DESIGN.md §5.1) -->
+
+  <!-- Baris Judul & Aksi Utama -->
   <div class="page-header">
     <div class="page-title-group">
-      <h1 class="page-title">Papan Sijil &amp; Safe Manning Armada</h1>
+      <h1 class="page-title">Papan Sijil &amp; Kelaikan Armada</h1>
+      <p class="page-subtitle" id="sijil-finding-sub">Pemetaan keterisian formasi awak di setiap kapal pengawas terhadap standar kebutuhan minimum.</p>
     </div>
     <div class="page-actions">
       <button type="button" id="btn-sijil-refresh" class="btn btn-secondary-md">
         <svg viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-        <span>Refresh</span>
+        <span>Muat ulang</span>
       </button>
       <button type="button" id="btn-sijil-quick-assign" class="btn btn-primary-md">
         <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -19,46 +20,66 @@
   </div>
 
   <!-- Peringatan Konflik Awak Nonaktif SIKAP yang Masih Onboard -->
-  <div id="sijil-sikap-conflict-banner" class="card hidden" style="padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-color:var(--control);">
+  <div id="sijil-sikap-conflict-banner" class="card hidden" style="padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-color:#F5B5B2; background-color:var(--pill-negative-bg);">
     <div style="display:flex; align-items:flex-start; gap:10px; min-width:0; flex:1;">
       <span class="pill pill-negative">Konflik Sijil SIKAP</span>
       <div style="min-width:0;">
-        <div id="sijil-conflict-title" style="font-size:13px; font-weight:600; color:var(--text);">Awak nonaktif/keluar SIKAP masih tercatat aktif di kapal</div>
-        <div id="sijil-conflict-desc" style="font-size:12px; color:var(--muted); margin-top:2px;"></div>
+        <div id="sijil-conflict-title" style="font-size:13.5px; font-weight:600; color:var(--text);">Awak nonaktif/keluar SIKAP masih tercatat aktif di kapal</div>
+        <div id="sijil-conflict-desc" style="font-size:12.5px; color:var(--ink-secondary); margin-top:2px;"></div>
       </div>
     </div>
     <div id="sijil-conflict-actions" style="display:flex; align-items:center; gap:6px; flex-shrink:0;"></div>
   </div>
 
-  <!-- Strip KPI Satu Kontainer (DESIGN.md §5.3) -->
+  <!-- 4 Kartu KPI Terpisah -->
   <div class="kpi-container">
     <div class="kpi-col">
-      <div class="kpi-label">Total kapal pengawas armada</div>
-      <div class="kpi-value-lead mono tnum" id="metric-sijil-total-kapal">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Total kapal pengawas armada</div>
+        <span class="kpi-icon-dot is-accent" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value-lead tnum" id="metric-sijil-total-kapal">--</div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Siap laik operasi</div>
-      <div class="kpi-value mono tnum" id="metric-sijil-laik" style="color:var(--positive);">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Siap laik operasi</div>
+        <span class="kpi-icon-dot is-positive" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="metric-sijil-laik" style="color:var(--positive);">--</div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Kapal kurang awak</div>
-      <div class="kpi-value mono tnum" id="metric-sijil-kurang" style="color:var(--negative);">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Kapal kurang awak</div>
+        <span class="kpi-icon-dot is-negative" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="metric-sijil-kurang" style="color:var(--negative);">--</div>
       <div class="kpi-delta" id="metric-sijil-kurang-sub" style="color:var(--negative);"></div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Total kursi kosong</div>
-      <div class="kpi-value mono tnum" id="metric-sijil-defisit-kursi">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Total kursi kosong</div>
+        <span class="kpi-icon-dot is-warning" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="metric-sijil-defisit-kursi">--</div>
       <div class="kpi-delta" id="metric-sijil-awak-laut-sub"></div>
     </div>
   </div>
 
-  <!-- Bilah Saring Kelas & Status (DESIGN.md §5.2) -->
+  <!-- Bilah Saring Kelas & Status -->
   <div class="filter-bar">
     <div class="filter-group">
-      <select id="sijil-filter-kelas" class="form-control-md" style="width:170px;" aria-label="Filter kelas kapal pengawas">
+      <select id="sijil-filter-kelas" class="form-control-md" style="width:176px;" aria-label="Filter kelas kapal pengawas">
         <option value="">Semua kelas kapal</option>
         <option value="KELAS_I">Kelas I (&gt; 60m)</option>
         <option value="KELAS_II">Kelas II (40 &ndash; 60m)</option>
@@ -71,29 +92,32 @@
         <option value="LAIK_OPERASI">Siap laik operasi</option>
         <option value="KURANG_AWAK">Kurang awak</option>
       </select>
-      <input type="search" id="sijil-search-input" class="form-control-md" placeholder="Cari kapal" style="width:240px;" aria-label="Cari nama kapal atau pangkalan">
+      <input type="search" id="sijil-search-input" class="form-control-md" placeholder="Cari nama kapal atau pangkalan..." style="width:260px;" aria-label="Cari nama kapal atau pangkalan">
       <button type="button" id="btn-sijil-search" class="btn btn-secondary-md">Cari</button>
     </div>
     <div>
-      <span id="sijil-total-matched" class="mono" style="font-size:12px; color:var(--muted);">0 kapal</span>
+      <span id="sijil-total-matched" class="badge badge-neutral tnum">0 kapal</span>
     </div>
   </div>
 
-  <!-- ── MATRIKS 2D PAPAN SIJIL ARMADA (ELEMEN TANDA TANGAN — DESIGN.md §8.1) ── -->
+  <!-- ── MATRIKS 2D PAPAN SIJIL ARMADA ── -->
   <div class="card card-flush">
     <div class="card-header">
-      <h2 class="card-title">Matriks deviasi formasi safe manning per kapal</h2>
-      <div style="display:flex; align-items:center; gap:10px 12px; flex-wrap:wrap; font-size:11px; color:var(--muted);">
-        <div style="display:flex; align-items:center; gap:4px;">
-          <span class="sijil-cell sijil-cell-ok mono">0</span>
+      <div>
+        <h2 class="card-title">Matriks formasi awak per kapal pengawas</h2>
+        <div class="card-subtitle">Klik baris kapal mana pun untuk membuka pop-up daftar awak &amp; Surat Tugas</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; font-size:12px; color:var(--muted);">
+        <div style="display:flex; align-items:center; gap:5px;">
+          <span class="sijil-cell sijil-cell-ok tnum">0</span>
           <span>Sesuai standar</span>
         </div>
-        <div style="display:flex; align-items:center; gap:4px;">
-          <span class="sijil-cell sijil-cell-warn mono">-1</span>
-          <span>Kurang 1 kursi</span>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <span class="sijil-cell sijil-cell-warn tnum">-1</span>
+          <span>Kurang 1</span>
         </div>
-        <div style="display:flex; align-items:center; gap:4px;">
-          <span class="sijil-cell sijil-cell-crit mono">&le;-2</span>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <span class="sijil-cell sijil-cell-crit tnum">&le;-2</span>
           <span>Kurang &ge;2 (Kritis)</span>
         </div>
       </div>
@@ -113,11 +137,11 @@
     </div>
 
     <div class="table-wrap">
-      <table class="table sijil-matrix" style="font-size:12px;">
+      <table class="table sijil-matrix" style="font-size:12.5px;">
         <thead>
           <tr>
-            <th style="min-width:180px;">Kapal pengawas</th>
-            <th style="min-width:130px;">Pangkalan UPT</th>
+            <th style="min-width:185px;">Kapal pengawas</th>
+            <th style="min-width:135px;">Pangkalan UPT</th>
             <th class="text-center" style="width:48px;" title="Nahkoda">NKH</th>
             <th class="text-center" style="width:48px;" title="Mualim I - III">MLM</th>
             <th class="text-center" style="width:48px;" title="Kepala Kamar Mesin">KKM</th>
@@ -128,9 +152,9 @@
             <th class="text-center" style="width:48px;" title="Kelasi">KLS</th>
             <th class="text-center" style="width:48px;" title="Juru Minyak (Oiler)">JMY</th>
             <th class="text-center" style="width:48px;" title="Juru Masak (Koki)">JMK</th>
-            <th class="text-right" style="width:80px;">Terisi / Min</th>
-            <th class="text-right" style="width:70px;">Defisit</th>
-            <th class="text-center" style="width:110px;">Status</th>
+            <th class="text-right" style="width:82px;">Terisi / Min</th>
+            <th class="text-right" style="width:68px;">Defisit</th>
+            <th class="text-center" style="width:120px;">Status</th>
           </tr>
         </thead>
         <tbody id="sijil-2d-matrix-tbody">
@@ -142,72 +166,74 @@
     </div>
   </div>
 
-  <!-- ── LEMBAR SAMPING (SLIDE-OVER SHEET 480PX — DESIGN.md §6.3 & §8.1) ── -->
+  <!-- ── POP-UP MODAL TENGAH 2-KOLOM: RINCIAN PAPAN SIJIL KAPAL (DESIGN.md v2 §5.2) ── -->
   <div id="sheet-sijil-overlay" class="sheet-overlay" onclick="Sheet.close('sheet-sijil-panel', 'sheet-sijil-overlay')"></div>
-  <aside id="sheet-sijil-panel" class="sheet-panel hidden">
+  <div id="sheet-sijil-panel" class="sheet-panel sheet-panel-wide hidden" role="dialog" aria-modal="true" aria-labelledby="sheet-sijil-nama-kapal">
     <div class="sheet-header">
-      <div>
-        <div style="font-size:12px; font-weight:500; color:var(--muted);">Papan sijil kapal</div>
-        <h2 id="sheet-sijil-nama-kapal" style="font-size:18px; font-weight:600; color:var(--text); margin-top:2px;">-</h2>
-      </div>
-      <button type="button" class="modal-close" aria-label="Tutup panel kapal" onclick="Sheet.close('sheet-sijil-panel', 'sheet-sijil-overlay')">&times;</button>
-    </div>
-
-    <div class="sheet-body">
-      <!-- Info Ringkas Kapal -->
-      <div style="padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--rule);">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="min-width:0; flex:1;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
           <span class="badge badge-neutral" id="sheet-sijil-badge-kelas">Kelas II</span>
           <div id="sheet-sijil-status-badge" class="pill pill-positive">Laik operasi</div>
         </div>
-        <div style="font-size:12px; color:var(--muted); margin-top:8px;">
-          Pangkalan: <span id="sheet-sijil-pangkalan" style="color:var(--text); font-weight:500;">-</span>
-        </div>
-        <div style="margin-top:10px;">
-          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
-            <span>Keterisian formasi sijil</span>
-            <strong id="sheet-sijil-ratio-text" class="mono">0 / 0 (0%)</strong>
-          </div>
-          <div class="track-bar">
-            <div class="track-fill" id="sheet-sijil-ratio-bar" style="width:0%;"></div>
-          </div>
+        <h2 id="sheet-sijil-nama-kapal" style="font-size:20px; font-weight:700; color:var(--text); margin:0; line-height:1.25;">-</h2>
+        <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">
+          Pangkalan UPT: <strong id="sheet-sijil-pangkalan" style="color:var(--text); font-weight:600;">-</strong>
         </div>
       </div>
+      <button type="button" class="modal-close" aria-label="Tutup pop-up kapal" onclick="Sheet.close('sheet-sijil-panel', 'sheet-sijil-overlay')">&times;</button>
+    </div>
 
-      <!-- Tombol Aksi Tempatkan Awak -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span style="font-size:13px; font-weight:600; color:var(--text);">Awak bertugas aktif</span>
-        <button type="button" id="btn-sheet-add-awak" class="btn btn-secondary-sm">+ Tempatkan awak</button>
+    <div class="sheet-body">
+      <!-- Ringkasan Keterisian Formasi -->
+      <div style="background-color:var(--surface-subtle); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-bottom:8px;">
+          <span style="font-weight:600; color:var(--ink-secondary);">Keterisian formasi sijil kapal</span>
+          <strong id="sheet-sijil-ratio-text" class="tnum" style="color:var(--text);">0 / 0 (0%)</strong>
+        </div>
+        <div class="track-bar">
+          <div class="track-fill" id="sheet-sijil-ratio-bar" style="width:0%;"></div>
+        </div>
       </div>
 
-      <!-- Daftar Awak Aktif Naik Kapal -->
-      <div id="sheet-sijil-awak-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:20px;">
-        <div style="padding:18px; text-align:center; color:var(--muted); font-size:12px;">Belum ada awak bertugas di kapal ini.</div>
-      </div>
+      <!-- Tata Letak 2 Kolom Lega: Kiri Awak Aktif, Kanan Standar Minimum -->
+      <div class="popup-2col-split">
+        <!-- Kolom Kiri: Awak Bertugas Aktif -->
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:14px; font-weight:700; color:var(--text);">Awak bertugas aktif</span>
+            <button type="button" id="btn-sheet-add-awak" class="btn btn-primary-sm">+ Tempatkan awak</button>
+          </div>
+          <div id="sheet-sijil-awak-list" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="padding:18px; text-align:center; color:var(--muted); font-size:12px;">Belum ada awak bertugas di kapal ini.</div>
+          </div>
+        </div>
 
-      <!-- Kebutuhan Formasi Safe Manning Kepmen KP -->
-      <div style="font-size:13px; font-weight:600; color:var(--text); margin-bottom:8px;">Standar kebutuhan minimum (Safe Manning)</div>
-      <div class="table-wrap">
-        <table class="table" style="font-size:12px;">
-          <thead>
-            <tr>
-              <th>Posisi sijil</th>
-              <th class="text-right" style="width:80px;">Min</th>
-              <th class="text-right" style="width:80px;">Terisi</th>
-              <th class="text-center" style="width:90px;">Status</th>
-            </tr>
-          </thead>
-          <tbody id="sheet-sijil-manning-tbody">
-            <tr><td colspan="4" style="text-align:center; padding:16px; color:var(--muted);">Memuat standar manning...</td></tr>
-          </tbody>
-        </table>
+        <!-- Kolom Kanan: Standar Kebutuhan Minimum -->
+        <div>
+          <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:12px;">Standar kebutuhan minimum</div>
+          <div class="table-wrap">
+            <table class="table" style="font-size:12.5px;">
+              <thead>
+                <tr>
+                  <th>Posisi sijil</th>
+                  <th class="text-right" style="width:54px;">Min</th>
+                  <th class="text-right" style="width:58px;">Terisi</th>
+                  <th class="text-center" style="width:94px;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="sheet-sijil-manning-tbody">
+                <tr><td colspan="4" style="text-align:center; padding:16px; color:var(--muted);">Memuat standar manning...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="sheet-footer">
       <button type="button" class="btn btn-secondary-md" onclick="Sheet.close('sheet-sijil-panel', 'sheet-sijil-overlay')">Tutup</button>
     </div>
-  </aside>
+  </div>
 
 </div>
 
@@ -235,19 +261,17 @@
             <option value="">-- Pilih Awak Kapal --</option>
           </select>
 
-          <!-- Input Pencarian Combobox -->
           <div id="assign-crew-search-wrap" class="combobox-wrap">
             <input type="text" id="assign-crew-search-input" class="form-control-md" placeholder="Cari nama, NIP, atau jabatan awak (396+ personil)..." autocomplete="off">
             <div id="assign-crew-dropdown" class="combobox-dropdown hidden"></div>
           </div>
 
-          <!-- Kartu Awak Terpilih -->
           <div id="assign-crew-selected-card" class="selected-crew-box hidden">
             <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-              <div id="assign-crew-avatar" class="avatar-sm" style="border-radius:3px; flex-shrink:0;">--</div>
+              <div id="assign-crew-avatar" class="avatar-sm" style="flex-shrink:0;">--</div>
               <div style="min-width:0; flex:1;">
                 <div id="assign-crew-name" class="cell-primary" style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
-                <div id="assign-crew-meta" class="cell-sub" style="font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
+                <div id="assign-crew-meta" class="cell-sub" style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
               </div>
             </div>
             <button type="button" id="btn-change-crew" class="btn btn-secondary-sm" style="flex-shrink:0;">Ganti</button>
@@ -278,7 +302,7 @@
           </div>
           <div class="form-group">
             <label class="form-label" for="assign-input-tgl-naik">Tanggal naik kapal (pilih ikon kalender)</label>
-            <input type="date" id="assign-input-tgl-naik" class="form-control-md mono" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;" required>
+            <input type="date" id="assign-input-tgl-naik" class="form-control-md" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;" required>
           </div>
         </div>
 
@@ -293,13 +317,13 @@
             <span>Surat Perintah Tugas (SPT) / Surat Tugas</span>
             <span style="font-size:11px; color:var(--muted); font-weight:normal;">Lampiran berkas</span>
           </label>
-          
+
           <div class="upload-dropzone" id="assign-spt-dropzone">
             <input type="file" id="assign-spt-file" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
             <div id="assign-spt-prompt" class="dropzone-prompt">
-              <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--muted)" fill="none" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <div style="font-size:12px; font-weight:500; color:var(--text); margin-top:4px;">Klik untuk upload file Surat Tugas</div>
-              <div style="font-size:11px; color:var(--muted);">Format PDF, JPG, PNG (Maks 15 MB)</div>
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--accent)" fill="none" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <div style="font-size:12.5px; font-weight:600; color:var(--text); margin-top:4px;">Klik untuk unggah file Surat Tugas</div>
+              <div style="font-size:11.5px; color:var(--muted);">Format PDF, JPG, PNG (Maks 15 MB)</div>
             </div>
             <div id="assign-spt-selected" class="dropzone-selected hidden">
               <div style="display:flex; align-items:center; gap:8px; min-width:0;">
@@ -314,8 +338,8 @@
           </div>
 
           <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
-            <span style="font-size:11px; color:var(--muted); flex-shrink:0;">Atau link Google Drive:</span>
-            <input type="url" id="assign-spt-drive-url" class="form-control-md" placeholder="https://drive.google.com/file/d/..." style="font-size:11px; flex:1; min-width:0;">
+            <span style="font-size:11.5px; color:var(--muted); flex-shrink:0;">Atau tautan Google Drive:</span>
+            <input type="url" id="assign-spt-drive-url" class="form-control-md" placeholder="https://drive.google.com/file/d/..." style="font-size:12px; flex:1; min-width:0;">
           </div>
         </div>
       </div>
@@ -327,13 +351,13 @@
   </div>
 </div>
 
-<!-- ── MODAL UNGGAH SURAT TUGAS AWAK (DARI LEMBAR SAMPING KAPAL) ── -->
+<!-- ── MODAL UNGGAH SURAT TUGAS AWAK ── -->
 <div id="modal-sijil-upload-spt" class="modal-overlay">
   <div class="modal-box">
     <div class="modal-header">
       <div>
-        <div class="modal-title">Upload Surat Perintah Tugas (SPT)</div>
-        <div id="upload-spt-target-info" style="font-size:11px; color:var(--muted); margin-top:2px;">Memuat info personil...</div>
+        <div class="modal-title">Unggah Surat Perintah Tugas (SPT)</div>
+        <div id="upload-spt-target-info" style="font-size:12px; color:var(--muted); margin-top:2px;">Memuat info personil...</div>
       </div>
       <button type="button" class="modal-close" aria-label="Tutup modal" onclick="Modal.close('modal-sijil-upload-spt')">&times;</button>
     </div>
@@ -345,9 +369,9 @@
           <div class="upload-dropzone" id="quick-spt-dropzone">
             <input type="file" id="quick-spt-file" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
             <div id="quick-spt-prompt" class="dropzone-prompt">
-              <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--muted)" fill="none" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <div style="font-size:12px; font-weight:500; color:var(--text); margin-top:4px;">Klik untuk upload file Surat Tugas</div>
-              <div style="font-size:11px; color:var(--muted);">Format PDF, JPG, PNG (Maks 15 MB)</div>
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--accent)" fill="none" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <div style="font-size:12.5px; font-weight:600; color:var(--text); margin-top:4px;">Klik untuk unggah file Surat Tugas</div>
+              <div style="font-size:11.5px; color:var(--muted);">Format PDF, JPG, PNG (Maks 15 MB)</div>
             </div>
             <div id="quick-spt-selected" class="dropzone-selected hidden">
               <div style="display:flex; align-items:center; gap:8px; min-width:0;">
@@ -362,14 +386,14 @@
           </div>
 
           <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
-            <span style="font-size:11px; color:var(--muted); flex-shrink:0;">Atau link Google Drive:</span>
-            <input type="url" id="quick-spt-drive-url" class="form-control-md" placeholder="https://drive.google.com/file/d/..." style="font-size:11px; flex:1; min-width:0;">
+            <span style="font-size:11.5px; color:var(--muted); flex-shrink:0;">Atau tautan Google Drive:</span>
+            <input type="url" id="quick-spt-drive-url" class="form-control-md" placeholder="https://drive.google.com/file/d/..." style="font-size:12px; flex:1; min-width:0;">
           </div>
         </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary-md" onclick="Modal.close('modal-sijil-upload-spt')">Batal</button>
-        <button type="submit" id="btn-submit-quick-spt" class="btn btn-primary-md">Upload surat tugas</button>
+        <button type="submit" id="btn-submit-quick-spt" class="btn btn-primary-md">Unggah surat tugas</button>
       </div>
     </form>
   </div>

@@ -1,19 +1,20 @@
 <!-- html/views/Direktori.html — Sub-Modul C: Direktori 396+ Awak Kapal Armada PSDKP -->
 <div id="view-direktori" class="app-view hidden">
-  
-  <!-- Baris Judul Layar & Temuan Data (DESIGN.md §5.1) -->
+
+  <!-- Baris Judul Layar & Aksi Utama -->
   <div class="page-header">
     <div class="page-title-group">
       <h1 class="page-title">Direktori Awak Kapal Armada</h1>
+      <p class="page-subtitle" id="dir-finding-sub">Buku induk operasional awak kapal pengawas Dit. POA &amp; AKP Pusat yang diperbantukan di UPT.</p>
     </div>
     <div class="page-actions">
-      <button type="button" id="btn-sync-sikap" class="btn btn-secondary-md" title="Sync data master aparatur dari sistem SIKAP Ditjen PSDKP">
+      <button type="button" id="btn-sync-sikap" class="btn btn-secondary-md" title="Sinkronkan data master aparatur dari sistem SIKAP Ditjen PSDKP">
         <svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-        <span>Sync SIKAP</span>
+        <span>Sinkron SIKAP</span>
       </button>
       <button type="button" id="btn-batch-assign" class="btn btn-secondary-md hidden">
         <span>Ubah kategori massal</span>
-        <span class="badge badge-accent mono" id="selected-count-badge">0</span>
+        <span class="badge badge-accent tnum" id="selected-count-badge">0</span>
       </button>
       <button type="button" id="btn-tambah-awak" class="btn btn-primary-md">
         <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -22,13 +23,13 @@
     </div>
   </div>
 
-  <!-- Peringatan Sinkronisasi SIKAP (Keluar / Dihapus / Masih Terdaftar di Kapal) -->
-  <div id="dir-sikap-alert-banner" class="card hidden" style="padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-color:var(--control);">
+  <!-- Peringatan Sinkronisasi SIKAP -->
+  <div id="dir-sikap-alert-banner" class="card hidden" style="padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-color:var(--accent-border); background-color:var(--accent-soft);">
     <div style="display:flex; align-items:flex-start; gap:10px; min-width:0; flex:1;">
       <span class="pill pill-warning" id="dir-sikap-alert-pill">Perhatian SIKAP</span>
       <div style="min-width:0;">
-        <div id="dir-sikap-alert-title" style="font-size:13px; font-weight:600; color:var(--text);">Perubahan status personil terdeteksi pada sinkronisasi SIKAP</div>
-        <div id="dir-sikap-alert-desc" style="font-size:12px; color:var(--muted); margin-top:2px;"></div>
+        <div id="dir-sikap-alert-title" style="font-size:13.5px; font-weight:600; color:var(--text);">Perubahan status personil terdeteksi pada sinkronisasi SIKAP</div>
+        <div id="dir-sikap-alert-desc" style="font-size:12.5px; color:var(--ink-secondary); margin-top:2px;"></div>
       </div>
     </div>
     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
@@ -37,36 +38,70 @@
     </div>
   </div>
 
-  <!-- Strip KPI Satu Kontainer (DESIGN.md §5.3) -->
+  <!-- 4 Kartu KPI Terpisah -->
   <div class="kpi-container">
     <div class="kpi-col">
-      <div class="kpi-label">Total personil terdaftar</div>
-      <div class="kpi-value-lead mono tnum" id="stat-total-awak">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Total personil terdaftar</div>
+        <span class="kpi-icon-dot is-accent" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value-lead tnum" id="stat-total-awak">--</div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Awak rumpun dek</div>
-      <div class="kpi-value mono tnum" id="stat-dek-awak" style="color:var(--accent);">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Awak rumpun dek</div>
+        <span class="kpi-icon-dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="stat-dek-awak" style="color:var(--accent-ink);">--</div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Awak rumpun mesin</div>
-      <div class="kpi-value mono tnum" id="stat-mesin-awak">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Awak rumpun mesin</div>
+        <span class="kpi-icon-dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="stat-mesin-awak">--</div>
     </div>
 
-    <div class="kpi-col" style="cursor:pointer;" id="card-filter-perlu" title="Saring personil yang belum lengkap BST atau NIP">
-      <div class="kpi-label">Perlu verifikasi</div>
-      <div class="kpi-value mono tnum" id="stat-perlu-awak" style="color:var(--warning);">--</div>
+    <div class="kpi-col kpi-clickable" id="card-filter-perlu" title="Saring personil yang belum lengkap BST atau NIP">
+      <div class="kpi-head">
+        <div class="kpi-label">Perlu verifikasi data</div>
+        <span class="kpi-icon-dot is-warning" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="stat-perlu-awak" style="color:var(--warning);">--</div>
       <div class="kpi-delta">
-        <span style="color:var(--warning); font-size:11px;">Sertifikat BST / NIP &rarr;</span>
+        <span style="color:var(--warning); font-weight:600; font-size:12px;">Klik untuk saring BST / NIP &rarr;</span>
       </div>
     </div>
   </div>
 
-  <!-- Bilah Filter & Pencarian MD (DESIGN.md §5.2) -->
-  <div class="filter-bar" style="flex-wrap:wrap; gap:8px;">
-    <div class="filter-group" style="flex-wrap:wrap;">
-      <select id="dir-filter-periode-mode" class="form-control-md" style="width:165px;" aria-label="Filter periode penempatan">
+  <!-- Bilah Pencarian & Filter Rapi 2 Tingkat -->
+  <div class="filter-bar filter-bar-stacked">
+    <!-- Baris 1: Pencarian Utama + Tombol Tindak Cepat + Jumlah Cocok -->
+    <div class="filter-row-top">
+      <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:260px;">
+        <input type="search" id="dir-search-input" class="form-control-md" placeholder="Cari nama personil, NIP, kapal, atau jabatan..." style="flex:1; max-width:380px;" aria-label="Cari nama personil, NIP, kapal, atau jabatan">
+        <button type="button" id="btn-dir-search" class="btn btn-secondary-md">Cari</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="btn-toggle-perlu" class="btn btn-secondary-md">Semua personil</button>
+        <button type="button" id="btn-dir-reset-filter" class="btn btn-secondary-md hidden">Reset filter</button>
+        <span id="dir-total-matched" class="badge badge-neutral tnum">0 personil</span>
+      </div>
+    </div>
+
+    <!-- Baris 2: Dropdown Filter Terstruktur -->
+    <div class="filter-group" style="padding-top:10px; border-top:1px solid var(--rule);">
+      <select id="dir-filter-periode-mode" class="form-control-md" style="width:160px;" aria-label="Filter periode penempatan">
         <option value="ALL">Semua periode</option>
         <option value="TW1">TW I (Jan - Mar)</option>
         <option value="TW2">TW II (Apr - Jun)</option>
@@ -82,64 +117,57 @@
         <option value="2027">2027</option>
       </select>
       <div id="dir-filter-range-wrap" class="hidden" style="display:flex; align-items:center; gap:6px;">
-        <input type="date" id="dir-filter-date-start" class="form-control-md mono" style="width:140px;" aria-label="Tanggal mulai dari kalender">
+        <input type="date" id="dir-filter-date-start" class="form-control-md" style="width:140px;" aria-label="Tanggal mulai dari kalender">
         <span style="font-size:12px; color:var(--muted);">s.d.</span>
-        <input type="date" id="dir-filter-date-end" class="form-control-md mono" style="width:140px;" aria-label="Tanggal selesai dari kalender">
+        <input type="date" id="dir-filter-date-end" class="form-control-md" style="width:140px;" aria-label="Tanggal selesai dari kalender">
       </div>
       <select id="dir-filter-rumpun" class="form-control-md" style="width:145px;" aria-label="Filter rumpun personil">
         <option value="">Semua rumpun</option>
-        <option value="DEK">Rumpun dek</option>
-        <option value="MESIN">Rumpun mesin</option>
+        <option value="DEK">Rumpun Dek</option>
+        <option value="MESIN">Rumpun Mesin</option>
         <option value="PENUNJANG">Penunjang (Koki)</option>
       </select>
       <select id="dir-filter-jabatan" class="form-control-md" style="width:165px;" aria-label="Filter jabatan awak kapal">
         <option value="">Semua jabatan</option>
       </select>
-      <select id="dir-filter-kelas" class="form-control-md" style="width:155px;" aria-label="Filter kelas kapal">
-        <option value="">Semua kelas kapal</option>
+      <select id="dir-filter-kelas" class="form-control-md" style="width:148px;" aria-label="Filter kelas kapal">
+        <option value="">Semua kelas</option>
         <option value="KELAS_I">Kelas I</option>
         <option value="KELAS_II">Kelas II</option>
         <option value="KELAS_III">Kelas III</option>
         <option value="KELAS_IV">Kelas IV</option>
         <option value="KELAS_V">Kelas V</option>
       </select>
-      <select id="dir-filter-penempatan" class="form-control-md" style="width:170px;" aria-label="Filter status penempatan">
+      <select id="dir-filter-penempatan" class="form-control-md" style="width:168px;" aria-label="Filter status penempatan">
         <option value="">Semua penempatan</option>
         <option value="PUSAT_POA">Dit. POA Pusat</option>
         <option value="DIPERBANTUKAN_UPT">Diperbantukan di UPT</option>
       </select>
-      <select id="dir-filter-status" class="form-control-md" style="width:145px;" aria-label="Filter status aktif personil">
+      <select id="dir-filter-status" class="form-control-md" style="width:140px;" aria-label="Filter status aktif personil">
         <option value="">Semua status</option>
         <option value="AKTIF">Aktif</option>
         <option value="NONAKTIF">Nonaktif / Keluar</option>
       </select>
-      <input type="search" id="dir-search-input" class="form-control-md" placeholder="Cari nama, NIP, kapal, jabatan..." style="width:230px;" aria-label="Cari nama personil, NIP, kapal, atau jabatan">
-      <button type="button" id="btn-dir-search" class="btn btn-secondary-md">Cari</button>
-    </div>
-    <div style="display:flex; align-items:center; gap:8px;">
-      <button type="button" id="btn-toggle-perlu" class="btn btn-secondary-md">Semua personil</button>
-      <button type="button" id="btn-dir-reset-filter" class="btn btn-secondary-md hidden">Reset filter</button>
-      <span id="dir-total-matched" class="mono" style="font-size:12px; color:var(--muted);">0 personil</span>
     </div>
   </div>
   <div id="dir-active-filter-chips" class="dir-filter-chips hidden" aria-label="Filter aktif"></div>
 
-  <!-- Tabel Data Direktori (Tanpa Zebra — DESIGN.md §5.5) -->
+  <!-- Tabel Data Direktori -->
   <div class="card card-flush">
     <div class="table-wrap">
       <table class="table table-mobile-cards">
         <thead>
           <tr>
-            <th style="width:36px; text-align:center;">
+            <th style="width:38px; text-align:center;">
               <input type="checkbox" id="check-select-all" title="Pilih semua" aria-label="Pilih semua baris personil">
             </th>
-            <th style="min-width:220px;">Personil awak kapal</th>
+            <th style="min-width:230px;">Personil awak kapal</th>
             <th>Jabatan &amp; kelas</th>
-            <th style="width:95px;">Rumpun</th>
-            <th style="width:130px;">Kategori</th>
-            <th style="min-width:175px;">Penempatan &amp; durasi</th>
-            <th style="width:135px;">Sertifikat BST</th>
-            <th style="width:80px; text-align:center;">Aksi</th>
+            <th style="width:100px;">Rumpun</th>
+            <th style="width:140px;">Kategori</th>
+            <th style="min-width:180px;">Penempatan &amp; durasi</th>
+            <th style="width:140px;">Sertifikat BST</th>
+            <th style="width:92px; text-align:center;">Aksi</th>
           </tr>
         </thead>
         <tbody id="dir-list-tbody">
@@ -151,10 +179,10 @@
     </div>
 
     <!-- Paginasi Tabel -->
-    <div style="padding:12px 18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--muted);">
+    <div style="padding:14px 20px; border-top:1px solid var(--rule); background-color:var(--surface-subtle); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--muted);">
       <div>
-        <div id="dir-page-info" class="mono">Menampilkan 0 dari 0 data</div>
-        <div style="font-size:11px; color:var(--muted); margin-top:2px;">Centang baris awak untuk membuka aksi ubah kategori massal.</div>
+        <div id="dir-page-info" class="tnum" style="font-weight:600; color:var(--text);">Menampilkan 0 dari 0 data</div>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Klik baris personil untuk melihat pop-up rincian lengkap, atau centang untuk ubah kategori massal.</div>
       </div>
       <div style="display:flex; gap:6px;">
         <button type="button" id="btn-dir-prev" class="btn btn-secondary-sm" disabled>&larr; Sebelumnya</button>
@@ -163,106 +191,107 @@
     </div>
   </div>
 
-  <!-- ── LEMBAR SAMPING (SLIDE-OVER SHEET 480PX — DESIGN.md §6.3) ── -->
+  <!-- ── POP-UP MODAL TENGAH: RINCIAN PROFIL PERSONIL (DESIGN.md v2 §5.2) ── -->
   <div id="sheet-dir-overlay" class="sheet-overlay" onclick="Sheet.close('sheet-dir-panel', 'sheet-dir-overlay')"></div>
-  <aside id="sheet-dir-panel" class="sheet-panel hidden">
+  <div id="sheet-dir-panel" class="sheet-panel hidden" role="dialog" aria-modal="true" aria-labelledby="sheet-dir-nama">
     <div class="sheet-header">
-      <h2 id="sheet-dir-nama" style="font-size:18px; font-weight:600; color:var(--text); margin:0;">-</h2>
-      <button type="button" class="modal-close" aria-label="Tutup panel detail" onclick="Sheet.close('sheet-dir-panel', 'sheet-dir-overlay')">&times;</button>
+      <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+        <div id="sheet-dir-avatar" class="avatar-lg">--</div>
+        <div style="min-width:0;">
+          <h2 id="sheet-dir-nama" style="font-size:18px; font-weight:700; color:var(--text); margin:0; line-height:1.25;">-</h2>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <span id="sheet-dir-nip-display" class="mono" style="font-size:12px; color:var(--muted);">-</span>
+            <span style="color:var(--control);">&middot;</span>
+            <span id="sheet-dir-id-display" class="mono" style="font-size:12px; color:var(--muted);">-</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+            <span id="sheet-dir-badge-rumpun" class="badge badge-accent">Dek</span>
+            <span id="sheet-dir-badge-kelas" class="badge badge-neutral">Kelas I</span>
+            <span id="sheet-dir-badge-status" class="pill pill-positive">Aktif</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="modal-close" aria-label="Tutup pop-up rincian" onclick="Sheet.close('sheet-dir-panel', 'sheet-dir-overlay')">&times;</button>
     </div>
 
-    <!-- Tab Garis Bawah Lembar Samping -->
-    <div class="tab-strip" style="padding:0 20px; background-color:var(--ground);">
-      <button type="button" class="tab-btn active" id="tab-dir-btn-profil" onclick="DirektoriView.switchSheetTab('profil')">Profil lengkap</button>
-      <button type="button" class="tab-btn" id="tab-dir-btn-sertifikat" onclick="DirektoriView.switchSheetTab('sertifikat')">Sertifikat (&amp; STCW-F)</button>
-      <button type="button" class="tab-btn" id="tab-dir-btn-penugasan" onclick="DirektoriView.switchSheetTab('penugasan')">Riwayat penugasan</button>
+    <!-- Tab Pill Navigasi di Dalam Pop-Up -->
+    <div class="sheet-tabs-bar">
+      <div class="tab-strip">
+        <button type="button" class="tab-btn active" id="tab-dir-btn-profil" onclick="DirektoriView.switchSheetTab('profil')">Profil lengkap</button>
+        <button type="button" class="tab-btn" id="tab-dir-btn-sertifikat" onclick="DirektoriView.switchSheetTab('sertifikat')">Sertifikat &amp; STCW-F</button>
+        <button type="button" class="tab-btn" id="tab-dir-btn-penugasan" onclick="DirektoriView.switchSheetTab('penugasan')">Riwayat penugasan</button>
+      </div>
     </div>
 
     <div class="sheet-body">
       <!-- Tab 1: Profil -->
       <div id="sheet-tab-profil">
-        <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--rule);">
-          <div id="sheet-dir-avatar" class="avatar-lg">--</div>
-          <div>
-            <div id="sheet-dir-nip-display" class="mono" style="font-size:13px; font-weight:500; color:var(--text);">-</div>
-            <div id="sheet-dir-id-display" class="mono" style="font-size:11px; color:var(--muted); margin-top:2px;">-</div>
-            <div style="display:flex; gap:6px; margin-top:6px;">
-              <span id="sheet-dir-badge-rumpun" class="badge badge-accent">Dek</span>
-              <span id="sheet-dir-badge-kelas" class="badge badge-neutral">Kelas I</span>
-              <span id="sheet-dir-badge-status" class="pill pill-positive">Aktif</span>
-            </div>
+        <div class="popup-info-grid">
+          <div class="popup-info-tile">
+            <div class="popup-info-label">Kelompok jabatan</div>
+            <div id="sheet-dir-jabatan" class="popup-info-value">-</div>
           </div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:12px; font-size:13px;">
-          <div>
-            <div style="font-size:11px; color:var(--muted);">Kelompok jabatan</div>
-            <div id="sheet-dir-jabatan" style="font-weight:500; color:var(--text); margin-top:2px;">-</div>
+          <div class="popup-info-tile">
+            <div class="popup-info-label">Kategori kepegawaian</div>
+            <div id="sheet-dir-kategori" class="popup-info-value">-</div>
           </div>
-          <div class="form-grid-2">
-            <div>
-              <div style="font-size:11px; color:var(--muted);">Kategori kepegawaian</div>
-              <div id="sheet-dir-kategori" class="mono" style="font-weight:500; color:var(--text); margin-top:2px;">-</div>
-            </div>
-            <div>
-              <div style="font-size:11px; color:var(--muted);">Sertifikat dasar BST</div>
-              <div id="sheet-dir-bst" style="margin-top:2px;">-</div>
-            </div>
+          <div class="popup-info-tile">
+            <div class="popup-info-label">Sertifikat dasar BST</div>
+            <div id="sheet-dir-bst" style="margin-top:2px;">-</div>
           </div>
-          <div class="form-grid-2">
-            <div>
-              <div style="font-size:11px; color:var(--muted);">Penempatan kapal</div>
-              <div id="sheet-dir-kapal" style="font-weight:500; color:var(--text); margin-top:2px;">-</div>
-            </div>
-            <div>
-              <div style="font-size:11px; color:var(--muted);">Durasi di kapal saat ini</div>
-              <div id="sheet-dir-durasi" class="mono" style="font-weight:500; color:var(--text); margin-top:2px;">-</div>
-            </div>
+          <div class="popup-info-tile">
+            <div class="popup-info-label">Penempatan kapal saat ini</div>
+            <div id="sheet-dir-kapal" class="popup-info-value">-</div>
           </div>
-          <div class="form-grid-2">
-            <div>
-              <div style="font-size:11px; color:var(--muted);">Status penempatan</div>
-              <div id="sheet-dir-penempatan" style="font-weight:500; color:var(--text); margin-top:2px;">-</div>
-            </div>
-            <div>
-              <div style="font-size:11px; color:var(--muted);">Pangkalan / stasiun</div>
-              <div id="sheet-dir-pangkalan" style="font-weight:500; color:var(--text); margin-top:2px;">-</div>
-            </div>
+          <div class="popup-info-tile">
+            <div class="popup-info-label">Durasi bertugas di kapal</div>
+            <div id="sheet-dir-durasi" class="popup-info-value tnum">-</div>
           </div>
-          <div class="form-grid-2">
-            <div>
-              <div style="font-size:11px; color:var(--muted);">Ukuran baju &amp; sepatu</div>
-              <div id="sheet-dir-logistik" class="mono" style="font-weight:500; color:var(--text); margin-top:2px;">-</div>
-            </div>
-            <div>
-              <div style="font-size:11px; color:var(--muted);">SK Penempatan / Surat Tugas</div>
-              <div id="sheet-dir-sk" style="font-weight:500; color:var(--text); margin-top:2px;">-</div>
-            </div>
+          <div class="popup-info-tile">
+            <div class="popup-info-label">Status penempatan</div>
+            <div id="sheet-dir-penempatan" class="popup-info-value">-</div>
+          </div>
+          <div class="popup-info-tile">
+            <div class="popup-info-label">Pangkalan / stasiun</div>
+            <div id="sheet-dir-pangkalan" class="popup-info-value">-</div>
+          </div>
+          <div class="popup-info-tile">
+            <div class="popup-info-label">Ukuran baju &amp; sepatu dinas</div>
+            <div id="sheet-dir-logistik" class="popup-info-value tnum">-</div>
+          </div>
+          <div class="popup-info-tile" style="grid-column: 1 / -1;">
+            <div class="popup-info-label">SK Penempatan / Surat Tugas</div>
+            <div id="sheet-dir-sk" class="popup-info-value">-</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 2: Sertifikat -->
       <div id="sheet-tab-sertifikat" class="hidden">
-        <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span style="font-size:13px; font-weight:600; color:var(--text);">Daftar sertifikat kepelautan</span>
           <button type="button" class="btn btn-secondary-sm" onclick="DirektoriView.openCatatSertifikatFromSheet()">+ Catat sertifikat</button>
         </div>
-        <div id="sheet-dir-sertifikat-list" style="display:flex; flex-direction:column; gap:8px;">
+        <div id="sheet-dir-sertifikat-list" style="display:flex; flex-direction:column; gap:10px;">
           <div style="padding:18px; text-align:center; color:var(--muted); font-size:12px;">Belum ada sertifikat tercatat.</div>
         </div>
       </div>
 
       <!-- Tab 3: Riwayat Penugasan Sijil -->
       <div id="sheet-tab-penugasan" class="hidden">
-        <div id="sheet-dir-penugasan-list" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span style="font-size:13px; font-weight:600; color:var(--text);">Jejak penugasan kapal</span>
+          <button type="button" class="btn btn-secondary-sm" onclick="DirektoriView.openAssignSijilFromSheet()">+ Tempatkan ke kapal</button>
+        </div>
+        <div id="sheet-dir-penugasan-list" style="display:flex; flex-direction:column; gap:10px;">
           <div style="padding:18px; text-align:center; color:var(--muted); font-size:12px;">Belum ada riwayat penugasan kapal.</div>
         </div>
       </div>
     </div>
 
     <div class="sheet-footer" style="flex-wrap:wrap; justify-content:space-between;">
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-secondary-sm" onclick="DirektoriView.openCatatSertifikatFromSheet()">+ Sertifikat</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary-sm" onclick="DirektoriView.openCatatSertifikatFromSheet()">+ Catat sertifikat</button>
         <button type="button" class="btn btn-secondary-sm" onclick="DirektoriView.openAssignSijilFromSheet()">+ Sijil kapal</button>
       </div>
       <div style="display:flex; gap:8px;">
@@ -270,7 +299,7 @@
         <button type="button" id="btn-sheet-edit-awak" class="btn btn-primary-md">Edit profil</button>
       </div>
     </div>
-  </aside>
+  </div>
 
 </div>
 
@@ -376,11 +405,11 @@
         <div class="form-grid-2">
           <div class="form-group">
             <label class="form-label" for="awak-input-tgl-mulai">Tanggal mulai tugas (pilih ikon kalender, opsional)</label>
-            <input type="date" id="awak-input-tgl-mulai" class="form-control-md mono" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;">
+            <input type="date" id="awak-input-tgl-mulai" class="form-control-md" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;">
           </div>
           <div class="form-group">
             <label class="form-label" for="awak-input-tgl-selesai">Tanggal selesai kontrak (pilih ikon kalender, opsional)</label>
-            <input type="date" id="awak-input-tgl-selesai" class="form-control-md mono" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;">
+            <input type="date" id="awak-input-tgl-selesai" class="form-control-md" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;">
           </div>
         </div>
 
@@ -421,7 +450,7 @@
             <input type="text" id="awak-input-no-sk" class="form-control-md mono" placeholder="Diisi bila ada, contoh: ST-412/PSDKP/2026">
           </div>
           <div class="form-group">
-            <label class="form-label" for="awak-input-file-sk">Unggah SK Penempatan / Surat Tugas (opsional — jika ada)</label>
+            <label class="form-label" for="awak-input-file-sk">Unggah SK Penempatan / Surat Tugas (opsional)</label>
             <input type="file" id="awak-input-file-sk" class="form-control-md" accept=".pdf,image/png,image/jpeg">
             <div class="form-hint" id="awak-file-sk-status">Format PDF, JPG, atau PNG maks 15 MB.</div>
           </div>
@@ -444,7 +473,7 @@
     </div>
     <form id="form-dir-batch">
       <div class="modal-body">
-        <p style="font-size:13px; color:var(--text); margin-bottom:14px; line-height:1.5;">
+        <p style="font-size:13.5px; color:var(--text); margin-bottom:14px; line-height:1.5;">
           Perbarui kategori kepegawaian untuk <strong id="modal-batch-count">0</strong> personil yang dipilih:
         </p>
         <div class="form-group">

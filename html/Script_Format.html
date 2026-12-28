@@ -129,10 +129,12 @@ var Format = (function () {
       case 'BERLAKU':
       case 'SELESAI':
       case 'LENGKAP':
+      case 'LAIK':
       case 'LAIK_OPERASI':
         pillClass = 'pill-positive';
         if (s === 'BERLAKU') label = 'Berlaku';
         else if (s === 'LENGKAP') label = 'Lengkap';
+        else if (s === 'LAIK') label = 'Laik';
         else if (s === 'LAIK_OPERASI') label = 'Laik operasi';
         else label = 'Selesai';
         break;
@@ -154,11 +156,13 @@ var Format = (function () {
       case 'VOID':
       case 'BELUM_LENGKAP':
       case 'KURANG_AWAK':
+      case 'KRITIS':
         pillClass = 'pill-negative';
         if (s === 'REJECTED') label = 'Ditolak';
         else if (s === 'KEDALUWARSA') label = 'Kedaluwarsa';
         else if (s === 'VOID') label = 'Dianulir';
         else if (s === 'KURANG_AWAK') label = 'Kurang awak';
+        else if (s === 'KRITIS') label = 'Kritis';
         else label = 'Belum lengkap';
         break;
 
@@ -197,6 +201,15 @@ var Format = (function () {
     return '<span style="color:var(--muted);">0' + sfx + '</span>';
   }
 
+  function kategoriLabel(kat) {
+    var k = String(kat || '').toUpperCase().trim();
+    if (k === 'PNS') return 'PNS';
+    if (k === 'P3K' || k === 'PPPK' || k === 'PPPK_FUNGSIONAL' || k === 'PPPK_PELAKSANA') return 'P3K (PPPK)';
+    if (k === 'P3K_PARUH_WAKTU' || k === 'PPPK_PARUH_WAKTU') return 'P3K Paruh Waktu';
+    if (k === 'PJLP') return 'PJLP';
+    return kat ? String(kat).replace(/_/g, ' ') : '-';
+  }
+
   function safe(val, fallback) {
     if (val === null || val === undefined || String(val).trim() === '') {
       return fallback !== undefined ? fallback : '-';
@@ -215,6 +228,7 @@ var Format = (function () {
     avatarBg: avatarBg,
     statusBadge: statusBadge,
     kelompokBadge: kelompokBadge,
+    kategoriLabel: kategoriLabel,
     deltaText: deltaText,
     safe: safe
   };

@@ -205,36 +205,42 @@ var KompetensiView = (function () {
 
     var html = '';
     antrean.forEach(function (it) {
-      var bg = Format.avatarBg(it.namaAwak);
-      var inis = Format.initials(it.namaAwak);
+      var nama = it.namaAwak || it.nama || 'Awak Kapal';
+      var jab = it.jabatan || it.kelompokJabatan || '-';
+      var pel = it.namaPelatihan || it.jenisSertifikat || 'Sertifikat STCW-F';
+      var noReg = it.nomorSertifikat || it.sertifikatId || '-';
+      var tglBerlaku = it.berlakuSampai || it.tanggalBerlaku || '';
+      var stVal = it.status || it.statusBerlaku || (it.sisaHari < 0 ? 'KEDALUWARSA' : 'SEGERA_HABIS');
+      var bg = Format.avatarBg(nama);
+      var inis = Format.initials(nama);
       var sisaHtml = (it.sisaHari < 0)
-        ? '<span class="delta-down mono">Lewat ' + Math.abs(it.sisaHari) + ' hari</span>'
-        : '<span class="delta-warn mono">' + it.sisaHari + ' hari lagi</span>';
+        ? '<span class="delta-down tnum">Lewat ' + Math.abs(it.sisaHari) + ' hari</span>'
+        : '<span class="delta-warn tnum">' + it.sisaHari + ' hari lagi</span>';
 
       html +=
         '<tr>' +
-          '<td data-label="Status">' + Format.statusBadge(it.status) + '</td>' +
+          '<td data-label="Status">' + Format.statusBadge(stVal) + '</td>' +
           '<td>' +
             '<div style="display:flex; align-items:center; gap:10px;">' +
               '<div class="avatar-sm" style="background-color:' + bg + ';">' + inis + '</div>' +
               '<div>' +
-                '<div class="cell-primary">' + Format.escape(it.namaAwak) + '</div>' +
-                '<div class="cell-sub">' + Format.escape(it.jabatan) + '</div>' +
+                '<div class="cell-primary">' + Format.escape(nama) + '</div>' +
+                '<div class="cell-sub">' + Format.escape(jab) + '</div>' +
               '</div>' +
             '</div>' +
           '</td>' +
           '<td data-label="Pelatihan">' +
-            '<div class="cell-primary">' + Format.escape(it.namaPelatihan) + '</div>' +
-            '<div class="cell-sub mono">No: ' + Format.escape(it.nomorSertifikat) + '</div>' +
+            '<div class="cell-primary">' + Format.escape(pel) + '</div>' +
+            '<div class="cell-sub mono">No: ' + Format.escape(noReg) + '</div>' +
           '</td>' +
-          '<td class="mono tnum" data-label="Berlaku">' + Format.date(it.berlakuSampai) + '</td>' +
+          '<td class="tnum" data-label="Berlaku" style="font-weight:500;">' + Format.date(tglBerlaku) + '</td>' +
           '<td class="text-right" data-label="Sisa waktu">' + sisaHtml + '</td>' +
           '<td class="text-center">' +
             '<button type="button" class="btn btn-secondary-sm btn-reval" ' +
-              'data-peg="' + it.pegawaiId + '" ' +
-              'data-nama="' + Format.escape(it.namaAwak) + '" ' +
-              'data-kd="' + it.kodePelatihan + '" ' +
-              'data-pel="' + Format.escape(it.namaPelatihan) + '">Revalidasi</button>' +
+              'data-peg="' + (it.pegawaiId || '') + '" ' +
+              'data-nama="' + Format.escape(nama) + '" ' +
+              'data-kd="' + (it.kodePelatihan || '') + '" ' +
+              'data-pel="' + Format.escape(pel) + '">Revalidasi</button>' +
           '</td>' +
         '</tr>';
     });
@@ -389,16 +395,16 @@ var KompetensiView = (function () {
       } else {
         listEl.innerHTML = items.map(function (m) {
           return (
-            '<div style="padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius-control); background-color:var(--surface);">' +
-              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+            '<div class="popup-info-tile" style="padding:12px 14px;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">' +
                 '<div>' +
-                  '<div style="font-size:13px; font-weight:500; color:var(--text);">' + Format.escape(m.namaPelatihan) + '</div>' +
-                  '<div class="mono" style="font-size:11px; color:var(--muted); margin-top:2px;">' + Format.escape(m.kodePelatihan) + (m.wajib ? ' · Wajib STCW-F' : ' · Kompetensi Tambahan') + '</div>' +
+                  '<div style="font-size:13.5px; font-weight:600; color:var(--text);">' + Format.escape(m.namaPelatihan) + '</div>' +
+                  '<div class="mono" style="font-size:11px; color:var(--muted); margin-top:2px;">' + Format.escape(m.kodePelatihan) + (m.wajib ? ' &middot; Wajib STCW-F' : ' &middot; Kompetensi Tambahan') + '</div>' +
                 '</div>' +
                 '<div>' + Format.statusBadge(m.status) + '</div>' +
               '</div>' +
-              '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:11px; color:var(--muted);">' +
-                '<span class="mono">' + (m.hasCert ? ('No: ' + Format.escape(m.nomorSertifikat) + (m.berlakuSampai ? ' · s.d ' + Format.date(m.berlakuSampai) : ' · Permanen')) : 'Belum memiliki sertifikat') + '</span>' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12px; color:var(--muted);">' +
+                '<span class="tnum">' + (m.hasCert ? ('No: <span class="mono">' + Format.escape(m.nomorSertifikat) + '</span>' + (m.berlakuSampai ? ' &middot; s.d. ' + Format.date(m.berlakuSampai) : ' &middot; Permanen')) : 'Belum memiliki sertifikat') + '</span>' +
                 '<button type="button" class="btn btn-secondary-sm btn-sheet-catat-cert" ' +
                   'data-peg="' + d.pegawaiId + '" ' +
                   'data-nama="' + Format.escape(d.nama) + '" ' +

@@ -9,44 +9,47 @@
  */
 
 :root {
-  /* ── 1. Token Permukaan & Tinta (Maritime Operational Ledger — Cool Slate Paper) ── */
-  --ground:            #F2F4F7;
+  /* ── 1. Token Permukaan & Tinta (Warm Modern Maritime Ledger — Soft Stone & Crisp White) ── */
+  --ground:            #F6F6F4;
   --surface:           #FFFFFF;
-  --raised:            #E9EDF2;
-  --active:            #E1E6EC;
-  --border:            rgba(15, 23, 32, 0.09);
-  --rule:              rgba(15, 23, 32, 0.055);
-  --control:           #C8D0D8;
+  --surface-subtle:    #FAFAF8;
+  --raised:            #F0EFEA;
+  --active:            #FFF1EB;
+  --border:            rgba(22, 27, 34, 0.085);
+  --rule:              rgba(22, 27, 34, 0.055);
+  --control:           #D5D8DD;
 
-  --text:              #0F1720;
-  --ink-secondary:     #28323D;
-  --muted:             #53606E;
-  --faint:             #677482;
+  --text:              #161B22;
+  --ink-secondary:     #343D48;
+  --muted:             #5E6670;
+  --faint:             #7A838E;
 
-  --primary:           #0F1720;
-  --primary-hover:     #222C38;
-
-  /* ── 2. Warna Data Utama (Oranye Keselamatan Laut / International Safety Orange) ── */
+  /* ── 2. Warna Khas (Oranye Keselamatan Laut / Safety Orange) ── */
+  --primary:           #D9480F;
+  --primary-hover:     #BD3D0A;
+  --primary-ink:       #FFFFFF;
   --accent:            #D9480F;
   --accent-ink:        #B53A06;
-  --accent-soft:       #FFF0EB;
-  --chart-2:           #7B838B;
+  --accent-soft:       #FFF1EB;
+  --accent-border:     #FCD5C5;
+  --chart-2:           #848D97;
 
   /* ── 3. Warna Semantik Perubahan & Status ── */
-  --positive:          #247B50;
+  --positive:          #18794E;
   --negative:          #C4242A;
-  --warning:           #6B4B00;
-  --focus:             #0F1214;
+  --warning:           #9A6700;
+  --focus:             #D9480F;
+  --backdrop:          rgba(15, 20, 28, 0.54);
 
-  /* Status Pills (Background & Ink) */
-  --pill-positive-bg:  #DCFAE5;
-  --pill-positive-ink: #04250E;
-  --pill-negative-bg:  #FFEDEA;
-  --pill-negative-ink: #831C1E;
-  --pill-warning-bg:   #FFF6D6;
-  --pill-warning-ink:  #6B4B00;
-  --pill-neutral-bg:   #ECEEF0;
-  --pill-neutral-ink:  #3D4348;
+  /* Status Pills (Pastel Lembut & Kontras Tinggi) */
+  --pill-positive-bg:  #E6F7EE;
+  --pill-positive-ink: #115C3A;
+  --pill-negative-bg:  #FEECEB;
+  --pill-negative-ink: #9E1C20;
+  --pill-warning-bg:   #FEF3C7;
+  --pill-warning-ink:  #7C4D00;
+  --pill-neutral-bg:   #F1F2F4;
+  --pill-neutral-ink:  #47505A;
 
   /* ── 4. Skala Geometri Kontrol 3-Tier (Aturan Keras AGENTS.md) ── */
   --ctl-h-lg: 40px;
@@ -61,23 +64,30 @@
   --ctl-px-sm: 10px;
   --ctl-fs-sm: 12px;
 
-  /* ── 5. Radius, Jarak, & Tipografi ── */
-  --radius-card:       8px;
-  --radius-control:    6px;
-  --radius-chip:       4px;
+  /* ── 5. Radius, Elevasi Halus, Jarak, & Tipografi ── */
+  --radius-card:       14px;
+  --radius-modal:      16px;
+  --radius-control:    8px;
+  --radius-chip:       6px;
   --radius-pill:       9999px;
 
-  --gap:               12px;
-  --pad:               24px;
-  --card-pad:          20px;
-  --sidebar-w:         240px;
+  --shadow-card:       0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.025);
+  --shadow-card-hover: 0 4px 14px -2px rgba(16, 24, 40, 0.08), 0 2px 6px -1px rgba(16, 24, 40, 0.04);
+  --shadow-sidebar:    1px 0 0 rgba(22, 27, 34, 0.06), 4px 0 20px rgba(16, 24, 40, 0.03);
+  --shadow-modal:      0 24px 60px -12px rgba(15, 20, 28, 0.28), 0 0 0 1px rgba(15, 20, 28, 0.06);
+  --shadow-popover:    0 12px 32px -4px rgba(15, 20, 28, 0.14), 0 0 0 1px rgba(15, 20, 28, 0.06);
 
-  --font-main:         'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono:         'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --gap:               16px;
+  --pad:               28px;
+  --card-pad:          22px;
+  --sidebar-w:         256px;
+
+  --font-main:         'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:         'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --dur-press:         90ms;
-  --dur-ui:            160ms;
-  --dur-sheet:         220ms;
+  --dur-ui:            170ms;
+  --dur-sheet:         210ms;
   --ease-out:          cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -125,7 +135,7 @@ input[type="number"] {
   display: none !important;
 }
 
-/* ── Arsitektur Bidang Terbuka (Open-Plane Shell — DESIGN.md §4.1) ── */
+/* ── Shell Aplikasi dengan Sidebar Putih Berkontras Tinggi ── */
 #app-shell {
   display: flex;
   min-height: 100vh;
@@ -136,11 +146,12 @@ input[type="number"] {
 #app-sidebar {
   width: var(--sidebar-w);
   flex-shrink: 0;
-  background-color: var(--ground);
+  background-color: var(--surface);
   border-right: 1px solid var(--border);
+  box-shadow: var(--shadow-sidebar);
   display: flex;
   flex-direction: column;
-  padding: 20px 12px;
+  padding: 20px 14px;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -151,16 +162,17 @@ input[type="number"] {
 #app-main {
   flex: 1;
   min-width: 0;
-  padding: 24px var(--pad) 48px var(--pad);
-  max-width: 1440px;
+  padding: 28px var(--pad) 52px var(--pad);
+  max-width: 1460px;
 }
 
 #mobile-topbar {
   display: none;
-  height: 48px;
+  height: 54px;
   padding: 0 16px;
-  background-color: var(--ground);
+  background-color: var(--surface);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.04);
   align-items: center;
   justify-content: space-between;
   position: sticky;
@@ -172,18 +184,18 @@ input[type="number"] {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(15, 18, 20, 0.32);
+  background: var(--backdrop);
   z-index: 48;
 }
 
 /* ── Puncak Sidebar & Identitas Resmi Ditjen PSDKP ── */
 .brand-box {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
-  padding: 0 4px 16px 4px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 12px;
+  padding: 2px 6px 18px 6px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 10px;
 }
 
 .brand-crest {
@@ -191,12 +203,11 @@ input[type="number"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 2px;
 }
 
 .brand-crest-img {
-  width: 32px;
-  height: 37px;
+  width: 34px;
+  height: 39px;
   object-fit: contain;
   display: block;
 }
@@ -211,27 +222,27 @@ input[type="number"] {
 .brand-title-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .brand-text h1 {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--text);
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
 .brand-badge {
   font-size: 11px;
-  font-weight: 500;
-  padding: 2px 6px;
-  border-radius: var(--radius-chip);
-  border: 1px solid var(--border);
-  background-color: transparent;
-  color: var(--muted);
-  letter-spacing: 0.01em;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  letter-spacing: 0;
   line-height: 1.3;
 }
 
@@ -243,13 +254,13 @@ input[type="number"] {
   font-weight: 400;
 }
 
-/* ── Navigasi Sidebar (Sentence Case, Skala 4px, Tanpa Strip Kiri) ── */
+/* ── Navigasi Sidebar Berkontras Tinggi & Ramah Dipindai ── */
 .nav-group-title {
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 500;
-  padding: 20px 8px 8px 8px;
-  letter-spacing: 0;
+  font-size: 11px;
+  color: var(--faint);
+  font-weight: 600;
+  padding: 18px 10px 8px 10px;
+  letter-spacing: 0.01em;
 }
 
 .nav-list {
@@ -265,14 +276,14 @@ button.nav-item,
   align-items: center;
   justify-content: flex-start !important;
   text-align: left !important;
-  gap: 8px;
+  gap: 10px;
   height: var(--ctl-h-md);
-  padding: 0 8px;
-  border-radius: var(--radius-chip);
-  color: var(--muted);
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--ink-secondary);
   text-decoration: none;
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 500;
   cursor: pointer;
   border: 1px solid transparent;
   background: transparent;
@@ -286,86 +297,89 @@ button.nav-item,
 }
 
 .nav-item:hover:not(.active) {
-  background-color: var(--surface);
+  background-color: var(--ground);
   color: var(--text);
-  border-color: var(--border);
 }
 
 .nav-item.active,
 #app-sidebar .nav-item.active {
-  background-color: var(--surface) !important;
-  color: var(--text) !important;
-  font-weight: 500 !important;
-  border: 1px solid var(--border) !important;
+  background-color: var(--accent-soft) !important;
+  color: var(--accent-ink) !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--accent-border) !important;
 }
 
 .nav-item svg {
   width: 16px;
   height: 16px;
-  stroke-width: 1.5;
-  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke: var(--muted);
   fill: none;
   flex-shrink: 0;
   transition: stroke var(--dur-ui) var(--ease-out);
 }
 
+.nav-item:hover:not(.active) svg {
+  stroke: var(--text);
+}
+
 .nav-item.active svg,
 #app-sidebar .nav-item.active svg {
-  stroke: var(--text) !important;
-  stroke-width: 1.5 !important;
+  stroke: var(--accent) !important;
+  stroke-width: 2 !important;
 }
 
 .nav-badge {
   margin-left: auto;
   font-size: 11px;
-  padding: 2px 6px;
-  border-radius: var(--radius-chip);
-  background-color: var(--raised);
-  color: var(--ink-secondary);
-  font-weight: 500;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--pill-negative-bg);
+  color: var(--pill-negative-ink);
+  font-weight: 600;
   border: none;
 }
 
 .nav-item.active .nav-badge {
-  background-color: var(--accent-soft);
-  color: var(--accent-ink);
-  font-weight: 500;
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
 }
 
-/* ── Dasar Sidebar: Identitas Pengguna & Keluar Tanpa Kotak Bertumpuk ── */
+/* ── Dasar Sidebar: Identitas Pengguna & Aksi Cepat ── */
 .sidebar-footer {
   margin-top: auto;
-  padding: 12px 0 0 0;
-  border-top: 1px solid var(--border);
+  padding: 14px 0 0 0;
+  border-top: 1px solid var(--rule);
   width: 100%;
   box-sizing: border-box;
 }
 
 .sidebar-account-box {
-  background-color: transparent;
-  border: none;
-  border-radius: var(--radius-chip);
-  padding: 8px 4px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   box-sizing: border-box;
 }
 
 .sidebar-account-box .user-avatar {
-  width: var(--ctl-h-sm);
-  height: var(--ctl-h-sm);
-  border-radius: var(--radius-chip);
-  border: 1px solid var(--border);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  font-weight: 500;
-  font-family: var(--font-mono);
-  background-color: var(--surface);
-  color: var(--text);
+  font-weight: 700;
+  font-family: var(--font-main);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
   flex-shrink: 0;
   box-sizing: border-box;
 }
@@ -375,12 +389,12 @@ button.nav-item,
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .sidebar-account-box .user-name {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
@@ -389,13 +403,13 @@ button.nav-item,
 }
 
 .sidebar-account-box .user-role {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
   font-weight: 400;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .sidebar-account-box .btn-icon-box,
@@ -403,9 +417,9 @@ button.nav-item,
   width: var(--ctl-h-sm);
   height: var(--ctl-h-sm);
   min-width: var(--ctl-h-sm);
-  border-radius: var(--radius-chip);
+  border-radius: 8px;
   border: 1px solid var(--border);
-  background-color: var(--ground);
+  background-color: var(--surface);
   color: var(--muted);
   display: inline-flex;
   align-items: center;
@@ -421,14 +435,14 @@ button.nav-item,
 }
 
 .sidebar-account-box .btn-icon-box:hover {
-  background-color: var(--surface);
-  border-color: var(--control);
-  color: var(--text);
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
 }
 
 .sidebar-account-box .btn-logout-box:hover {
   background-color: var(--pill-negative-bg);
-  border-color: #FD886C;
+  border-color: #F5B5B2;
   color: var(--negative);
 }
 
@@ -441,7 +455,7 @@ button.nav-item,
 .sidebar-account-box .btn-logout-box svg {
   width: 14px;
   height: 14px;
-  stroke-width: 1.6;
+  stroke-width: 1.75;
   stroke: currentColor;
   fill: none;
 }
@@ -449,33 +463,37 @@ button.nav-item,
 .user-avatar,
 .avatar-sm,
 .avatar {
-  width: var(--ctl-h-sm);
-  height: var(--ctl-h-sm);
-  border-radius: var(--radius-chip);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   font-family: var(--font-main);
   line-height: 1;
   background-color: var(--raised);
   color: var(--text);
   flex-shrink: 0;
+  border: 1px solid rgba(22, 27, 34, 0.06);
 }
 
 .avatar-lg {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-chip);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  font-weight: 600;
-  background-color: var(--raised);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  background-color: var(--accent-soft);
   color: var(--text);
   flex-shrink: 0;
+  border: 2px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.08);
 }
 
 .user-info {
@@ -515,12 +533,12 @@ button.nav-item,
 .screen-header {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  min-height: 56px;
-  padding: 0 0 16px 0;
+  min-height: 52px;
+  padding: 0 0 18px 0;
   margin-bottom: 0;
   border-bottom: 1px solid var(--border);
 }
@@ -529,36 +547,41 @@ button.nav-item,
 .screen-title-wrap {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
+  flex: 1 1 320px;
 }
 
 .page-title,
 .screen-title-wrap h2,
 .page-header h1 {
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
   margin: 0;
 }
 
 .page-subtitle,
 .screen-finding {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--muted);
-  line-height: 1.45;
-  max-width: 72ch;
+  line-height: 1.5;
+  max-width: 78ch;
+  margin: 0;
 }
 
 .page-sync-time {
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--muted);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
-  margin-right: 4px;
   white-space: nowrap;
 }
 
@@ -692,6 +715,7 @@ button svg,
   background-color: var(--primary);
   color: #FFFFFF;
   border-color: var(--primary);
+  box-shadow: 0 1px 2px rgba(217, 72, 15, 0.22), 0 2px 6px rgba(217, 72, 15, 0.14);
 }
 
 .btn-primary:hover,
@@ -700,6 +724,8 @@ button svg,
 .btn-primary-sm:hover {
   background-color: var(--primary-hover);
   border-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(217, 72, 15, 0.24);
 }
 
 .btn-secondary,
@@ -709,13 +735,15 @@ button svg,
   background-color: var(--surface);
   color: var(--text);
   border-color: var(--control);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
 }
 
 .btn-secondary:hover,
 .btn-secondary-lg:hover,
 .btn-secondary-md:hover,
 .btn-secondary-sm:hover {
-  background-color: var(--raised);
+  background-color: var(--surface-subtle);
+  border-color: #B8BEC7;
 }
 
 .btn-danger,
@@ -728,7 +756,7 @@ button svg,
 .btn-negative-sm {
   background-color: var(--surface);
   color: var(--negative);
-  border-color: var(--control);
+  border-color: #F3C4C2;
 }
 
 .btn-danger:hover,
@@ -749,15 +777,19 @@ button svg,
   border-color: var(--negative);
 }
 
-.btn-tertiary {
-  background-color: transparent;
-  color: var(--muted);
-  border-color: transparent;
+.btn-tertiary,
+.btn-card-action {
+  background-color: var(--surface-subtle);
+  color: var(--ink-secondary);
+  border-color: var(--border);
+  font-weight: 600;
 }
 
-.btn-tertiary:hover {
-  background-color: var(--raised);
-  color: var(--text);
+.btn-tertiary:hover,
+.btn-card-action:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
 }
 
 .ctl-row {
@@ -802,8 +834,8 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--focus);
-  box-shadow: 0 0 0 2px rgba(15, 18, 20, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 72, 15, 0.14);
 }
 
 input::placeholder,
@@ -819,100 +851,174 @@ textarea::placeholder {
 }
 
 .form-label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--ink-secondary);
 }
 
 .form-hint {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--muted);
+  line-height: 1.4;
 }
 
 .form-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
 .form-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
-/* ── Strip KPI Asimetris (Lead Metric + Supporting Readouts) ── */
+/* ── Grid 4 Kartu KPI Terpisah (Sweet, Kontras, & Mudah Dipindai) ── */
 .kpi-container {
   display: grid;
-  grid-template-columns: minmax(220px, 1.35fr) repeat(3, minmax(0, 1fr));
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  overflow: hidden;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
 }
 
 .kpi-col {
-  padding: 20px;
-  border-right: 1px solid var(--border);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   gap: 4px;
-  min-height: 96px;
+  min-height: 108px;
   min-width: 0;
+  position: relative;
+  transition: transform var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
 }
 
 .kpi-col:first-child {
-  background-color: rgba(15, 23, 32, 0.014);
-  box-shadow: inset 3px 0 0 var(--accent);
+  background: linear-gradient(180deg, #FFF9F6 0%, #FFFFFF 48%);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-card);
 }
 
-.kpi-col:last-child {
-  border-right: none;
+.kpi-col.kpi-clickable {
+  cursor: pointer;
+}
+
+.kpi-col.kpi-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--accent-border);
+}
+
+.kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
 .kpi-label {
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--muted);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+}
+
+.kpi-head .kpi-label {
+  margin-bottom: 0;
+}
+
+.kpi-icon-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.kpi-icon-dot.is-accent {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.kpi-icon-dot.is-positive {
+  background-color: var(--pill-positive-bg);
+  border-color: transparent;
+  color: var(--positive);
+}
+
+.kpi-icon-dot.is-warning {
+  background-color: var(--pill-warning-bg);
+  border-color: transparent;
+  color: var(--warning);
+}
+
+.kpi-icon-dot.is-negative {
+  background-color: var(--pill-negative-bg);
+  border-color: transparent;
+  color: var(--negative);
+}
+
+.kpi-icon-dot svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  fill: none;
 }
 
 .kpi-value {
-  font-size: 24px;
-  font-weight: 500;
+  font-family: var(--font-main);
+  font-size: 26px;
+  font-weight: 700;
   color: var(--text);
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .kpi-value-lead {
+  font-family: var(--font-main);
   font-size: 30px;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--text);
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
 .kpi-delta {
   font-size: 12px;
   color: var(--muted);
-  margin-top: 6px;
+  margin-top: 8px;
   display: flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
 }
 
-.delta-up { color: var(--positive); font-weight: 500; }
-.delta-down { color: var(--negative); font-weight: 500; }
-.delta-warn { color: var(--warning); font-weight: 500; }
+.delta-up { color: var(--positive); font-weight: 600; }
+.delta-down { color: var(--negative); font-weight: 600; }
+.delta-warn { color: var(--warning); font-weight: 600; }
 
-/* ── Kartu Permukaan Datar & Tata Letak Grid (DESIGN.md §4.3 & §5.4) ── */
+/* ── Kartu Modern Lembut & Tata Letak Grid ── */
 .card {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   padding: var(--card-pad);
   min-width: 0;
   max-width: 100%;
@@ -937,15 +1043,17 @@ textarea::placeholder {
 .card-flush > .card-hd {
   padding: 16px 20px;
   margin-bottom: 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--surface);
 }
 
 .card-title {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   min-width: 0;
+  margin: 0;
 }
 
 .card-subtitle {
@@ -971,30 +1079,34 @@ textarea::placeholder {
   min-width: 0;
 }
 
-/* ── Bilah Tab Garis Bawah & Bilah Saring (DESIGN.md §5.2) ── */
+/* ── Bilah Tab Segmented Pill & Bilah Saring ── */
 .tab-strip {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 20px;
-  border-bottom: 1px solid var(--border);
-  padding: 0 4px;
+  gap: 4px;
+  background-color: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 4px;
+  max-width: 100%;
   overflow-x: auto;
+  align-self: flex-start;
 }
 
 .tab-btn,
 .tab-item {
   height: var(--ctl-h-md);
-  padding: 0 4px;
+  padding: 0 14px;
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--muted);
   background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out);
 }
 
 .tab-btn:hover,
@@ -1004,9 +1116,11 @@ textarea::placeholder {
 
 .tab-btn.active,
 .tab-item.active {
-  color: var(--text);
+  background-color: var(--surface);
+  color: var(--accent-ink);
   font-weight: 600;
-  border-bottom-color: var(--accent);
+  border-color: var(--border);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
 }
 
 .filter-bar {
@@ -1016,12 +1130,60 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  padding: 12px 16px;
+  box-shadow: var(--shadow-card);
+  padding: 14px 18px;
+}
+
+.filter-bar-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.filter-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quick-pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.quick-pill {
+  height: var(--ctl-h-sm);
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--dur-ui) var(--ease-out);
+}
+
+.quick-pill:hover {
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.quick-pill.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
 }
 
 .filter-group {
@@ -1044,7 +1206,7 @@ textarea::placeholder {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: -4px;
+  margin-top: -6px;
 }
 
 .dir-filter-chip {
@@ -1052,19 +1214,19 @@ textarea::placeholder {
   align-items: center;
   gap: 6px;
   height: var(--ctl-h-sm);
-  padding: 0 10px;
+  padding: 0 11px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background-color: var(--surface);
-  color: var(--text);
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .dir-filter-chip-close {
   border: none;
   background: transparent;
-  color: var(--muted);
+  color: var(--accent-ink);
   font-size: 14px;
   line-height: 1;
   cursor: pointer;
@@ -1075,17 +1237,17 @@ textarea::placeholder {
   color: var(--text);
 }
 
-/* ── Bilah Proporsi Horizontal (Proportional Track Bars — DESIGN.md §7.2 & §8.0) ── */
+/* ── Bilah Proporsi Horizontal (Proportional Track Bars) ── */
 .track-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
 }
 
 .track-row {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .track-head {
@@ -1102,20 +1264,20 @@ textarea::placeholder {
 }
 
 .track-numbers {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
 .track-numbers strong {
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .track-bar {
   width: 100%;
-  height: 6px;
+  height: 8px;
   background-color: var(--raised);
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-pill);
   overflow: hidden;
   position: relative;
 }
@@ -1123,11 +1285,11 @@ textarea::placeholder {
 .track-fill {
   height: 100%;
   background-color: var(--accent);
-  border-radius: var(--radius-chip);
-  transition: width 220ms var(--ease-out);
+  border-radius: var(--radius-pill);
+  transition: width 260ms var(--ease-out);
 }
 
-/* ── Tabel Data Tanpa Zebra (DESIGN.md §5.5) ── */
+/* ── Tabel Data Bersih & Nyaman Dibaca ── */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -1151,19 +1313,19 @@ table,
 
 thead th,
 .table thead th {
-  height: 36px;
-  padding: 0 14px;
+  height: 40px;
+  padding: 0 16px;
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--muted);
   border-bottom: 1px solid var(--border);
-  background-color: var(--surface);
+  background-color: var(--surface-subtle);
   white-space: nowrap;
 }
 
 tbody tr,
 .table tbody tr {
-  height: 44px;
+  height: 50px;
   border-bottom: 1px solid var(--rule);
   transition: background-color var(--dur-ui) var(--ease-out);
 }
@@ -1175,7 +1337,7 @@ tbody tr:last-child,
 
 tbody tr:hover,
 .table tbody tr:hover {
-  background-color: var(--raised);
+  background-color: #FAF7F5;
 }
 
 tbody tr.clickable,
@@ -1187,17 +1349,17 @@ tbody tr.clickable:focus-visible,
 .table tbody tr.clickable:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
-  background-color: var(--raised);
+  background-color: var(--accent-soft);
 }
 
 tbody tr.selected,
 .table tbody tr.selected {
-  background-color: var(--active);
+  background-color: var(--accent-soft);
 }
 
 td,
 .table td {
-  padding: 8px 14px;
+  padding: 10px 16px;
   color: var(--text);
   vertical-align: middle;
 }
@@ -1215,9 +1377,10 @@ th.text-center {
 }
 
 .cell-primary {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--text);
+  line-height: 1.35;
 }
 
 .cell-sub {
@@ -1226,19 +1389,19 @@ th.text-center {
   margin-top: 2px;
 }
 
-/* ── Elemen Tanda Tangan: Matriks 2D Papan Sijil (DESIGN.md §2.3 & §8.1) ── */
+/* ── Elemen Tanda Tangan: Matriks 2D Papan Sijil ── */
 .sijil-matrix th,
 .sijil-matrix td {
-  padding: 6px 8px;
+  padding: 8px 8px;
 }
 
 .sijil-group-row td {
-  background-color: var(--ground);
+  background-color: var(--surface-subtle);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink-secondary);
-  height: 32px;
-  padding: 0 14px;
+  height: 36px;
+  padding: 0 16px;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -1247,123 +1410,168 @@ th.text-center {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
+  min-width: 34px;
   height: 28px;
   padding: 0 6px;
-  border-radius: var(--radius-chip);
+  border-radius: 8px;
   font-size: 12px;
+  font-family: var(--font-main);
   border: 1px solid var(--rule);
 }
 
 .sijil-cell-ok {
   background-color: var(--surface);
-  color: var(--ink-secondary);
-  font-weight: 400;
+  color: var(--muted);
+  font-weight: 500;
 }
 
 .sijil-cell-plus {
   background-color: var(--pill-positive-bg);
   color: var(--pill-positive-ink);
   border-color: transparent;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .sijil-cell-warn {
   background-color: var(--pill-negative-bg);
   color: var(--negative);
-  border-color: transparent;
-  font-weight: 500;
+  border-color: #F8C4C1;
+  font-weight: 700;
 }
 
 .sijil-cell-crit {
   background-color: var(--negative);
   color: #FFFFFF;
   border-color: var(--negative);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .sijil-cell-na {
   background-color: transparent;
-  color: var(--control);
+  color: #C7CCD1;
   border-color: transparent;
 }
 
-/* ── Tag Status Ledger (Tanpa Pill Bulat & Tanpa Dot) ── */
+/* ── Pil Status Lembut dengan Titik Indikator Semantik ── */
 .pill,
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: var(--radius-chip);
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .pill-dot {
-  display: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
 }
 
 .status-plain {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--positive);
   white-space: nowrap;
+}
+
+.status-plain::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--positive);
+  flex-shrink: 0;
 }
 
 .pill-positive,
 .badge-positive,
 .badge-success {
-  background-color: rgba(36, 123, 80, 0.08);
-  border-color: rgba(36, 123, 80, 0.20);
-  color: #15633E;
+  background-color: var(--pill-positive-bg);
+  border-color: rgba(24, 121, 78, 0.14);
+  color: var(--pill-positive-ink);
+}
+
+.pill-positive::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--positive);
+  flex-shrink: 0;
 }
 
 .pill-negative,
 .badge-negative,
 .badge-danger {
-  background-color: rgba(196, 36, 42, 0.08);
-  border-color: rgba(196, 36, 42, 0.22);
-  color: #9E1C20;
+  background-color: var(--pill-negative-bg);
+  border-color: rgba(196, 36, 42, 0.16);
+  color: var(--pill-negative-ink);
+}
+
+.pill-negative::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--negative);
+  flex-shrink: 0;
 }
 
 .pill-warning,
 .badge-warning {
-  background-color: rgba(180, 120, 0, 0.09);
-  border-color: rgba(180, 120, 0, 0.22);
-  color: #7A5100;
+  background-color: var(--pill-warning-bg);
+  border-color: rgba(154, 103, 0, 0.16);
+  color: var(--pill-warning-ink);
+}
+
+.pill-warning::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #D97706;
+  flex-shrink: 0;
 }
 
 .pill-neutral,
 .badge-neutral,
 .badge-muted {
-  background-color: transparent;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-chip);
-  color: var(--muted);
+  background-color: var(--pill-neutral-bg);
+  border-color: transparent;
+  color: var(--pill-neutral-ink);
+  font-weight: 500;
 }
 
 .badge-accent {
   background-color: var(--accent-soft);
+  border-color: var(--accent-border);
   color: var(--accent-ink);
 }
 
-/* ── Dialog Modal Datar (DESIGN.md §6.4) ── */
+/* ── Dialog Pop-Up Modal Berkontras Tinggi (Seluruh Form & Detail Terpusat) ── */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 18, 20, 0.36);
+  background-color: var(--backdrop);
   display: none;
   pointer-events: none;
   visibility: hidden;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  padding: 16px;
+  padding: 20px;
 }
 
 .modal-overlay.active {
@@ -1375,30 +1583,32 @@ th.text-center {
 .modal-box,
 .modal-dialog {
   background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
+  border: 1px solid rgba(22, 27, 34, 0.08);
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-modal);
   width: 100%;
-  max-width: 560px;
+  max-width: 580px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: modalEnter 160ms var(--ease-out);
+  animation: modalEnter 180ms var(--ease-out);
 }
 
 .modal-box-lg {
-  max-width: 680px;
+  max-width: 720px;
 }
 
 @keyframes modalEnter {
-  from { opacity: 0; transform: scale(0.98); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: translateY(10px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .modal-header,
 .modal-hd {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--surface);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1406,27 +1616,30 @@ th.text-center {
 }
 
 .modal-title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--text);
+  letter-spacing: -0.015em;
 }
 
 .modal-close {
   width: var(--ctl-h-sm);
   height: var(--ctl-h-sm);
   padding: 0;
-  border-radius: var(--radius-control);
+  border-radius: 50%;
   color: var(--muted);
-  background: transparent;
+  background: var(--pill-neutral-bg);
   border: none;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1;
   cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
 }
 
 .modal-close:hover {
-  background-color: var(--raised);
-  color: var(--text);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
 }
 
 .modal-box > form,
@@ -1439,7 +1652,7 @@ th.text-center {
 }
 
 .modal-body {
-  padding: 20px;
+  padding: 22px 24px;
   overflow-y: auto;
   flex: 1;
   min-height: 0;
@@ -1453,20 +1666,20 @@ th.text-center {
 
 .modal-footer,
 .modal-actions {
-  padding: 14px 20px;
-  border-top: 1px solid var(--border);
-  background-color: var(--ground);
+  padding: 14px 24px;
+  border-top: 1px solid var(--rule);
+  background-color: var(--surface-subtle);
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
 }
 
-/* ── Lembar Samping (Slide-Over Sheet 480px — DESIGN.md §6.3) ── */
+/* ── Pop-Up Detail Terpusat (Menggantikan Right-Side Drawer — DESIGN.md v2 §5.2) ── */
 .sheet-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 18, 20, 0.28);
+  background-color: var(--backdrop);
   display: none;
   pointer-events: none;
   visibility: hidden;
@@ -1481,49 +1694,110 @@ th.text-center {
 
 .sheet-panel {
   position: fixed;
-  top: 0;
-  right: 0;
-  width: 480px;
-  max-width: 100vw;
-  height: 100vh;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(780px, calc(100vw - 32px));
+  max-height: min(88vh, 840px);
   background-color: var(--surface);
-  border-left: 1px solid var(--border);
+  border: 1px solid rgba(22, 27, 34, 0.08);
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-modal);
   z-index: 960;
   display: flex;
   flex-direction: column;
-  animation: sheetSlideIn var(--dur-sheet) var(--ease-out);
+  overflow: hidden;
+  animation: popupModalEnter 190ms var(--ease-out);
 }
 
-@keyframes sheetSlideIn {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+.sheet-panel.sheet-panel-wide {
+  width: min(880px, calc(100vw - 32px));
+}
+
+@keyframes popupModalEnter {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.975); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 .sheet-header,
 .sheet-hd {
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--border);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--surface);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  flex-shrink: 0;
+}
+
+.sheet-tabs-bar {
+  padding: 12px 24px;
+  background-color: var(--surface-subtle);
+  border-bottom: 1px solid var(--rule);
+  flex-shrink: 0;
 }
 
 .sheet-body {
   flex: 1;
   overflow-y: auto;
-  padding: 20px;
+  padding: 22px 24px;
+  min-height: 0;
 }
 
 .sheet-footer,
 .sheet-ft {
-  padding: 14px 20px;
-  border-top: 1px solid var(--border);
-  background-color: var(--ground);
+  padding: 14px 24px;
+  border-top: 1px solid var(--rule);
+  background-color: var(--surface-subtle);
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Info Tiles & Layout 2-Kolom di dalam Pop-Up Detail */
+.popup-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.popup-info-tile {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  min-width: 0;
+}
+
+.popup-info-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.popup-info-value {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.popup-2col-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .popup-info-grid,
+  .popup-2col-split {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ── Area Unggah Multi-Evidence (DESIGN.md §5.8) ── */
@@ -1599,10 +1873,10 @@ th.text-center {
 }
 
 .selected-crew-box {
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-chip);
-  background-color: var(--ground);
+  padding: 10px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  background-color: var(--accent-soft);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1610,10 +1884,10 @@ th.text-center {
 }
 
 .upload-dropzone {
-  border: 1px dashed var(--control);
-  border-radius: var(--radius-chip);
-  background-color: var(--ground);
-  padding: 12px 14px;
+  border: 1.5px dashed var(--control);
+  border-radius: 12px;
+  background-color: var(--surface-subtle);
+  padding: 16px;
   text-align: center;
   cursor: pointer;
   transition: border-color var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out);
@@ -1621,7 +1895,7 @@ th.text-center {
 
 .upload-dropzone:hover {
   border-color: var(--accent);
-  background-color: #FFFFFF;
+  background-color: var(--accent-soft);
 }
 
 .dropzone-prompt {
@@ -1650,14 +1924,20 @@ th.text-center {
 }
 
 .sijil-crew-card {
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-chip);
-  background-color: var(--surface);
+  border-radius: 12px;
+  background-color: var(--surface-subtle);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  transition: border-color var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out);
+}
+
+.sijil-crew-card:hover {
+  border-color: var(--accent-border);
+  background-color: var(--surface);
 }
 
 .sijil-crew-left {
@@ -1737,16 +2017,17 @@ th.text-center {
   pointer-events: auto;
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  border-radius: 12px;
   padding: 12px 16px;
   font-size: 13px;
+  font-weight: 500;
   color: var(--text);
-  box-shadow: 0 1px 2px rgba(15, 18, 20, 0.05);
+  box-shadow: var(--shadow-popover);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 260px;
-  max-width: 400px;
+  max-width: 420px;
 }
 
 .toast-icon {
@@ -1768,17 +2049,10 @@ th.text-center {
 .toast-warning                  { border-color: var(--warning); }
 .toast-info                     { border-color: var(--control); }
 
-/* ── Responsif Mobile (<= 768px — DESIGN.md §4.4) ── */
-@media (max-width: 960px) {
+/* ── Responsif Mobile (<= 768px — DESIGN.md v2) ── */
+@media (max-width: 1040px) {
   .kpi-container {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .kpi-col:nth-child(2) {
-    border-right: none;
-  }
-  .kpi-col:nth-child(1),
-  .kpi-col:nth-child(2) {
-    border-bottom: 1px solid var(--border);
   }
   .grid-2col,
   .grid-2fr-1fr {
@@ -2193,10 +2467,10 @@ th.text-center {
 }
 
 .sijil-legend-glossary {
-  padding: 10px 16px;
+  padding: 10px 20px;
   border-bottom: 1px solid var(--rule);
-  background-color: var(--ground);
-  font-size: 11px;
+  background-color: var(--surface-subtle);
+  font-size: 11.5px;
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
@@ -2353,9 +2627,9 @@ th.text-center {
 .auth-window {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 28px 28px 22px 28px;
-  box-shadow: 0 8px 24px rgba(15, 18, 20, 0.12);
+  border-radius: 16px;
+  padding: 30px 30px 24px 30px;
+  box-shadow: 0 20px 50px -12px rgba(15, 20, 28, 0.16), 0 0 0 1px rgba(15, 20, 28, 0.04);
   animation: authWindowEnter 240ms var(--ease-out) both;
 }
 
@@ -2644,14 +2918,14 @@ th.text-center {
   right: 20px;
   z-index: 9998;
   background-color: #FFFFFF;
-  border: 1px solid var(--control);
-  border-radius: var(--radius-control);
-  padding: 8px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  padding: 9px 16px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 4px 16px rgba(15, 18, 20, 0.1);
-  font-size: 12px;
+  box-shadow: var(--shadow-popover);
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--text);
   pointer-events: none;

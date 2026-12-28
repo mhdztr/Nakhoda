@@ -35,20 +35,24 @@ var Charts = (function () {
     var n = data.length;
     var stepX = n > 1 ? (chartW / (n - 1)) : chartW;
 
-    var svg = '<svg viewBox="0 0 ' + width + ' ' + height + '" style="width:100%; height:' + height + 'px; display:block; font-family:var(--font-mono); font-size:11px;">';
+    var svg = '<svg viewBox="0 0 ' + width + ' ' + height + '" style="width:100%; height:' + height + 'px; display:block; font-family:var(--font-main); font-size:11.5px;">';
 
-    // 4 garis grid horizontal tanpa garis sumbu-Y (DESIGN.md §8)
+    // 4 garis grid horizontal halus
     for (var g = 0; g <= 3; g++) {
       var val = Math.round((maxVal / 3) * g);
       var y = padding.top + chartH - (val / maxVal) * chartH;
-      svg += '<line x1="' + padding.left + '" y1="' + y.toFixed(1) + '" x2="' + (width - padding.right) + '" y2="' + y.toFixed(1) + '" stroke="#E5E5E5" stroke-width="1" />';
+      svg += '<line x1="' + padding.left + '" y1="' + y.toFixed(1) + '" x2="' + (width - padding.right) + '" y2="' + y.toFixed(1) + '" stroke="rgba(22,27,34,0.08)" stroke-width="1" />';
       svg += '<text x="' + (padding.left - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="var(--muted)">' + val + '</text>';
     }
 
     var pts = [];
     var labelEvery = n > 8 ? 2 : 1;
+    var firstX = padding.left;
+    var lastX = padding.left + chartW;
     data.forEach(function (d, i) {
       var x = padding.left + (n > 1 ? (i * stepX) : (chartW / 2));
+      if (i === 0) firstX = x;
+      if (i === n - 1) lastX = x;
       var v = Number(d[valueKey] || 0);
       var yPos = padding.top + chartH - (v / maxVal) * chartH;
       pts.push(x.toFixed(1) + ',' + yPos.toFixed(1));
@@ -58,14 +62,17 @@ var Charts = (function () {
       }
     });
 
-    svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + strokeColor + '" stroke-width="2" />';
+    var baseY = (padding.top + chartH).toFixed(1);
+    if (pts.length > 1) {
+      svg += '<polygon points="' + firstX.toFixed(1) + ',' + baseY + ' ' + pts.join(' ') + ' ' + lastX.toFixed(1) + ',' + baseY + '" fill="rgba(217, 72, 15, 0.08)" />';
+    }
+    svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + strokeColor + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />';
 
-    // Target hover invisible hit area (tanpa penanda titik mencolok kecuali tooltip hover — DESIGN.md §8)
     data.forEach(function (d, i) {
       var x = padding.left + (n > 1 ? (i * stepX) : (chartW / 2));
       var v = Number(d[valueKey] || 0);
       var yPos = padding.top + chartH - (v / maxVal) * chartH;
-      svg += '<circle cx="' + x.toFixed(1) + '" cy="' + yPos.toFixed(1) + '" r="6" fill="transparent" stroke="none"><title>' + Format.escape(String(d[labelKey] || '')) + ' · ' + Format.escape(unitLabel) + ': ' + v + '</title></circle>';
+      svg += '<circle cx="' + x.toFixed(1) + '" cy="' + yPos.toFixed(1) + '" r="3.2" fill="#FFFFFF" stroke="' + strokeColor + '" stroke-width="2"><title>' + Format.escape(String(d[labelKey] || '')) + ' · ' + Format.escape(unitLabel) + ': ' + v + '</title></circle>';
     });
 
     svg += '</svg>';
