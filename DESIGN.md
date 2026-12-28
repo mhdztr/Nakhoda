@@ -80,7 +80,7 @@ Nakhoda digunakan setiap hari oleh staf Timja Pengawakan (memantau 396+ awak, se
 | **Pop-Up Modal** | `16px` (`--radius-modal`) | `0 24px 48px -12px rgba(16, 24, 40, 0.24), 0 0 0 1px rgba(16, 24, 40, 0.06)` |
 | **Tombol & Input** | `8px` (`--radius-control`) | Halus pada hover (`translateY(-1px)` untuk tombol utama) |
 | **Item Nav Sidebar** | `10px` | Pil hangat `#FFF1EB` pada item aktif |
-| **Status Pill & Chip** | `9999px` (`--radius-pill`) | Dilengkapi titik indikator `6px` berwarna semantik |
+| **Status Tag & Chip** | `5px` (`--radius-chip`) | Tag persegi-halus bersih tanpa titik (*no pill, no dot*) |
 | **Avatar Personil** | `50%` (lingkaran) | Warna pastel lembut unik per personil (`Format.avatarBg`) |
 
 ---
@@ -102,7 +102,9 @@ Nakhoda digunakan setiap hari oleh staf Timja Pengawakan (memantau 396+ awak, se
 
 ## 6. Kartu KPI & Daftar Komponen Kunci
 
-- **4 Kartu KPI Terpisah:** Grid 4 kolom dengan jarak `14px`, radius `14px`, label jelas di atas, angka `Plus Jakarta Sans` Semibold `26–28px`, ikon halus di pojok kanan atas, dan teks pembanding di bawah. Pada Ringkasan, kartu KPI yang mengarah ke tindak lanjut bersifat interaktif (dapat diklik langsung ke modul terkait).
+- **Judul Layar Menonjol & Minim Subtext:** Setiap layar mengandalkan `h1` (`28px / 700`) dengan garis aksen oranye tipis di bawahnya tanpa paragraf penjelasan berulang di bawah judul maupun kartu.
+- **Kartu KPI dengan Ikon Besar Pudar di Kanan:** Grid 4 kolom dengan jarak `14px`, radius `14px`, angka `Plus Jakarta Sans` Bold `26–30px`, serta ikon besar (`68px`) di sisi kanan dengan efek *mask fade* lembut (tanpa kotak ikon pojok).
+- **Tanpa Pill + Dot & Tanpa Badge Merek:** Tag status memakai tag persegi-halus (`5px` radius) tanpa titik dekoratif; merek `Nakhoda` tampil bersih tanpa lencana `Dit. POA` di sampingnya.
 - **Tombol Aksi Sudut Kartu:** Memakai gaya `.btn-card-action` (outline lembut + teks kontras + ikon panah kanan) sehingga pengguna langsung sadar tombol dapat diklik.
 - **Papan Sijil 2D:** Sel deviasi beradius `8px`, warna menanjak ke negatif (`0` netral, `-1` merah muda lembut, `≤ -2` merah pekat tegas), hover baris mengundang klik menuju Pop-Up Detail Kapal 2-kolom.
 - **Zero-Emoji & Bebas Speedometer:** Diperiksa otomatis oleh `node lint_ui.js`.
