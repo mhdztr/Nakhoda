@@ -227,10 +227,20 @@ function lap_getPreviewData(token, params) {
       kapalDetailList = sijilRes.data.kapal;
     }
 
+    var periodeLabel = '';
+    if (ringkasanData && ringkasanData.aknMeta && ringkasanData.aknMeta.periode) {
+      periodeLabel = String(ringkasanData.aknMeta.periode);
+    }
+
     var payload = {
-      nomorDokumen: 'ND.AWAK/' + new Date().getFullYear() + '/POA-PSDKP',
+      nomorDokumen: '',
       tanggalCetak: new Date().toISOString(),
+      periodeLabel: periodeLabel,
       pencetak: session.nama || session.email,
+      penandaTangan: {
+        nama: session.nama || '',
+        nip: session.nip || ''
+      },
       jenisLaporan: jenis,
       ringkasan: ringkasanData,
       armada: kapalDetailList

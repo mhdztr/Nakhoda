@@ -2,7 +2,7 @@
 /**
  * html/Script_Laporan.html
  * Controller Klien Laporan Dinas & Ekspor Data Nakhoda (Permen KP 13/2025)
- * Nakhoda — Timja Pengawakan Dit. POA KKP RI
+ * Diselaraskan dengan PATRA (SIKAP) & Radar POA.
  */
 var LaporanView = (function () {
   'use strict';
@@ -26,15 +26,55 @@ var LaporanView = (function () {
 
   function _syncQuickInputsFromPrefs() {
     var cfg = _getActiveCfg();
+    var inpType = document.getElementById('lap-input-doctype');
     var inpNama = document.getElementById('lap-input-penandatangan');
     var inpNip = document.getElementById('lap-input-nip-penandatangan');
     var inpDeleg = document.getElementById('lap-input-delegasi');
     var inpKota = document.getElementById('lap-input-kota');
 
+    if (inpType) inpType.value = cfg.docType || 'nota_dinas';
     if (inpNama) inpNama.value = cfg.ttdNama || '';
     if (inpNip) inpNip.value = cfg.ttdNip || '';
     if (inpDeleg) inpDeleg.value = cfg.delegasiMode || 'LANGSUNG';
     if (inpKota) inpKota.value = cfg.kotaSurat || 'Jakarta';
+  }
+
+  function _renderScopeCheckboxes(selectedScopes) {
+    var box = document.getElementById('nd-scope-checks');
+    if (!box || typeof NDPrint.getScopes !== 'function') return;
+    var scopes = NDPrint.getScopes();
+    var sel = Array.isArray(selectedScopes) && selectedScopes.length
+      ? selectedScopes
+      : scopes.filter(function (s) { return s.defaultOn; }).map(function (s) { return s.id; });
+
+    box.innerHTML = scopes.map(function (s) {
+      var checked = sel.indexOf(s.id) !== -1 ? ' checked' : '';
+      return '<label class="nd-chk">' +
+        '<input type="checkbox" name="nd-scope-item" value="' + Format.escape(s.id) + '"' + checked + '>' +
+        '<span>' + Format.escape(s.label) + '</span>' +
+      '</label>';
+    }).join('');
+
+    var inputs = box.querySelectorAll('input[name="nd-scope-item"]');
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].addEventListener('change', _updateScopeCount);
+    }
+    _updateScopeCount();
+  }
+
+  function _readSelectedScopes() {
+    var box = document.getElementById('nd-scope-checks');
+    if (!box) return null;
+    var checked = box.querySelectorAll('input[name="nd-scope-item"]:checked');
+    var out = [];
+    for (var i = 0; i < checked.length; i++) out.push(checked[i].value);
+    return out;
+  }
+
+  function _updateScopeCount() {
+    var cntEl = document.getElementById('nd-scope-count');
+    var sel = _readSelectedScopes() || [];
+    if (cntEl) cntEl.textContent = sel.length ? (sel.length + ' bagian dipilih') : 'Belum ada bagian dipilih';
   }
 
   function _populateModalFromPrefs() {
@@ -43,13 +83,15 @@ var LaporanView = (function () {
       var el = document.getElementById(id);
       if (el) el.value = val !== undefined && val !== null ? val : '';
     };
-    setVal('nd-f-type', cfg.docType || 'laporan_ringkas');
+    setVal('nd-f-type', cfg.docType || 'nota_dinas');
     setVal('nd-f-tgl', cfg.tanggal || '');
     setVal('nd-f-nomor', cfg.nomor || '');
     setVal('nd-f-kota', cfg.kotaSurat || 'Jakarta');
     setVal('nd-f-yth', cfg.yth || '');
+    setVal('nd-f-dari', cfg.dari || cfg.ttdJabatan || 'Ketua Tim Kerja Pengawakan');
+    setVal('nd-f-alamat-tujuan', cfg.alamatTujuan || 'Tempat');
     setVal('nd-f-sifat', cfg.sifat || 'Biasa');
-    setVal('nd-f-lampiran', cfg.lampiran || '-');
+    setVal('nd-f-lampiran', cfg.lampiran || '');
     setVal('nd-f-hal', cfg.hal || '');
     setVal('nd-f-delegasi', cfg.delegasiMode || 'LANGSUNG');
     setVal('nd-f-ttd-jab', cfg.ttdJabatan || '');
@@ -57,14 +99,22 @@ var LaporanView = (function () {
     setVal('nd-f-ttd-nip', cfg.ttdNip || '');
     setVal('nd-f-ttd-mode', cfg.ttdMode || 'basah');
     setVal('nd-f-paper', cfg.paperSize || 'a4');
+    setVal('nd-f-orient', cfg.orientation || 'auto');
     setVal('nd-f-kop-kementerian', cfg.kopKementerian || '');
     setVal('nd-f-kop-alamat', cfg.kopAlamat || '');
     setVal('nd-f-tembusan', cfg.tembusan || '');
 
     var elLogo = document.getElementById('nd-f-logo');
+    var elApp = document.getElementById('nd-f-app');
     var elStrip = document.getElementById('nd-f-strip');
-    if (elLogo) elLogo.checked = cfg.withLogo !== false;
+    if (elLogo) {
+      elLogo.disabled = false;
+      elLogo.checked = cfg.withLogo !== false;
+    }
+    if (elApp) elApp.checked = cfg.includeAppendices !== false;
     if (elStrip) elStrip.checked = cfg.stripTitle !== false;
+
+    _renderScopeCheckboxes(cfg.scopes);
     _syncModalVisibility();
   }
 
@@ -73,16 +123,24 @@ var LaporanView = (function () {
       var el = document.getElementById(id);
       return el ? el.value : fb;
     };
+    var prev = _getActiveCfg();
+    var docType = getVal('nd-f-type', 'nota_dinas');
+    var isSurat = (docType === 'surat_dinas' || docType === 'laporan_surat');
     var elLogo = document.getElementById('nd-f-logo');
+    var elApp = document.getElementById('nd-f-app');
     var elStrip = document.getElementById('nd-f-strip');
+    var scopes = _readSelectedScopes();
+
     return {
-      docType: getVal('nd-f-type', 'laporan_ringkas'),
+      docType: docType,
       tanggal: getVal('nd-f-tgl', ''),
       nomor: getVal('nd-f-nomor', ''),
       kotaSurat: getVal('nd-f-kota', 'Jakarta'),
       yth: getVal('nd-f-yth', ''),
+      dari: getVal('nd-f-dari', ''),
+      alamatTujuan: getVal('nd-f-alamat-tujuan', 'Tempat'),
       sifat: getVal('nd-f-sifat', 'Biasa'),
-      lampiran: getVal('nd-f-lampiran', '-'),
+      lampiran: getVal('nd-f-lampiran', ''),
       hal: getVal('nd-f-hal', ''),
       delegasiMode: getVal('nd-f-delegasi', 'LANGSUNG'),
       ttdJabatan: getVal('nd-f-ttd-jab', ''),
@@ -90,19 +148,38 @@ var LaporanView = (function () {
       ttdNip: getVal('nd-f-ttd-nip', ''),
       ttdMode: getVal('nd-f-ttd-mode', 'basah'),
       paperSize: getVal('nd-f-paper', 'a4'),
+      orientation: getVal('nd-f-orient', 'auto'),
       kopKementerian: getVal('nd-f-kop-kementerian', ''),
       kopAlamat: getVal('nd-f-kop-alamat', ''),
       tembusan: getVal('nd-f-tembusan', ''),
-      withLogo: elLogo ? elLogo.checked : true,
-      stripTitle: elStrip ? elStrip.checked : true
+      withLogo: isSurat ? (elLogo ? elLogo.checked : true) : (prev.withLogo !== false),
+      includeAppendices: elApp ? elApp.checked : true,
+      stripTitle: elStrip ? elStrip.checked : true,
+      scopes: (scopes && scopes.length) ? scopes : prev.scopes
     };
   }
 
   function _syncModalVisibility() {
     var typeEl = document.getElementById('nd-f-type');
-    var notaEl = document.getElementById('nd-nota-fields');
-    if (notaEl && typeEl) {
-      notaEl.style.display = typeEl.value === 'laporan' ? 'none' : '';
+    var dt = typeEl ? typeEl.value : 'nota_dinas';
+    var isSurat = (dt === 'surat_dinas' || dt === 'laporan_surat');
+
+    var dariGrp = document.getElementById('nd-dari-grp');
+    var alamatGrp = document.getElementById('nd-alamat-tujuan-grp');
+    var sifatGrp = document.getElementById('nd-sifat-grp');
+    if (dariGrp) dariGrp.classList.toggle('hidden', isSurat);
+    if (alamatGrp) alamatGrp.classList.toggle('hidden', !isSurat);
+    if (sifatGrp) sifatGrp.classList.toggle('hidden', !isSurat);
+
+    var elLogo = document.getElementById('nd-f-logo');
+    if (elLogo) {
+      if (!isSurat) {
+        elLogo.checked = false;
+        elLogo.disabled = true;
+      } else {
+        if (elLogo.disabled) elLogo.checked = true;
+        elLogo.disabled = false;
+      }
     }
   }
 
@@ -133,7 +210,12 @@ var LaporanView = (function () {
     var btnSaveOnly = document.getElementById('btn-nd-save-only');
     if (btnSaveOnly) {
       btnSaveOnly.onclick = function () {
-        NDPrint.savePrefs(_readModalPrefs());
+        var next = _readModalPrefs();
+        if (!next.scopes || !next.scopes.length) {
+          Toast.error('Pilih minimal satu bagian data laporan.');
+          return;
+        }
+        NDPrint.savePrefs(next);
         _syncQuickInputsFromPrefs();
         _render();
         if (typeof Modal !== 'undefined' && Modal.close) Modal.close('modal-nd-print');
@@ -145,6 +227,10 @@ var LaporanView = (function () {
     if (btnSavePrint) {
       btnSavePrint.onclick = function () {
         var next = _readModalPrefs();
+        if (!next.scopes || !next.scopes.length) {
+          Toast.error('Pilih minimal satu bagian data laporan.');
+          return;
+        }
         NDPrint.savePrefs(next);
         _syncQuickInputsFromPrefs();
         _render();
@@ -167,6 +253,7 @@ var LaporanView = (function () {
       };
     }
 
+    var inpType = document.getElementById('lap-input-doctype');
     var inpNama = document.getElementById('lap-input-penandatangan');
     var inpNip = document.getElementById('lap-input-nip-penandatangan');
     var inpDeleg = document.getElementById('lap-input-delegasi');
@@ -174,6 +261,7 @@ var LaporanView = (function () {
 
     var saveQuick = function () {
       NDPrint.savePrefs({
+        docType: inpType ? inpType.value : 'nota_dinas',
         ttdNama: inpNama ? inpNama.value.trim() : '',
         ttdNip: inpNip ? inpNip.value.trim() : '',
         delegasiMode: inpDeleg ? inpDeleg.value : 'LANGSUNG',
@@ -181,6 +269,7 @@ var LaporanView = (function () {
       });
       _render();
     };
+    if (inpType) inpType.addEventListener('change', saveQuick);
     if (inpNama) inpNama.addEventListener('input', saveQuick);
     if (inpNip) inpNip.addEventListener('input', saveQuick);
     if (inpDeleg) inpDeleg.addEventListener('change', saveQuick);
@@ -210,7 +299,7 @@ var LaporanView = (function () {
         var msg = (err && err.message) ? err.message : 'Gagal memuat preview laporan.';
         var sheetEl = document.getElementById('lembar-cetak-dinas');
         if (sheetEl) {
-          sheetEl.innerHTML = '<div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border:1px solid var(--negative); background:var(--pill-negative-bg); border-radius:var(--radius-control); color:var(--pill-negative-ink);">' +
+          sheetEl.innerHTML = '<div style="display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:210mm; margin:0 auto; padding:12px 16px; border:1px solid var(--negative); background:var(--pill-negative-bg); border-radius:var(--radius-control); color:var(--pill-negative-ink);">' +
             '<span>' + Format.escape(msg) + '</span>' +
             '<button type="button" class="btn btn-secondary-sm" onclick="LaporanView.loadPreview()">Coba lagi</button>' +
           '</div>';

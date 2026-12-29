@@ -26,18 +26,27 @@
     </div>
   </div>
 
-  <!-- Pengaturan Cepat Penandatangan Sebelum Cetak (Tidak Tercetak) -->
-  <div class="card no-print" style="width:100%; max-width:860px; margin:0 auto; padding:16px 20px;">
-    <div style="display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap;">
-      <div style="flex:1 1 220px; display:flex; flex-direction:column;">
+  <!-- Pengaturan Cepat Naskah & Penandatangan Sebelum Cetak (Tidak Tercetak) -->
+  <div class="card no-print" style="width:100%; max-width:210mm; margin:0 auto; padding:14px 18px;">
+    <div class="nd-quick-grid">
+      <div style="min-width:0; display:flex; flex-direction:column;">
+        <label class="form-label" for="lap-input-doctype" style="display:block; margin-bottom:5px;">Bentuk naskah</label>
+        <select id="lap-input-doctype" class="form-control-md" style="width:100%;">
+          <option value="nota_dinas">Nota Dinas (Tanpa Logo)</option>
+          <option value="surat_dinas">Surat Dinas (Berlogo KKP)</option>
+          <option value="laporan">Nota Dinas + Lengkap (A&ndash;D)</option>
+          <option value="laporan_surat">Surat Dinas + Lengkap (A&ndash;D)</option>
+        </select>
+      </div>
+      <div style="min-width:0; display:flex; flex-direction:column;">
         <label class="form-label" for="lap-input-penandatangan" style="display:block; margin-bottom:5px;">Nama pejabat penandatangan</label>
         <input type="text" id="lap-input-penandatangan" class="form-control-md" style="width:100%;" placeholder="Eris Riswandi">
       </div>
-      <div style="flex:1 1 180px; display:flex; flex-direction:column;">
+      <div style="min-width:0; display:flex; flex-direction:column;">
         <label class="form-label" for="lap-input-nip-penandatangan" style="display:block; margin-bottom:5px;">NIP pejabat</label>
-        <input type="text" id="lap-input-nip-penandatangan" class="form-control-md mono" style="width:100%;" placeholder="Contoh: 198207152006041002">
+        <input type="text" id="lap-input-nip-penandatangan" class="form-control-md mono" style="width:100%;" placeholder="198207152006041002">
       </div>
-      <div style="flex:0 1 180px; display:flex; flex-direction:column;">
+      <div style="min-width:0; display:flex; flex-direction:column;">
         <label class="form-label" for="lap-input-delegasi" style="display:block; margin-bottom:5px;">Delegasi</label>
         <select id="lap-input-delegasi" class="form-control-md" style="width:100%;">
           <option value="LANGSUNG">Langsung</option>
@@ -45,39 +54,41 @@
           <option value="UB">a.n. Dirjen PSDKP u.b.</option>
         </select>
       </div>
-      <div style="flex:0 1 140px; display:flex; flex-direction:column;">
+      <div style="min-width:0; display:flex; flex-direction:column;">
         <label class="form-label" for="lap-input-kota" style="display:block; margin-bottom:5px;">Kota</label>
         <input type="text" id="lap-input-kota" class="form-control-md" style="width:100%;" placeholder="Jakarta">
       </div>
     </div>
   </div>
 
-  <!-- Pratinjau Lembar Dinas Cetak A4 (Permen KP 13/2025) -->
-  <div class="card" style="width:100%; max-width:860px; margin:0 auto; padding:20mm 20mm 25mm 30mm; background:#FFFFFF; color:#000000; overflow-x:auto; box-shadow:0 10px 30px -8px rgba(15, 20, 28, 0.12), 0 0 0 1px rgba(15, 20, 28, 0.06);" id="lembar-cetak-dinas">
-    <div id="lap-narasi-temuan" style="font-size:13px; color:var(--muted); text-align:center; padding:32px 0;">
+  <!-- Pratinjau Lembar Dinas Cetak A4/F4 (Permen KP 13/2025 — Halaman 1 Pengantar + Halaman 2+ Lampiran) -->
+  <div class="nd-preview-stage" id="lembar-cetak-dinas">
+    <div id="lap-narasi-temuan" class="card" style="width:100%; max-width:210mm; margin:0 auto; font-size:13px; color:var(--muted); text-align:center; padding:48px 24px;">
       Memuat pratinjau naskah dinas Permen KP 13/2025...
     </div>
   </div>
 
 </div>
 
-<!-- ── MODAL PENGATURAN KOP & SURAT DINAS (PERMEN KP 13/2025) ── -->
+<!-- ── MODAL PENGATURAN KOP & SURAT DINAS (PERMEN KP 13/2025 — SELARAS PATRA & RADAR POA) ── -->
 <div id="modal-nd-print" class="modal-overlay">
-  <div class="modal-box" style="max-width:680px; width:95%;">
+  <div class="modal-box" style="max-width:660px; width:95%;">
     <div class="modal-header">
       <div>
-        <div class="modal-title">Pengaturan Format Surat &amp; Kop Dinas</div>
+        <div class="modal-title">Pengaturan Cetak &amp; Format Naskah Dinas</div>
         <div style="font-size:12px; color:var(--muted); margin-top:2px;">Standar Permen KP Nomor 13 Tahun 2025 &middot; Ditjen PSDKP</div>
       </div>
       <button type="button" class="modal-close" aria-label="Tutup modal" onclick="Modal.close('modal-nd-print')">&times;</button>
     </div>
-    <div class="modal-body" style="max-height:72vh; overflow-y:auto;">
+    <div class="modal-body" style="max-height:74vh; overflow-y:auto;">
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
         <div class="form-group">
-          <label class="form-label" for="nd-f-type">Bentuk Laporan</label>
+          <label class="form-label" for="nd-f-type">Bentuk Naskah</label>
           <select id="nd-f-type" class="form-control-md">
-            <option value="laporan_ringkas">Laporan Ringkas (Kepada Pimpinan)</option>
-            <option value="laporan">Laporan Kedinasan Lengkap (A–D)</option>
+            <option value="nota_dinas">Nota Dinas (Internal &mdash; Tanpa Logo)</option>
+            <option value="surat_dinas">Surat Dinas (Resmi &mdash; Kop Berlogo KKP)</option>
+            <option value="laporan">Nota Dinas + Lampiran Lengkap (A&ndash;D)</option>
+            <option value="laporan_surat">Surat Dinas + Lampiran Lengkap (A&ndash;D)</option>
           </select>
         </div>
         <div class="form-group">
@@ -85,103 +96,142 @@
           <input type="date" id="nd-f-tgl" class="form-control-md" onkeydown="return false" onpaste="return false" ondrop="return false">
         </div>
       </div>
+
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
         <div class="form-group">
-          <label class="form-label" for="nd-f-nomor">Nomor Naskah (opsional)</label>
-          <input type="text" id="nd-f-nomor" class="form-control-md" placeholder="Kosongkan jika tanpa nomor">
+          <label class="form-label" for="nd-f-yth">Yth. (Tujuan)</label>
+          <input type="text" id="nd-f-yth" class="form-control-md" placeholder="Direktur Pengendalian Operasi Armada">
         </div>
-        <div class="form-group">
-          <label class="form-label" for="nd-f-kota">Kota Penandatanganan</label>
-          <input type="text" id="nd-f-kota" class="form-control-md" placeholder="Jakarta">
+        <div class="form-group" id="nd-dari-grp">
+          <label class="form-label" for="nd-f-dari">Dari (Pengirim)</label>
+          <input type="text" id="nd-f-dari" class="form-control-md" placeholder="Ketua Tim Kerja Pengawakan">
         </div>
-      </div>
-      <div id="nd-nota-fields">
-        <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px;">
-          <div class="form-group">
-            <label class="form-label" for="nd-f-yth">Yth. (Tujuan)</label>
-            <input type="text" id="nd-f-yth" class="form-control-md" placeholder="Direktur Pengendalian Operasi Armada">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="nd-f-sifat">Sifat</label>
-            <select id="nd-f-sifat" class="form-control-md">
-              <option value="Biasa">Biasa</option>
-              <option value="Penting">Penting</option>
-              <option value="Segera">Segera</option>
-              <option value="Rahasia">Rahasia</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="nd-f-lampiran">Lampiran</label>
-          <input type="text" id="nd-f-lampiran" class="form-control-md" placeholder="-">
+        <div class="form-group hidden" id="nd-alamat-tujuan-grp">
+          <label class="form-label" for="nd-f-alamat-tujuan">Alamat Tujuan (di ...)</label>
+          <input type="text" id="nd-f-alamat-tujuan" class="form-control-md" placeholder="Tempat">
         </div>
       </div>
+
       <div class="form-group">
         <label class="form-label" for="nd-f-hal">Hal / Judul Laporan</label>
         <input type="text" id="nd-f-hal" class="form-control-md" placeholder="Laporan Konsolidasi Situasi Pengawakan Armada">
       </div>
+
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-        <div class="form-group">
-          <label class="form-label" for="nd-f-delegasi">Delegasi Penandatangan</label>
-          <select id="nd-f-delegasi" class="form-control-md">
-            <option value="LANGSUNG">Penandatangan Langsung</option>
-            <option value="AN">a.n. Dirjen PSDKP</option>
-            <option value="UB">a.n. Dirjen PSDKP u.b.</option>
-          </select>
-        </div>
         <div class="form-group">
           <label class="form-label" for="nd-f-ttd-jab">Jabatan Penandatangan</label>
           <input type="text" id="nd-f-ttd-jab" class="form-control-md" placeholder="Ketua Tim Kerja Pengawakan">
         </div>
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
         <div class="form-group">
           <label class="form-label" for="nd-f-ttd-nama">Nama Penandatangan</label>
           <input type="text" id="nd-f-ttd-nama" class="form-control-md" placeholder="Nama lengkap">
         </div>
-        <div class="form-group">
-          <label class="form-label" for="nd-f-ttd-nip">NIP (opsional)</label>
-          <input type="text" id="nd-f-ttd-nip" class="form-control-md mono" placeholder="198207152006041002">
+      </div>
+
+      <!-- Cakupan Data Laporan -->
+      <div id="nd-scope-box" class="nd-scope-box">
+        <div class="nd-scope-hd">
+          <span>Cakupan Data Laporan</span>
+          <span class="nd-scope-count" id="nd-scope-count">4 bagian dipilih</span>
         </div>
+        <div class="nd-scope-grid" id="nd-scope-checks"></div>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-        <div class="form-group">
-          <label class="form-label" for="nd-f-ttd-mode">Blok Tanda Tangan</label>
-          <select id="nd-f-ttd-mode" class="form-control-md">
-            <option value="basah">Ruang Tanda Tangan Basah</option>
-            <option value="tte">Penanda TTE SRIKANDI (${ttd_pengirim})</option>
-          </select>
+
+      <!-- Pengaturan Lanjutan -->
+      <details class="nd-adv-box" id="nd-adv-box">
+        <summary class="nd-adv-toggle">Pengaturan Lanjutan (Nomor Naskah, TTE SRIKANDI, Tembusan, Kop &amp; Tata Letak)</summary>
+        <div class="nd-adv-body">
+          <div class="form-group">
+            <label class="form-label" for="nd-f-nomor">Nomor Naskah (opsional)</label>
+            <input type="text" id="nd-f-nomor" class="form-control-md" placeholder="Kosongkan jika tanpa nomor">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group hidden" id="nd-sifat-grp">
+              <label class="form-label" for="nd-f-sifat">Sifat (Surat Dinas)</label>
+              <select id="nd-f-sifat" class="form-control-md">
+                <option value="Biasa">Biasa</option>
+                <option value="Penting">Penting</option>
+                <option value="Segera">Segera</option>
+                <option value="Rahasia">Rahasia</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="nd-f-lampiran">Lampiran</label>
+              <input type="text" id="nd-f-lampiran" class="form-control-md" placeholder="Otomatis sesuai jumlah lampiran">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="nd-f-paper">Ukuran Kertas</label>
+              <select id="nd-f-paper" class="form-control-md">
+                <option value="a4">A4 (210 &times; 297 mm, Standar)</option>
+                <option value="f4">F4 / Folio (215 &times; 330 mm)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="nd-f-orient">Orientasi Halaman</label>
+              <select id="nd-f-orient" class="form-control-md">
+                <option value="auto">Otomatis (Potret + Lampiran Lanskap)</option>
+                <option value="portrait">Semua Potret</option>
+                <option value="landscape">Semua Lanskap</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="nd-f-delegasi">Delegasi Penandatangan</label>
+              <select id="nd-f-delegasi" class="form-control-md">
+                <option value="LANGSUNG">Penandatangan Langsung</option>
+                <option value="AN">a.n. Dirjen PSDKP</option>
+                <option value="UB">a.n. Dirjen PSDKP u.b.</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="nd-f-kota">Kota Penandatanganan</label>
+              <input type="text" id="nd-f-kota" class="form-control-md" placeholder="Jakarta">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="nd-f-ttd-mode">Blok Tanda Tangan</label>
+              <select id="nd-f-ttd-mode" class="form-control-md">
+                <option value="basah">Ruang Tanda Tangan Basah</option>
+                <option value="tte">Penanda TTE SRIKANDI (${ttd_pengirim})</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="nd-f-ttd-nip">NIP (opsional)</label>
+              <input type="text" id="nd-f-ttd-nip" class="form-control-md mono" placeholder="198207152006041002">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nd-f-kop-kementerian">Nama Kementerian (Kop Surat)</label>
+            <input type="text" id="nd-f-kop-kementerian" class="form-control-md" placeholder="KEMENTERIAN KELAUTAN DAN PERIKANAN">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nd-f-kop-alamat">Alamat &amp; Kontak Kop Surat</label>
+            <textarea id="nd-f-kop-alamat" class="form-control-md" rows="3" style="padding-top:6px; padding-bottom:6px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nd-f-tembusan">Tembusan (opsional, 1 per baris)</label>
+            <textarea id="nd-f-tembusan" class="form-control-md" rows="2" style="padding-top:6px; padding-bottom:6px;" placeholder="Arsip"></textarea>
+          </div>
+          <div class="nd-opts-grid">
+            <label class="nd-chk">
+              <input type="checkbox" id="nd-f-logo">
+              <span>Logo KKP pada kop (khusus Surat Dinas)</span>
+            </label>
+            <label class="nd-chk">
+              <input type="checkbox" id="nd-f-app" checked>
+              <span>Sertakan lampiran rincian lanjutan</span>
+            </label>
+            <label class="nd-chk">
+              <input type="checkbox" id="nd-f-strip" checked>
+              <span>Format nama tanpa gelar (Permen KP)</span>
+            </label>
+          </div>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="nd-f-paper">Ukuran Kertas</label>
-          <select id="nd-f-paper" class="form-control-md">
-            <option value="a4">A4 (210 &times; 297 mm, Standar)</option>
-            <option value="f4">F4 / Folio (215 &times; 330 mm)</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="nd-f-kop-kementerian">Nama Kementerian (Kop Surat)</label>
-        <input type="text" id="nd-f-kop-kementerian" class="form-control-md" placeholder="KEMENTERIAN KELAUTAN DAN PERIKANAN">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="nd-f-kop-alamat">Alamat &amp; Kontak Kop Surat</label>
-        <textarea id="nd-f-kop-alamat" class="form-control-md" rows="3" style="padding-top:6px; padding-bottom:6px;"></textarea>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="nd-f-tembusan">Tembusan (opsional, 1 per baris)</label>
-        <textarea id="nd-f-tembusan" class="form-control-md" rows="2" style="padding-top:6px; padding-bottom:6px;" placeholder="Arsip"></textarea>
-      </div>
-      <div style="display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--text);">
-        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-          <input type="checkbox" id="nd-f-logo" checked>
-          <span>Tampilkan logo KKP pada kop</span>
-        </label>
-        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-          <input type="checkbox" id="nd-f-strip" checked>
-          <span>Format nama tanpa gelar (Permen KP)</span>
-        </label>
-      </div>
+      </details>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary-md" onclick="Modal.close('modal-nd-print')">Batal</button>
