@@ -3,6 +3,7 @@
 # Dokumentasi & Desain
 *.md
 LICENSE
+docs/**
 
 # Konfigurasi & Lingkungan Lokal
 .clasp.json
