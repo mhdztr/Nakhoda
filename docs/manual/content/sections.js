@@ -5,12 +5,11 @@
  */
 
 function fig(id, num, caption, imgFile, frameClass = '') {
+  const cls = frameClass ? `shot ${frameClass}` : 'shot';
   return `
     <div class="figure-block" id="${id}">
       <span class="pdf-anchor">@@ANCHOR:${id}@@</span>
-      <div class="screenshot-frame ${frameClass}">
-        <img src="{{IMG:${imgFile}}}" alt="${caption}">
-      </div>
+      <img class="${cls}" src="{{IMG:${imgFile}}}" alt="${caption}">
       <div class="caption"><span class="cap-label">Gambar ${num}.</span> ${caption}</div>
     </div>
   `;

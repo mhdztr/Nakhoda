@@ -9,7 +9,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 let pw;
-for (const p of ['/tmp/patra-pw/node_modules/playwright', '/home/pinefeast/node_modules/playwright', 'playwright']) {
+for (const p of ['/usr/lib/node_modules/omniroute/node_modules/playwright', '/tmp/patra-pw/node_modules/playwright', '/home/pinefeast/node_modules/playwright', 'playwright']) {
   try { pw = require(p); break; } catch (_) { }
 }
 if (!pw) throw new Error('Playwright tidak ditemukan.');
@@ -607,41 +607,33 @@ function buildBaseStyles(isPass1, isFrontMatter) {
       color: var(--charcoal);
     }
 
+    /* Tangkapan Layar Full-Width & Modal (gaya Radar POA: tanpa mat putih, border menempel pas di tepi gambar) */
     .figure-block {
       position: relative;
-      margin: 3.2mm 0 4.2mm 0;
+      margin: 4.5mm 0 5.5mm 0;
       text-align: center;
       page-break-inside: avoid;
       break-inside: avoid;
     }
-    .screenshot-frame {
-      display: inline-block;
-      width: 96%;
-      border: 0.7pt solid var(--border-strong);
-      border-radius: 4px;
-      overflow: hidden;
-      background: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(22, 27, 34, 0.06);
-    }
-    .screenshot-frame.frame-modal {
-      width: 74%;
-    }
-    .screenshot-frame.frame-narrow {
-      width: 58%;
-    }
-    .screenshot-frame img {
+    .shot {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 78mm;
-      object-fit: contain;
+      max-height: 112mm;
+      margin: 0 auto;
+      border: 0.65pt solid var(--border-strong);
+      border-radius: 5px;
       background: #FFFFFF;
     }
-    .screenshot-frame.frame-modal img {
-      max-height: 76mm;
+    .shot.frame-modal {
+      width: auto;
+      max-width: 116mm;
+      max-height: 104mm;
     }
-    .screenshot-frame.frame-narrow img {
-      max-height: 58mm;
+    .shot.frame-narrow {
+      width: auto;
+      max-width: 88mm;
+      max-height: 82mm;
     }
 
     .caption, .table-caption {
@@ -1153,9 +1145,28 @@ async function bakeFlatCoverImages(browser, loginPhotoUri) {
   return result;
 }
 
+function resolveChromiumExecutable() {
+  try {
+    const def = pw.chromium.executablePath();
+    if (def && fs.existsSync(def)) return def;
+  } catch (_) {}
+  const cacheDir = path.join(process.env.HOME || '/home/pinefeast', '.cache/ms-playwright');
+  if (fs.existsSync(cacheDir)) {
+    const dirs = fs.readdirSync(cacheDir).filter((d) => d.startsWith('chromium-')).sort().reverse();
+    for (const d of dirs) {
+      for (const rel of ['chrome-linux64/chrome', 'chrome-linux/chrome']) {
+        const p = path.join(cacheDir, d, rel);
+        if (fs.existsSync(p)) return p;
+      }
+    }
+  }
+  return undefined;
+}
+
 async function main() {
   const assets = loadAssets();
-  const browser = await pw.chromium.launch({ headless: true });
+  const executablePath = resolveChromiumExecutable();
+  const browser = await pw.chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
 
   try {
     console.log('[Prep] Merender foto sampul ke JPEG RGB datar (anti-artefak PDF)...');

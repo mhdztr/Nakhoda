@@ -9,7 +9,7 @@ const path = require('path');
 const vm = require('vm');
 
 let pw;
-for (const p of ['/tmp/patra-pw/node_modules/playwright', '/home/pinefeast/node_modules/playwright', 'playwright']) {
+for (const p of ['/usr/lib/node_modules/omniroute/node_modules/playwright', '/tmp/patra-pw/node_modules/playwright', '/home/pinefeast/node_modules/playwright', 'playwright']) {
   try { pw = require(p); break; } catch (_) {}
 }
 if (!pw) throw new Error('Playwright tidak ditemukan di /tmp/patra-pw atau node_modules.');
