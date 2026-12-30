@@ -10,7 +10,7 @@ const { execFileSync } = require('child_process');
 
 let pw;
 for (const p of ['/tmp/patra-pw/node_modules/playwright', '/home/pinefeast/node_modules/playwright', 'playwright']) {
-  try { pw = require(p); break; } catch (_) {}
+  try { pw = require(p); break; } catch (_) { }
 }
 if (!pw) throw new Error('Playwright tidak ditemukan.');
 
@@ -20,7 +20,10 @@ const ROOT_DIR = path.resolve(__dirname, '../..');
 const MANUAL_DIR = __dirname;
 const SCREENSHOT_DIR = path.join(MANUAL_DIR, 'screenshots');
 const OUT_PDF = path.join(MANUAL_DIR, 'Panduan_Pengguna_Nakhoda_v1.0_2026.pdf');
-const TMP_PDF = path.join(MANUAL_DIR, '.tmp_pass1.pdf');
+const TMP_COVER = path.join(MANUAL_DIR, '.tmp_cover.pdf');
+const TMP_FRONT = path.join(MANUAL_DIR, '.tmp_front.pdf');
+const TMP_BODY_P1 = path.join(MANUAL_DIR, '.tmp_body_pass1.pdf');
+const TMP_BODY_P2 = path.join(MANUAL_DIR, '.tmp_body_final.pdf');
 
 function extractBase64Asset(filePath, regex, label) {
   const src = fs.readFileSync(filePath, 'utf8');
@@ -84,23 +87,14 @@ function renderTocRows(items, pageMap, kind) {
     .join('\n');
 }
 
-function buildHtmlDocument(assets, pageMap, isPass1) {
-  let bodyHtml = buildBodyHtml();
-  bodyHtml = bodyHtml.replace(/\{\{IMG:([^}]+)\}\}/g, (_, fname) => loadImageDataUri(fname.trim()));
-
+function buildBaseStyles(isPass1, isFrontMatter) {
   const anchorVisibilityCss = isPass1
     ? '.pdf-anchor { position: absolute; left: 0; top: 0; font-size: 4pt; color: #FEFEFE; line-height: 1; letter-spacing: 0; font-weight: 400; white-space: nowrap; pointer-events: none; }'
     : '.pdf-anchor { display: none; }';
 
-  return `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <title>Buku Panduan Pengguna Nakhoda v1.0 (2026)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <style>
+  const pageCounterExpr = isFrontMatter ? 'counter(page, lower-roman)' : 'counter(page)';
+
+  return `
     :root {
       --charcoal: #161B22;
       --charcoal-soft: #1F2630;
@@ -150,7 +144,7 @@ function buildHtmlDocument(assets, pageMap, isPass1) {
         padding-top: 2.8mm;
       }
       @bottom-right {
-        content: counter(page);
+        content: ${pageCounterExpr};
         font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 8.5pt;
         font-weight: 700;
@@ -437,39 +431,42 @@ function buildHtmlDocument(assets, pageMap, isPass1) {
     }
 
     /* ================================================================
-       FRONT MATTER (DAFTAR ISI, DAFTAR TABEL, DAFTAR GAMBAR)
+       FRONT MATTER (DAFTAR ISI, DAFTAR TABEL, DAFTAR GAMBAR -> i, ii, iii)
        ================================================================ */
     .front-page {
       page-break-before: always;
     }
+    .front-page:first-child {
+      page-break-before: auto;
+    }
     .front-title {
-      font-size: 15pt;
+      font-size: 14.5pt;
       font-weight: 800;
       color: var(--charcoal);
       letter-spacing: -0.02em;
-      margin: 0 0 6mm 0;
-      padding-bottom: 2.5mm;
+      margin: 0 0 4.5mm 0;
+      padding-bottom: 2.2mm;
       border-bottom: 1.2pt solid var(--orange);
     }
 
     .toc-list {
       display: flex;
       flex-direction: column;
-      gap: 1.45mm;
+      gap: 0.95mm;
     }
     .toc-list-compact {
-      gap: 1.05mm;
+      gap: 0.95mm;
     }
     .toc-row {
       display: flex;
       align-items: baseline;
-      font-size: 8.75pt;
-      line-height: 1.38;
+      font-size: 8.35pt;
+      line-height: 1.32;
     }
     .toc-lvl-1 {
       font-weight: 700;
       color: var(--ink);
-      margin-top: 1.2mm;
+      margin-top: 0.75mm;
     }
     .toc-lvl-2 {
       padding-left: 9mm;
@@ -529,7 +526,7 @@ function buildHtmlDocument(assets, pageMap, isPass1) {
        HALAMAN ISI
        ================================================================ */
     .body-start {
-      page-break-before: always;
+      display: block;
     }
     .page-break {
       page-break-before: always;
@@ -839,10 +836,21 @@ function buildHtmlDocument(assets, pageMap, isPass1) {
     .back-cover-foot strong {
       color: #FFFFFF;
     }
-  </style>
+  `;
+}
+
+function wrapHtml(styles, innerHtml) {
+  return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Buku Panduan Pengguna Nakhoda v1.0 (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>${styles}</style>
 </head>
 <body>
-
   <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
     <defs>
       <filter id="psdkp-crest-outline" x="-15%" y="-15%" width="130%" height="130%">
@@ -856,8 +864,16 @@ function buildHtmlDocument(assets, pageMap, isPass1) {
       </filter>
     </defs>
   </svg>
+  ${innerHtml}
+</body>
+</html>`;
+}
 
-  <!-- ══ HALAMAN 1: SAMPUL DEPAN ══ -->
+function buildCoverHtml(assets) {
+  return wrapHtml(
+    buildBaseStyles(false, false),
+    `
+  <!-- ══ SAMPUL DEPAN (TANPA NOMOR HALAMAN) ══ -->
   <section class="cover-page">
     <div class="cover-upper">
       <div class="cover-crew-layer">
@@ -906,17 +922,40 @@ function buildHtmlDocument(assets, pageMap, isPass1) {
         <span class="cover-foot-year">Versi 1.0, 2026</span>
       </div>
     </div>
-  </section>
+  </section>`
+  );
+}
 
-  <!-- ══ HALAMAN 2: DAFTAR ISI ══ -->
+function buildFrontMatterHtml(pageMap) {
+  return wrapHtml(
+    buildBaseStyles(false, true),
+    `
+  <!-- ══ HALAMAN PEMBUKA (i, ii, iii) ══ -->
   <section class="front-page">
     <h1 class="front-title">Daftar Isi</h1>
     <div class="toc-list">
+      <div class="toc-row toc-lvl-1">
+        <span class="toc-code toc-code-ch"></span>
+        <span class="toc-label">Daftar Isi</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">i</span>
+      </div>
+      <div class="toc-row toc-lvl-1">
+        <span class="toc-code toc-code-ch"></span>
+        <span class="toc-label">Daftar Tabel</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">ii</span>
+      </div>
+      <div class="toc-row toc-lvl-1">
+        <span class="toc-code toc-code-ch"></span>
+        <span class="toc-label">Daftar Gambar</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">iii</span>
+      </div>
       ${renderTocRows(TOC_ITEMS, pageMap, 'toc')}
     </div>
   </section>
 
-  <!-- ══ HALAMAN 3: DAFTAR TABEL ══ -->
   <section class="front-page">
     <h1 class="front-title">Daftar Tabel</h1>
     <div class="toc-list">
@@ -924,20 +963,28 @@ function buildHtmlDocument(assets, pageMap, isPass1) {
     </div>
   </section>
 
-  <!-- ══ HALAMAN 4: DAFTAR GAMBAR ══ -->
   <section class="front-page">
     <h1 class="front-title">Daftar Gambar</h1>
     <div class="toc-list toc-list-compact">
       ${renderTocRows(FIGURE_ITEMS, pageMap, 'fig')}
     </div>
-  </section>
+  </section>`
+  );
+}
 
-  <!-- ══ HALAMAN ISI (BAB I SAMPAI XI) ══ -->
+function buildBodyAndBackHtml(assets, isPass1) {
+  let bodyHtml = buildBodyHtml();
+  bodyHtml = bodyHtml.replace(/\{\{IMG:([^}]+)\}\}/g, (_, fname) => loadImageDataUri(fname.trim()));
+
+  return wrapHtml(
+    buildBaseStyles(isPass1, false),
+    `
+  <!-- ══ HALAMAN ISI (BAB I PENDAHULUAN MULAI DARI HALAMAN 1) ══ -->
   <main class="body-start">
     ${bodyHtml}
   </main>
 
-  <!-- ══ SAMPUL BELAKANG ══ -->
+  <!-- ══ SAMPUL BELAKANG (TANPA NOMOR HALAMAN) ══ -->
   <section class="back-cover-page">
     <div class="back-cover-bottom-rule"></div>
     <div class="back-cover-crew-wrap">
@@ -960,10 +1007,8 @@ function buildHtmlDocument(assets, pageMap, isPass1) {
       <div><strong>Timja Pengawakan Armada Pengawasan</strong></div>
       <div>Direktorat Pemantauan dan Operasi Armada, Gedung Mina Bahari IV, Jl. Medan Merdeka Timur No. 16, Jakarta Pusat 10110</div>
     </div>
-  </section>
-
-</body>
-</html>`;
+  </section>`
+  );
 }
 
 async function renderPdf(browser, html, outPath) {
@@ -1118,24 +1163,28 @@ async function main() {
     assets.coverCrewBakedUri = baked.coverCrewBakedUri;
     assets.backCrewBakedUri = baked.backCrewBakedUri;
 
-    console.log('[Pass 1] Merender PDF sementara untuk memetakan nomor halaman...');
-    const pass1Html = buildHtmlDocument(assets, {}, true);
-    await renderPdf(browser, pass1Html, TMP_PDF);
+    console.log('[Pass 1] Merender bagian isi sementara untuk memetakan nomor halaman (Bab I = 1)...');
+    await renderPdf(browser, buildBodyAndBackHtml(assets, true), TMP_BODY_P1);
 
-    const pageMap = extractAnchorPageMap(TMP_PDF);
+    const pageMap = extractAnchorPageMap(TMP_BODY_P1);
     const allIds = [...TOC_ITEMS, ...TABLE_ITEMS, ...FIGURE_ITEMS].map((x) => x.id);
     const missing = allIds.filter((id) => pageMap[id] == null);
-    console.log(`  Terpetakan ${allIds.length - missing.length}/${allIds.length} anchor.`);
+    console.log(`  Terpetakan ${allIds.length - missing.length}/${allIds.length} anchor (Bab I = halaman ${pageMap['ch-1']}).`);
     if (missing.length) {
       console.warn('  PERINGATAN anchor belum terpetakan:', missing.join(', '));
     }
 
-    console.log('[Pass 2] Merender PDF final dengan Daftar Isi, Tabel, dan Gambar akurat...');
-    const pass2Html = buildHtmlDocument(assets, pageMap, false);
-    await renderPdf(browser, pass2Html, OUT_PDF);
+    console.log('[Pass 2] Merender Sampul (tanpa nomor), Halaman Pembuka (i-iii), dan Isi (1+)...');
+    await renderPdf(browser, buildCoverHtml(assets), TMP_COVER);
+    await renderPdf(browser, buildFrontMatterHtml(pageMap), TMP_FRONT);
+    await renderPdf(browser, buildBodyAndBackHtml(assets, false), TMP_BODY_P2);
+
+    execFileSync('pdfunite', [TMP_COVER, TMP_FRONT, TMP_BODY_P2, OUT_PDF]);
   } finally {
     await browser.close();
-    if (fs.existsSync(TMP_PDF)) fs.unlinkSync(TMP_PDF);
+    for (const f of [TMP_COVER, TMP_FRONT, TMP_BODY_P1, TMP_BODY_P2]) {
+      if (fs.existsSync(f)) fs.unlinkSync(f);
+    }
   }
 
   const info = execFileSync('pdfinfo', [OUT_PDF], { encoding: 'utf8' });
