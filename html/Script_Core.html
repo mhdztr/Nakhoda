@@ -85,6 +85,14 @@ var Modal = (function () {
     document.body.style.overflow = '';
   }
 
+  function closeAll() {
+    var activeModals = document.querySelectorAll('.modal-overlay.active');
+    Array.prototype.forEach.call(activeModals, function (m) {
+      m.classList.remove('active');
+    });
+    document.body.style.overflow = '';
+  }
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       var activeModals = document.querySelectorAll('.modal-overlay.active');
@@ -126,12 +134,13 @@ var Modal = (function () {
   return {
     open: open,
     close: close,
+    closeAll: closeAll,
     confirm: confirm
   };
 })();
 
 // ===========================================================================
-// 3. SLIDE-OVER SHEET CONTROLLER (DESIGN.md §6.3 — 480px)
+// 3. DETAIL POP-UP MODAL CONTROLLER (Centered Modal — DESIGN.md v2 §5.2)
 // ===========================================================================
 var Sheet = (function () {
   'use strict';
@@ -139,17 +148,40 @@ var Sheet = (function () {
   function open(panelId, overlayId) {
     var p = document.getElementById(panelId);
     var o = overlayId ? document.getElementById(overlayId) : null;
-    if (p) p.classList.remove('hidden');
     if (o) o.classList.add('active');
+    if (p) {
+      p.classList.remove('hidden');
+      p.classList.add('active');
+    }
     document.body.style.overflow = 'hidden';
   }
 
   function close(panelId, overlayId) {
     var p = document.getElementById(panelId);
     var o = overlayId ? document.getElementById(overlayId) : null;
-    if (p) p.classList.add('hidden');
+    if (p) {
+      p.classList.remove('active');
+      p.classList.add('hidden');
+    }
     if (o) o.classList.remove('active');
-    document.body.style.overflow = '';
+    if (!document.querySelector('.modal-overlay.active') && !document.querySelector('.sheet-overlay.active')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function closeAll() {
+    var activeSheets = document.querySelectorAll('.sheet-overlay.active');
+    Array.prototype.forEach.call(activeSheets, function (s) {
+      s.classList.remove('active');
+    });
+    var openPanels = document.querySelectorAll('.sheet-panel:not(.hidden)');
+    Array.prototype.forEach.call(openPanels, function (p) {
+      p.classList.remove('active');
+      p.classList.add('hidden');
+    });
+    if (!document.querySelector('.modal-overlay.active')) {
+      document.body.style.overflow = '';
+    }
   }
 
   function confirm(opts) {
@@ -175,6 +207,7 @@ var Sheet = (function () {
   return {
     open: open,
     close: close,
+    closeAll: closeAll,
     confirm: confirm
   };
 })();
@@ -293,7 +326,7 @@ var GlobalLoader = (function () {
   var LABEL_MAP = {
     'ringkasan_': 'Memuat Ringkasan...',
     'akn_': 'Memuat Komposisi AKN...',
-    'dir_syncSikap': 'Sync data SIKAP...',
+    'dir_syncSikap': 'Menyinkronkan data SIKAP...',
     'dir_': 'Memuat Direktori Awak...',
     'kom_saveSertifikat': 'Menyimpan sertifikat...',
     'kom_': 'Memuat Kompetensi...',
@@ -301,8 +334,8 @@ var GlobalLoader = (function () {
     'sijil_uploadSuratTugas': 'Mengunggah Surat Tugas...',
     'sijil_': 'Memuat Papan Sijil...',
     'keg_': 'Memuat Log Kegiatan...',
-    'lap_': 'Memuat Executive Report...',
-    'admin_': 'Memuat User & Audit Log...',
+    'lap_': 'Memuat Laporan Pimpinan...',
+    'admin_': 'Memuat Pengguna & Aktivitas...',
     'auth_': 'Memeriksa sesi...'
   };
 
@@ -405,7 +438,7 @@ function _markViewSynced(funcName) {
   var now = new Date();
   var h = now.getHours();
   var m = now.getMinutes();
-  el.textContent = 'Updated ' + (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
+  el.textContent = 'Diperbarui ' + (h < 10 ? '0' + h : h) + '.' + (m < 10 ? '0' + m : m);
 }
 
 function rpc(funcName, params) {
@@ -1150,8 +1183,10 @@ var Router = (function () {
     var lblEl = document.getElementById('mobile-route-label');
     if (lblEl) lblEl.textContent = routeLabels[cleanRoute] || 'Nakhoda';
 
-    // Tutup mobile nav jika terbuka
+    // Tutup mobile nav dan overlay modal/sheet yang mungkin masih terbuka
     ShellUI.closeMobileNav();
+    Modal.closeAll();
+    Sheet.closeAll();
 
     // Sembunyikan seluruh view yang ada di dalam #outlet-content
     var allViews = document.querySelectorAll('#outlet-content > .app-view, #outlet-content > .view-panel');

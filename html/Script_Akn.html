@@ -224,19 +224,18 @@ var AknView = (function () {
           '<tr>' +
             '<td>' +
               '<div class="cell-primary">' + (KATEGORI_LABELS[kat] || kat) + '</div>' +
-              '<div class="cell-sub mono">' + kat + '</div>' +
             '</td>' +
-            '<td class="text-right mono tnum" data-label="Dit. POA" style="color:var(--accent-ink); font-weight:600;">' + Format.number(poa) + '</td>' +
-            '<td class="text-right mono tnum" data-label="PSDKP" style="font-weight:600;">' + Format.number(kes) + '</td>' +
+            '<td class="text-right tnum" data-label="Dit. POA" style="color:var(--accent-ink); font-weight:700;">' + Format.number(poa) + '</td>' +
+            '<td class="text-right tnum" data-label="PSDKP" style="font-weight:600;">' + Format.number(kes) + '</td>' +
             '<td data-label="Proporsi pusat">' +
-              '<div style="display:flex; align-items:center; gap:8px;">' +
+              '<div style="display:flex; align-items:center; gap:10px;">' +
                 '<div class="track-bar" style="flex:1;">' +
                   '<div class="track-fill" style="width:' + pct + '%;"></div>' +
                 '</div>' +
-                '<span class="mono tnum" style="font-size:11px; width:44px; text-align:right;">' + pct + '%</span>' +
+                '<span class="tnum" style="font-size:12px; font-weight:600; color:var(--ink-secondary); width:40px; text-align:right;">' + pct + '%</span>' +
               '</div>' +
             '</td>' +
-            '<td class="text-right mono tnum" data-label="Dinamika">' + Format.deltaText(deltaKat) + '</td>' +
+            '<td class="text-right tnum" data-label="Perubahan">' + Format.deltaText(deltaKat) + '</td>' +
           '</tr>';
       });
 
@@ -275,8 +274,8 @@ var AknView = (function () {
       var ideal = row.idealArmada !== undefined ? row.idealArmada : (row.kebutuhan || 0);
       var diff = row.selisih || 0;
       var diffHtml = diff < 0
-        ? '<span class="delta-down mono">' + diff + '</span>'
-        : (diff > 0 ? '<span class="delta-up mono">+' + diff + '</span>' : '<span class="mono" style="color:var(--muted);">0</span>');
+        ? '<span class="delta-down tnum">' + diff + '</span>'
+        : (diff > 0 ? '<span class="delta-up tnum">+' + diff + '</span>' : '<span class="tnum" style="color:var(--muted);">0</span>');
       var badge = ideal === 0
         ? '<span class="pill pill-neutral">Penunjang</span>'
         : (diff >= 0
@@ -284,9 +283,9 @@ var AknView = (function () {
           : '<span class="pill pill-negative">Kurang ' + Math.abs(diff) + '</span>');
       return '<tr>' +
         '<td><div class="cell-primary">' + Format.escape(jbtName) + '</div></td>' +
-        '<td class="text-right mono tnum" data-label="Dit. POA" style="color:var(--accent-ink);">' + Format.number(row.poaPusat || 0) + '</td>' +
-        '<td class="text-right mono tnum" data-label="Eksisting" style="font-weight:600;">' + Format.number(row.eksisting || 0) + '</td>' +
-        '<td class="text-right mono tnum" data-label="Ideal">' + (ideal > 0 ? Format.number(ideal) : '-') + '</td>' +
+        '<td class="text-right tnum" data-label="Dit. POA" style="color:var(--accent-ink); font-weight:600;">' + Format.number(row.poaPusat || 0) + '</td>' +
+        '<td class="text-right tnum" data-label="Eksisting" style="font-weight:600;">' + Format.number(row.eksisting || 0) + '</td>' +
+        '<td class="text-right tnum" data-label="Ideal">' + (ideal > 0 ? Format.number(ideal) : '-') + '</td>' +
         '<td class="text-right" data-label="Selisih">' + diffHtml + '</td>' +
         '<td class="text-center" data-label="Ketercukupan">' + badge + '</td>' +
       '</tr>';
@@ -343,8 +342,8 @@ var AknView = (function () {
         '<td>' +
           '<div class="cell-primary">' + Format.escape(scopeLabel + ' — ' + (KATEGORI_LABELS[r.kategori] || r.kategori)) + '</div>' +
         '</td>' +
-        '<td class="text-right mono tnum" data-label="Jumlah" style="font-weight:600;">' + Format.number(r.jumlah) + '</td>' +
-        '<td class="mono" data-label="Waktu" style="font-size:11px; color:var(--muted);">' + Format.dateTime(r.timestamp) + '</td>' +
+        '<td class="text-right tnum" data-label="Jumlah" style="font-weight:600;">' + Format.number(r.jumlah) + '</td>' +
+        '<td class="tnum" data-label="Waktu" style="font-size:12px; color:var(--muted);">' + Format.dateTime(r.timestamp) + '</td>' +
         '<td data-label="Keterangan" style="font-size:12px; color:var(--muted);">' + Format.escape(r.keterangan || 'Terkalkulasi otomatis') + '</td>' +
       '</tr>';
     });

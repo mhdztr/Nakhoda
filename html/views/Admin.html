@@ -1,65 +1,85 @@
-<!-- html/views/Admin.html — Pengelolaan Pengguna, Persetujuan Akun, & Catatan Audit (Achromatic Ledger) -->
+<!-- html/views/Admin.html — Pengelolaan Pengguna, Persetujuan Akun, & Riwayat Aktivitas -->
 <div id="view-admin" class="app-view hidden">
 
-  <!-- Baris Judul & Temuan Data (DESIGN.md §5.1) -->
+  <!-- Baris Judul & Aksi Utama -->
   <div class="page-header">
     <div class="page-title-group">
-      <h1 class="page-title">User Access &amp; Audit Log</h1>
+      <h1 class="page-title">Pengguna &amp; Riwayat Aktivitas</h1>
     </div>
     <div class="page-actions">
       <button type="button" id="btn-admin-refresh" class="btn btn-secondary-md">
         <svg viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-        <span>Refresh</span>
+        <span>Muat ulang</span>
       </button>
     </div>
   </div>
 
-  <!-- Strip KPI Satu Kontainer (DESIGN.md §5.3) -->
+  <!-- 4 Kartu KPI Terpisah -->
   <div class="kpi-container">
     <div class="kpi-col">
-      <div class="kpi-label">Total pengguna terdaftar</div>
-      <div class="kpi-value-lead mono tnum" id="kpi-admin-total">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Total pengguna terdaftar</div>
+        <span class="kpi-icon-dot is-accent" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value-lead tnum" id="kpi-admin-total">--</div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Menunggu persetujuan</div>
-      <div class="kpi-value mono tnum" id="kpi-admin-pending" style="color:var(--accent);">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Menunggu persetujuan</div>
+        <span class="kpi-icon-dot is-warning" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="kpi-admin-pending" style="color:var(--accent-ink);">--</div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Akun aktif terverifikasi</div>
-      <div class="kpi-value mono tnum" id="kpi-admin-approved" style="color:var(--positive);">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Akun aktif terverifikasi</div>
+        <span class="kpi-icon-dot is-positive" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="kpi-admin-approved" style="color:var(--positive);">--</div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Pimpinan &amp; administrator</div>
-      <div class="kpi-value mono tnum" id="kpi-admin-privileged" style="color:var(--text);">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Pimpinan &amp; administrator</div>
+        <span class="kpi-icon-dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="kpi-admin-privileged">--</div>
     </div>
   </div>
 
-  <!-- Tab Garis Bawah Navigasi Sub-Modul (DESIGN.md §5.2) -->
-  <div class="tab-strip" style="margin-bottom:16px;">
-    <button type="button" class="tab-item active" id="tab-admin-users">User &amp; Hak Akses</button>
-    <button type="button" class="tab-item" id="tab-admin-audit">Audit Log</button>
+  <!-- Tab Segmented Pill -->
+  <div class="tab-strip">
+    <button type="button" class="tab-item active" id="tab-admin-users">Pengguna &amp; Hak Akses</button>
+    <button type="button" class="tab-item" id="tab-admin-audit">Riwayat Aktivitas</button>
   </div>
 
   <!-- Panel 1: Pengguna & Hak Akses -->
-  <div id="admin-pane-users">
+  <div id="admin-pane-users" style="display:flex; flex-direction:column; gap:16px;">
 
-    <!-- Antrean Persetujuan Pengguna Baru (Muncul jika ada pending) -->
-    <div id="admin-approval-section" class="card" style="margin-bottom:20px; border-color:var(--control); padding:16px 20px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <!-- Antrean Persetujuan Pengguna Baru -->
+    <div id="admin-approval-section" class="card card-flush" style="border-color:var(--accent-border);">
+      <div class="card-header" style="background-color:var(--accent-soft); border-bottom-color:var(--accent-border);">
         <div style="display:flex; align-items:center; gap:8px;">
-          <h2 style="font-size:14px; font-weight:700; color:var(--text); margin:0;">Antrean persetujuan akun</h2>
-          <span id="badge-admin-pending-count" class="badge badge-accent mono tnum">0</span>
+          <h2 class="card-title" style="color:var(--accent-ink);">Antrean persetujuan akun baru</h2>
+          <span id="badge-admin-pending-count" class="badge badge-accent tnum" style="background-color:#FFFFFF;">0</span>
         </div>
       </div>
 
-      <div class="table-wrap" style="border:none;">
+      <div class="table-wrap">
         <table class="table table-mobile-cards">
           <thead>
             <tr>
-              <th style="width:120px;">Waktu daftar</th>
+              <th style="width:125px;">Waktu daftar</th>
               <th style="min-width:220px;">Nama &amp; NIP pemohon</th>
               <th>Email kedinasan</th>
               <th style="min-width:170px;">Usulan peran &amp; divisi</th>
@@ -78,24 +98,24 @@
     <!-- Filter & Toolbar Pengguna -->
     <div class="filter-bar">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1;">
-        <input type="text" id="admin-user-search" class="form-control-md" placeholder="Cari nama, NIP, atau email..." style="width:260px;" aria-label="Cari nama, NIP, atau email pengguna">
-        <select id="admin-user-filter-role" class="form-control-md" style="width:180px;" aria-label="Filter peran pengguna">
-          <option value="">Semua peran (Role)</option>
+        <input type="text" id="admin-user-search" class="form-control-md" placeholder="Cari nama, NIP, atau email..." style="width:270px;" aria-label="Cari nama, NIP, atau email pengguna">
+        <select id="admin-user-filter-role" class="form-control-md" style="width:185px;" aria-label="Filter peran pengguna">
+          <option value="">Semua peran</option>
           <option value="SUPERADMIN">Super Administrator</option>
           <option value="DIREKTUR">Direktur Armada</option>
           <option value="KADIV">Katimja Awak</option>
           <option value="STAF">Staf Pengawakan</option>
         </select>
-        <select id="admin-user-filter-status" class="form-control-md" style="width:160px;" aria-label="Filter status pengguna">
+        <select id="admin-user-filter-status" class="form-control-md" style="width:165px;" aria-label="Filter status pengguna">
           <option value="">Semua status</option>
-          <option value="APPROVED">Aktif (Approved)</option>
+          <option value="APPROVED">Aktif</option>
           <option value="PENDING">Menunggu</option>
           <option value="REJECTED">Ditolak</option>
           <option value="NONAKTIF">Nonaktif</option>
         </select>
       </div>
       <div>
-        <span id="admin-user-total-info" class="mono tnum" style="font-size:12px; color:var(--muted);">0 pengguna</span>
+        <span id="admin-user-total-info" class="badge badge-neutral tnum">0 pengguna</span>
       </div>
     </div>
 
@@ -125,20 +145,19 @@
 
   </div>
 
-  <!-- Panel 2: Catatan Audit Integritas -->
-  <div id="admin-pane-audit" class="hidden">
-    <!-- Filter & Toolbar Audit -->
+  <!-- Panel 2: Riwayat Aktivitas -->
+  <div id="admin-pane-audit" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
     <div class="filter-bar">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1;">
-        <input type="text" id="admin-audit-search" class="form-control-md" placeholder="Cari ID pengguna, tabel target, atau kata kunci..." style="width:300px;" aria-label="Cari catatan audit">
-        <select id="admin-audit-filter-aksi" class="form-control-md" style="width:160px;" aria-label="Filter jenis aksi audit">
+        <input type="text" id="admin-audit-search" class="form-control-md" placeholder="Cari pelaku, tabel target, atau keterangan..." style="width:310px;" aria-label="Cari catatan audit">
+        <select id="admin-audit-filter-aksi" class="form-control-md" style="width:170px;" aria-label="Filter jenis aksi audit">
           <option value="">Semua aksi</option>
-          <option value="INSERT">INSERT (Tambah)</option>
-          <option value="UPDATE">UPDATE (Ubah)</option>
-          <option value="DELETE">DELETE (Hapus)</option>
-          <option value="LOGIN">LOGIN</option>
-          <option value="APPROVE">APPROVE</option>
-          <option value="REJECT">REJECT</option>
+          <option value="INSERT">Tambah data</option>
+          <option value="UPDATE">Ubah data</option>
+          <option value="DELETE">Hapus / anulir</option>
+          <option value="LOGIN">Masuk sistem</option>
+          <option value="APPROVE">Persetujuan</option>
+          <option value="REJECT">Penolakan</option>
         </select>
         <select id="admin-audit-limit" class="form-control-md" style="width:140px;" aria-label="Batas baris audit log">
           <option value="100">100 baris</option>
@@ -147,27 +166,26 @@
         </select>
       </div>
       <div>
-        <span id="admin-audit-total-info" class="mono tnum" style="font-size:12px; color:var(--muted);">0 catatan</span>
+        <span id="admin-audit-total-info" class="badge badge-neutral tnum">0 catatan</span>
       </div>
     </div>
 
-    <!-- Tabel Catatan Audit -->
     <div class="card card-flush">
       <div class="table-wrap">
         <table class="table table-mobile-cards">
           <thead>
             <tr>
-              <th style="width:110px; white-space:nowrap;">Log ID</th>
+              <th style="width:110px; white-space:nowrap;">ID Catatan</th>
               <th style="width:150px; white-space:nowrap;">Waktu pencatatan</th>
               <th style="min-width:170px;">Pelaku aksi</th>
-              <th style="width:100px; text-align:center;">Aksi</th>
-              <th style="min-width:170px;">Tabel &amp; ID target</th>
+              <th style="width:105px; text-align:center;">Aksi</th>
+              <th style="min-width:175px;">Tabel &amp; ID target</th>
               <th style="min-width:220px;">Keterangan / rincian mutasi</th>
             </tr>
           </thead>
           <tbody id="admin-audit-tbody">
             <tr>
-              <td colspan="6" style="text-align:center; color:var(--muted); padding:32px 0;">Memuat audit log...</td>
+              <td colspan="6" style="text-align:center; color:var(--muted); padding:32px 0;">Memuat riwayat aktivitas...</td>
             </tr>
           </tbody>
         </table>
@@ -177,7 +195,7 @@
 
 </div>
 
-<!-- ── MODAL FORM UBAH PERAN & STATUS PENGGUNA (DESIGN.md §6.4) ── -->
+<!-- ── MODAL FORM UBAH PERAN & STATUS PENGGUNA ── -->
 <div id="modal-admin-user-edit" class="modal-overlay">
   <div class="modal-box" style="max-width:480px;">
     <div class="modal-header">
@@ -188,18 +206,17 @@
       <input type="hidden" id="edit-user-id" value="">
 
       <div class="modal-body">
-        <!-- Info ringkas pengguna -->
-        <div style="display:flex; align-items:center; gap:12px; padding:12px; background:var(--ground); border:1px solid var(--border); border-radius:var(--radius-control); margin-bottom:16px;">
-          <div class="avatar mono" id="edit-user-avatar" style="width:36px; height:36px; font-size:13px;">--</div>
+        <div style="display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--surface-subtle); border:1px solid var(--border); border-radius:12px; margin-bottom:16px;">
+          <div class="avatar" id="edit-user-avatar" style="width:38px; height:38px; font-size:13px;">--</div>
           <div style="overflow:hidden;">
-            <div style="font-size:13px; font-weight:600; color:var(--text);" id="edit-user-name">--</div>
-            <div class="mono tnum" style="font-size:11px; color:var(--muted);" id="edit-user-nip">--</div>
-            <div style="font-size:11px; color:var(--muted);" id="edit-user-email">--</div>
+            <div style="font-size:13.5px; font-weight:600; color:var(--text);" id="edit-user-name">--</div>
+            <div class="mono tnum" style="font-size:11.5px; color:var(--muted);" id="edit-user-nip">--</div>
+            <div style="font-size:11.5px; color:var(--muted);" id="edit-user-email">--</div>
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="edit-user-role">Peran sistem (Role) <span style="color:var(--negative)">*</span></label>
+          <label class="form-label" for="edit-user-role">Peran sistem <span style="color:var(--negative)">*</span></label>
           <select id="edit-user-role" class="form-control-md" required>
             <option value="SUPERADMIN">Super Administrator (Akses Penuh)</option>
             <option value="DIREKTUR">Direktur Armada (Persetujuan &amp; Laporan)</option>
@@ -221,8 +238,8 @@
         <div class="form-group" style="margin-bottom:0;">
           <label class="form-label" for="edit-user-status">Status akun <span style="color:var(--negative)">*</span></label>
           <select id="edit-user-status" class="form-control-md" required>
-            <option value="APPROVED">Aktif (Approved)</option>
-            <option value="REJECTED">Ditolak (Rejected)</option>
+            <option value="APPROVED">Aktif</option>
+            <option value="REJECTED">Ditolak</option>
             <option value="NONAKTIF">Dinonaktifkan</option>
           </select>
         </div>
@@ -247,8 +264,8 @@
       <input type="hidden" id="reset-pwd-user-id" value="">
 
       <div class="modal-body">
-        <div style="font-size:13px; color:var(--text); margin-bottom:12px;">
-          Atur password baru untuk user: <strong id="reset-pwd-user-name">--</strong>
+        <div style="font-size:13.5px; color:var(--text); margin-bottom:12px;">
+          Atur password baru untuk pengguna: <strong id="reset-pwd-user-name">--</strong>
         </div>
 
         <div class="form-group" style="margin-bottom:0;">
@@ -259,7 +276,7 @@
 
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary-md" onclick="Modal.close('modal-admin-reset-pwd')">Batal</button>
-        <button type="submit" id="btn-admin-reset-submit" class="btn btn-negative-md">Update password</button>
+        <button type="submit" id="btn-admin-reset-submit" class="btn btn-negative-md">Perbarui password</button>
       </div>
     </form>
   </div>
@@ -277,12 +294,12 @@
       <input type="hidden" id="decide-action" value="APPROVED">
 
       <div class="modal-body">
-        <div style="font-size:13px; color:var(--text); margin-bottom:12px;" id="decide-prompt-text">
+        <div style="font-size:13.5px; color:var(--text); margin-bottom:12px;" id="decide-prompt-text">
           --
         </div>
 
         <div id="decide-role-group" class="form-group">
-          <label class="form-label" for="decide-role">Penetapan peran (Role)</label>
+          <label class="form-label" for="decide-role">Penetapan peran</label>
           <select id="decide-role" class="form-control-md">
             <option value="STAF">Staf Pengawakan</option>
             <option value="KADIV">Katimja Awak</option>
@@ -304,4 +321,3 @@
     </form>
   </div>
 </div>
-

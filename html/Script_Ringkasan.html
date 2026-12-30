@@ -217,7 +217,7 @@ var RingkasanView = (function () {
           '<div class="track-row">' +
             '<div class="track-head">' +
               '<span class="track-label">' + (KATEGORI_LABELS[cat] || cat) + '</span>' +
-              '<span class="track-numbers mono tnum">' +
+              '<span class="track-numbers tnum">' +
                 '<strong>' + Format.number(valPoa) + '</strong> / ' + Format.number(valKes) + ' (' + pct + '%)' +
               '</span>' +
             '</div>' +
@@ -269,9 +269,9 @@ var RingkasanView = (function () {
                 '<div class="mono tnum" style="font-size:12px; color:var(--muted);">' + Format.escape(s.nomorSertifikat || s.sertifikatId || '-') + '</div>' +
               '</td>' +
               '<td data-label="Masa berlaku">' +
-                '<div class="mono tnum" style="font-size:12px; color:var(--text);">' + Format.date(tgl) + '</div>' +
+                '<div class="tnum" style="font-size:12.5px; font-weight:500; color:var(--text);">' + Format.date(tgl) + '</div>' +
                 '<div style="font-size:12px;">' +
-                  (s.sisaHari < 0 ? '<span style="color:var(--negative); font-weight:500;">Lewat ' + Math.abs(s.sisaHari) + ' hari</span>' : '<span style="color:var(--warning); font-weight:500;">' + s.sisaHari + ' hari lagi</span>') +
+                  (s.sisaHari < 0 ? '<span style="color:var(--negative); font-weight:600;">Lewat ' + Math.abs(s.sisaHari) + ' hari</span>' : '<span style="color:var(--warning); font-weight:600;">' + s.sisaHari + ' hari lagi</span>') +
                 '</div>' +
               '</td>' +
               '<td data-label="Status" style="text-align:center;">' + Format.statusBadge(st === 'KEDALUWARSA' ? 'KEDALUWARSA' : 'SEGERA_HABIS') + '</td>' +
@@ -305,8 +305,8 @@ var RingkasanView = (function () {
         tbodySijil.innerHTML = previewKapal.map(function (k) {
           var klsLabel = String(k.kelasKapal || '').replace('_', ' ');
           var defisitHtml = (k.kekuranganKursi > 0)
-            ? '<span class="delta-down mono">-' + k.kekuranganKursi + ' kursi</span>'
-            : '<span style="color:var(--muted);" class="mono">0</span>';
+            ? '<span class="delta-down tnum">-' + k.kekuranganKursi + ' kursi</span>'
+            : '<span style="color:var(--muted);" class="tnum">0</span>';
 
           var kIdArg = Format.escape(k.kapalId || '');
           return (
@@ -316,8 +316,8 @@ var RingkasanView = (function () {
                 '<div class="cell-sub">' + Format.escape(k.pangkalanId) + '</div>' +
               '</td>' +
               '<td data-label="Kelas"><span class="badge badge-neutral">' + Format.escape(klsLabel) + '</span></td>' +
-              '<td data-label="Kebutuhan" class="text-right mono tnum">' + (k.kebutuhanMinimum || 0) + '</td>' +
-              '<td data-label="Terisi" class="text-right mono tnum"><strong>' + (k.jumlahAwakBertugas || 0) + '</strong></td>' +
+              '<td data-label="Kebutuhan" class="text-right tnum">' + (k.kebutuhanMinimum || 0) + '</td>' +
+              '<td data-label="Terisi" class="text-right tnum"><strong>' + (k.jumlahAwakBertugas || 0) + '</strong></td>' +
               '<td data-label="Defisit" class="text-right">' + defisitHtml + '</td>' +
               '<td data-label="Kelaikan" class="text-center">' + Format.statusBadge(k.statusOperasi) + '</td>' +
             '</tr>'
@@ -340,15 +340,15 @@ var RingkasanView = (function () {
             : String(kg.jenisKegiatan || '');
           return (
             '<div style="padding:12px 0; ' + borderBottom + '">' +
-              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; font-size:12px; color:var(--muted);">' +
-                '<span class="mono tnum">' + Format.date(kg.tanggalMulai) + '</span>' +
-                '<span style="color:var(--ink-secondary); font-weight:500;">' + Format.escape(jenisClean) + '</span>' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; font-size:12px;">' +
+                '<span class="badge badge-neutral tnum" style="height:22px; font-size:11px;">' + Format.date(kg.tanggalMulai) + '</span>' +
+                '<span class="badge badge-accent" style="height:22px; font-size:11px;">' + Format.escape(jenisClean) + '</span>' +
               '</div>' +
-              '<div style="font-size:13px; font-weight:500; color:var(--text); line-height:1.4;">' +
+              '<div style="font-size:13.5px; font-weight:600; color:var(--text); line-height:1.4;">' +
                 Format.escape(kg.judulKegiatan) +
               '</div>' +
               '<div style="font-size:12px; color:var(--muted); margin-top:4px;">' +
-                Format.escape(kg.wilayah) + ' · ' + Format.number(kg.jumlahPeserta) + ' peserta' +
+                Format.escape(kg.wilayah) + ' &middot; ' + Format.number(kg.jumlahPeserta) + ' peserta' +
               '</div>' +
             '</div>'
           );
@@ -368,13 +368,13 @@ var RingkasanView = (function () {
           var ideal = j.idealArmada !== undefined ? j.idealArmada : (j.kebutuhan || 0);
           var diff = j.selisih || 0;
           var diffHtml = diff < 0
-            ? '<span class="delta-down mono">' + diff + '</span>'
-            : (diff > 0 ? '<span class="delta-up mono">+' + diff + '</span>' : '<span class="mono" style="color:var(--muted);">0</span>');
+            ? '<span class="delta-down tnum">' + diff + '</span>'
+            : (diff > 0 ? '<span class="delta-up tnum">+' + diff + '</span>' : '<span class="tnum" style="color:var(--muted);">0</span>');
           return '<tr>' +
             '<td data-label="Kelompok jabatan" class="cell-primary">' + Format.escape(jbtName) + '</td>' +
-            '<td data-label="Dit. POA" class="text-right mono tnum" style="color:var(--accent-ink);">' + Format.number(j.poaPusat || 0) + '</td>' +
-            '<td data-label="Eksisting aktif" class="text-right mono tnum" style="font-weight:500;">' + Format.number(j.eksisting || 0) + '</td>' +
-            '<td data-label="Standar ideal" class="text-right mono tnum">' + (ideal > 0 ? Format.number(ideal) : '-') + '</td>' +
+            '<td data-label="Dit. POA" class="text-right tnum" style="color:var(--accent-ink); font-weight:600;">' + Format.number(j.poaPusat || 0) + '</td>' +
+            '<td data-label="Eksisting aktif" class="text-right tnum" style="font-weight:600;">' + Format.number(j.eksisting || 0) + '</td>' +
+            '<td data-label="Standar ideal" class="text-right tnum">' + (ideal > 0 ? Format.number(ideal) : '-') + '</td>' +
             '<td data-label="Selisih" class="text-right">' + diffHtml + '</td>' +
           '</tr>';
         }).join('');

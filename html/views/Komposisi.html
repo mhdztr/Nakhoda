@@ -1,14 +1,28 @@
 <!-- html/views/Komposisi.html — Sub-Modul A: Komposisi Awak Kapal Negara (AKN) -->
 <div id="view-komposisi" class="app-view hidden">
-  
-  <!-- Baris Judul & Temuan Data (DESIGN.md §5.1) -->
+
+  <!-- Baris Judul & Aksi Utama -->
   <div class="page-header">
     <div class="page-title-group">
       <h1 class="page-title">Komposisi Awak Kapal Negara (AKN)</h1>
-      <p class="page-subtitle">Agregat otomatis dari Direktori Awak &amp; SIKAP sesuai periode dipilih (mengubah data dilakukan lewat Direktori).</p>
     </div>
-    <div class="page-actions" style="flex-wrap:wrap;">
-      <select id="akn-filter-mode" class="form-control-md" style="width:165px;" aria-label="Mode periode komposisi AKN">
+    <div class="page-actions">
+      <button type="button" id="btn-akn-recalculate" class="btn btn-secondary-md" title="Hitung ulang komposisi langsung dari data Direktori Awak terbaru">
+        <svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        <span>Hitung ulang</span>
+      </button>
+      <button type="button" class="btn btn-primary-md" onclick="Router.navigate('direktori')">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Kelola Direktori Awak</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bilah Pemilih Periode & Kalender (Terpisah Rapi dari Judul) -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <span style="font-size:12.5px; font-weight:600; color:var(--ink-secondary); margin-right:2px;">Periode pelaporan:</span>
+      <select id="akn-filter-mode" class="form-control-md" style="width:170px;" aria-label="Mode periode komposisi AKN">
         <option value="WEEK">Minggu kalender</option>
         <option value="TW1">TW I (Jan - Mar)</option>
         <option value="TW2">TW II (Apr - Jun)</option>
@@ -23,33 +37,27 @@
         <option value="2026" selected>2026</option>
         <option value="2027">2027</option>
       </select>
-      <input type="date" id="akn-date-single" class="form-control-md mono" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;" style="width:146px;" aria-label="Pilih tanggal periode dari kalender">
+      <input type="date" id="akn-date-single" class="form-control-md" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;" style="width:152px;" aria-label="Pilih tanggal periode dari kalender">
       <div id="akn-date-range-wrap" class="hidden" style="display:flex; align-items:center; gap:6px;">
-        <input type="date" id="akn-date-start" class="form-control-md mono" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;" style="width:142px;" aria-label="Tanggal mulai dari kalender">
+        <input type="date" id="akn-date-start" class="form-control-md" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;" style="width:146px;" aria-label="Tanggal mulai dari kalender">
         <span style="font-size:12px; color:var(--muted);">s.d.</span>
-        <input type="date" id="akn-date-end" class="form-control-md mono" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;" style="width:142px;" aria-label="Tanggal selesai dari kalender">
+        <input type="date" id="akn-date-end" class="form-control-md" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;" style="width:146px;" aria-label="Tanggal selesai dari kalender">
       </div>
-      <span class="badge badge-neutral mono" id="akn-resolved-periode-pill">--</span>
-      <button type="button" id="btn-akn-recalculate" class="btn btn-secondary-md" title="Hitung ulang komposisi langsung dari data Direktori Awak terbaru">
-        <svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-        <span>Recalculate</span>
-      </button>
-      <button type="button" class="btn btn-primary-md" onclick="Router.navigate('direktori')">
-        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span>Kelola pegawai &rarr;</span>
-      </button>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="badge badge-accent tnum" id="akn-resolved-periode-pill">--</span>
     </div>
   </div>
 
-  <!-- Papan Matriks Komposisi 4 Kategori × 2 Lingkup -->
+  <!-- Papan Matriks Komposisi 4 Kategori x 2 Lingkup -->
   <div class="card card-flush">
     <div class="card-header">
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <h2 class="card-title">Papan kekuatan personil per kategori (4 kategori baku)</h2>
-        <span class="pill pill-neutral mono" id="akn-badge-periode-header">--</span>
+        <h2 class="card-title">Kekuatan personil per kategori kepegawaian</h2>
+        <span class="pill pill-neutral tnum" id="akn-badge-periode-header">--</span>
       </div>
-      <div class="mono" style="font-size:12px; color:var(--muted);">
-        Total PSDKP: <strong id="kpi-akn-keseluruhan" style="color:var(--text);">--</strong> · Dit. POA: <strong id="kpi-akn-poa" style="color:var(--accent-ink);">--</strong> <span id="kpi-akn-poa-pct"></span>
+      <div class="tnum" style="font-size:13px; color:var(--muted);">
+        Total PSDKP: <strong id="kpi-akn-keseluruhan" style="color:var(--text);">--</strong> &middot; Dit. POA: <strong id="kpi-akn-poa" style="color:var(--accent-ink);">--</strong> <span id="kpi-akn-poa-pct"></span>
       </div>
     </div>
 
@@ -57,11 +65,11 @@
       <table class="table table-mobile-cards">
         <thead>
           <tr>
-            <th style="min-width:200px;">Kategori kepegawaian</th>
+            <th style="min-width:210px;">Kategori kepegawaian</th>
             <th class="text-right" style="width:160px;">Pusat (Dit. POA)</th>
             <th class="text-right" style="width:160px;">Keseluruhan PSDKP</th>
-            <th style="width:220px;">Proporsi pusat</th>
-            <th class="text-right" style="width:120px;">Dinamika</th>
+            <th style="width:230px;">Proporsi pusat</th>
+            <th class="text-right" style="width:120px;">Perubahan</th>
           </tr>
         </thead>
         <tbody id="tbody-akn-matrix-display">
@@ -70,26 +78,26 @@
           </tr>
         </tbody>
         <tfoot>
-          <tr style="background-color:var(--ground); font-weight:600;">
+          <tr style="background-color:var(--surface-subtle); font-weight:700;">
             <td>Total kekuatan personil</td>
-            <td class="text-right mono tnum" id="tfoot-poa-total" style="color:var(--accent);">0</td>
-            <td class="text-right mono tnum" id="tfoot-kes-total">0</td>
+            <td class="text-right tnum" id="tfoot-poa-total" style="color:var(--accent-ink);">0</td>
+            <td class="text-right tnum" id="tfoot-kes-total">0</td>
             <td>
               <div class="track-bar">
                 <div class="track-fill" id="tfoot-ratio-bar" style="width:0%;"></div>
               </div>
             </td>
-            <td class="text-right mono tnum" id="tfoot-delta-total">0</td>
+            <td class="text-right tnum" id="tfoot-delta-total">0</td>
           </tr>
         </tfoot>
       </table>
     </div>
   </div>
 
-  <!-- Rekapitulasi Kekuatan per Kelompok Jabatan Awak (Eksisting vs Ideal Safe Manning) -->
+  <!-- Rekapitulasi Kekuatan per Kelompok Jabatan Awak -->
   <div class="card card-flush">
     <div class="card-header">
-      <h2 class="card-title">Postur kekuatan per jabatan awak (eksisting vs standar ideal)</h2>
+      <h2 class="card-title">Postur kekuatan per jabatan awak</h2>
       <span class="badge badge-neutral" id="akn-rekap-jabatan-meta">Agregat Direktori &amp; Safe Manning</span>
     </div>
     <div class="table-wrap">
@@ -101,7 +109,7 @@
             <th class="text-right" style="width:140px;">Eksisting aktif</th>
             <th class="text-right" style="width:160px;">Ideal safe manning</th>
             <th class="text-right" style="width:120px;">Selisih</th>
-            <th class="text-center" style="width:130px;">Ketercukupan</th>
+            <th class="text-center" style="width:140px;">Ketercukupan</th>
           </tr>
         </thead>
         <tbody id="akn-rekap-jabatan-tbody">
@@ -115,22 +123,22 @@
 
   <!-- Grid 2 Kolom: Grafik Tren 12 Periode & Riwayat Transaksi -->
   <div class="grid-2col">
-    
-    <!-- Grafik Garis Tren Multi-Periode (Charts.line — 1 Seri Utama Oranye) -->
+
+    <!-- Grafik Garis Tren Multi-Periode -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">Tren kekuatan Dit. POA (12 periode)</h2>
-        <span class="badge badge-neutral">Pusat</span>
+        <span class="badge badge-accent">Pusat</span>
       </div>
 
-      <div style="padding:10px 0;">
+      <div style="padding:8px 0;">
         <div id="akn-chart-container" style="width:100%; height:200px; display:flex; align-items:center; justify-content:center;">
           <span style="font-size:12px; color:var(--muted);">Memuat grafik tren...</span>
         </div>
       </div>
     </div>
 
-    <!-- Riwayat Transaksi & Audit Log Periode Ini (Read-only, tanpa revisi manual) -->
+    <!-- Riwayat Kalkulasi & Mutasi Periode -->
     <div class="card card-flush">
       <div class="card-header">
         <h2 class="card-title">Riwayat kalkulasi &amp; mutasi periode</h2>

@@ -1,7 +1,7 @@
-<!-- html/views/Kompetensi.html — Sub-Modul D: Register Sertifikasi STCW-F & Mesin Status Kedaluwarsa -->
+<!-- html/views/Kompetensi.html — Sub-Modul D: Register Sertifikasi STCW-F & BST -->
 <div id="view-kompetensi" class="app-view hidden">
-  
-  <!-- Baris Judul & Temuan Data (DESIGN.md §5.1) -->
+
+  <!-- Baris Judul & Aksi Utama -->
   <div class="page-header">
     <div class="page-title-group">
       <h1 class="page-title">Kompetensi &amp; Sertifikasi STCW-F</h1>
@@ -9,61 +9,81 @@
     <div class="page-actions">
       <button type="button" id="btn-kom-refresh" class="btn btn-secondary-md">
         <svg viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-        <span>Refresh</span>
+        <span>Muat ulang</span>
       </button>
       <button type="button" id="btn-kom-open-catat-new" class="btn btn-primary-md">
         <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        <span>Input sertifikat</span>
+        <span>Catat sertifikat</span>
       </button>
     </div>
   </div>
 
-  <!-- Strip KPI Satu Kontainer (DESIGN.md §5.3) -->
+  <!-- 4 Kartu KPI Terpisah -->
   <div class="kpi-container">
     <div class="kpi-col">
-      <div class="kpi-label">Total sertifikat terekam</div>
-      <div class="kpi-value-lead mono tnum" id="metric-cert-total">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Total sertifikat terekam</div>
+        <span class="kpi-icon-dot is-accent" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value-lead tnum" id="metric-cert-total">--</div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Sertifikat berlaku aman</div>
-      <div class="kpi-value mono tnum" id="metric-cert-berlaku" style="color:var(--positive);">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Sertifikat berlaku aman</div>
+        <span class="kpi-icon-dot is-positive" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="metric-cert-berlaku" style="color:var(--positive);">--</div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Segera habis (&le; 90 hari)</div>
-      <div class="kpi-value mono tnum" id="metric-cert-segera" style="color:var(--warning);">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Segera habis (&le; 90 hari)</div>
+        <span class="kpi-icon-dot is-warning" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="metric-cert-segera" style="color:var(--warning);">--</div>
     </div>
 
     <div class="kpi-col">
-      <div class="kpi-label">Sertifikat kedaluwarsa</div>
-      <div class="kpi-value mono tnum" id="metric-cert-expired" style="color:var(--negative);">--</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Sertifikat kedaluwarsa</div>
+        <span class="kpi-icon-dot is-negative" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value tnum" id="metric-cert-expired" style="color:var(--negative);">--</div>
     </div>
   </div>
 
-  <!-- Tab Garis Bawah Navigasi Sub-Modul (DESIGN.md §5.2) -->
-  <div class="tab-strip" style="margin-bottom:16px;">
+  <!-- Tab Segmented Pill Sub-Modul -->
+  <div class="tab-strip">
     <button type="button" id="tab-kom-antrean" class="tab-btn active">Prioritas revalidasi</button>
-    <button type="button" id="tab-kom-matriks" class="tab-btn">Compliance matrix personil</button>
+    <button type="button" id="tab-kom-matriks" class="tab-btn">Matriks kepatuhan personil</button>
   </div>
 
   <!-- PANE 1: ANTREAN TINDAK LANJUT REVALIDASI -->
   <div id="pane-kom-antrean" class="card card-flush">
     <div class="card-header">
       <h2 class="card-title">Daftar prioritas tindak lanjut sertifikat</h2>
-      <span class="pill pill-warning mono" id="kom-antrean-count-badge">0 sertifikat</span>
+      <span class="pill pill-warning tnum" id="kom-antrean-count-badge">0 sertifikat</span>
     </div>
 
     <div class="table-wrap">
       <table class="table table-mobile-cards">
         <thead>
           <tr>
-            <th style="width:120px;">Status masa</th>
+            <th style="width:130px;">Status masa</th>
             <th style="min-width:240px;">Personil awak kapal</th>
             <th>Nama pelatihan &amp; no. registrasi</th>
             <th style="width:130px;">Berlaku sampai</th>
             <th class="text-right" style="width:130px;">Sisa waktu</th>
-            <th class="text-center" style="width:130px;">Aksi</th>
+            <th class="text-center" style="width:120px;">Aksi</th>
           </tr>
         </thead>
         <tbody id="kom-antrean-tbody">
@@ -77,10 +97,9 @@
 
   <!-- PANE 2: MATRIKS KELENGKAPAN PER AWAK -->
   <div id="pane-kom-matriks" class="card card-flush hidden">
-    <!-- Bilah Filter MD -->
-    <div class="filter-bar" style="border:none; border-bottom:1px solid var(--border); border-radius:0;">
+    <div class="filter-bar" style="border:none; border-bottom:1px solid var(--rule); border-radius:0; box-shadow:none;">
       <div class="filter-group">
-        <select id="kom-matriks-filter-jabatan" class="form-control-md" style="width:200px;" aria-label="Filter kelompok jabatan STCW-F">
+        <select id="kom-matriks-filter-jabatan" class="form-control-md" style="width:210px;" aria-label="Filter kelompok jabatan STCW-F">
           <option value="">Semua kelompok jabatan</option>
           <option value="Nahkoda">Nahkoda</option>
           <option value="Mualim">Mualim</option>
@@ -97,7 +116,7 @@
         <button type="button" id="btn-kom-matriks-search" class="btn btn-secondary-md">Cari</button>
       </div>
       <div>
-        <span id="kom-matriks-total-info" class="mono" style="font-size:12px; color:var(--muted);">0 personil</span>
+        <span id="kom-matriks-total-info" class="badge badge-neutral tnum">0 personil</span>
       </div>
     </div>
 
@@ -114,35 +133,35 @@
         </thead>
         <tbody id="kom-matriks-tbody">
           <tr>
-            <td colspan="5" style="text-align:center; padding:32px 0; color:var(--muted);">Memuat compliance matrix...</td>
+            <td colspan="5" style="text-align:center; padding:32px 0; color:var(--muted);">Memuat matriks kepatuhan...</td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <!-- ── LEMBAR SAMPING RINCIAN MATRIKS AWAK (480PX) ── -->
+  <!-- ── POP-UP MODAL TENGAH: RINCIAN MATRIKS KOMPETENSI AWAK (DESIGN.md v2 §5.2) ── -->
   <div id="sheet-kom-overlay" class="sheet-overlay" onclick="Sheet.close('sheet-kom-panel', 'sheet-kom-overlay')"></div>
-  <aside id="sheet-kom-panel" class="sheet-panel hidden">
+  <div id="sheet-kom-panel" class="sheet-panel hidden" role="dialog" aria-modal="true" aria-labelledby="sheet-kom-nama">
     <div class="sheet-header">
       <div>
-        <div style="font-size:12px; font-weight:500; color:var(--muted);">Matriks STCW-F personil</div>
-        <h2 id="sheet-kom-nama" style="font-size:18px; font-weight:600; color:var(--text); margin-top:2px;">-</h2>
+        <div style="font-size:12px; font-weight:600; color:var(--accent-ink);">Matriks kompetensi &amp; STCW-F</div>
+        <h2 id="sheet-kom-nama" style="font-size:19px; font-weight:700; color:var(--text); margin:3px 0 0 0;">-</h2>
       </div>
-      <button type="button" class="modal-close" aria-label="Tutup panel rincian" onclick="Sheet.close('sheet-kom-panel', 'sheet-kom-overlay')">&times;</button>
+      <button type="button" class="modal-close" aria-label="Tutup pop-up rincian" onclick="Sheet.close('sheet-kom-panel', 'sheet-kom-overlay')">&times;</button>
     </div>
 
     <div class="sheet-body">
-      <div style="padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--rule);">
-        <div id="sheet-kom-jabatan" style="font-size:13px; font-weight:500; color:var(--text);">-</div>
-        <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-          NIP: <span id="sheet-kom-nip" class="mono">-</span> ·
-          Kelas Kapal: <span id="sheet-kom-kelas" class="mono">-</span>
+      <div style="background-color:var(--surface-subtle); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:18px;">
+        <div id="sheet-kom-jabatan" style="font-size:14px; font-weight:600; color:var(--text);">-</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:3px;">
+          NIP: <span id="sheet-kom-nip" class="mono">-</span> &middot;
+          Kelas Kapal: <span id="sheet-kom-kelas" style="font-weight:600; color:var(--ink-secondary);">-</span>
         </div>
-        <div style="margin-top:10px;" id="sheet-kom-persen-wrap">
-          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
-            <span>Kepatuhan kurikulum wajib</span>
-            <strong id="sheet-kom-persen-text" class="mono">0%</strong>
+        <div style="margin-top:12px;" id="sheet-kom-persen-wrap">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px;">
+            <span style="color:var(--ink-secondary); font-weight:500;">Kepatuhan kurikulum wajib</span>
+            <strong id="sheet-kom-persen-text" class="tnum" style="color:var(--text);">0%</strong>
           </div>
           <div class="track-bar">
             <div class="track-fill" id="sheet-kom-persen-bar" style="width:0%;"></div>
@@ -150,8 +169,8 @@
         </div>
       </div>
 
-      <div style="font-size:12px; font-weight:600; color:var(--muted); margin-bottom:10px;">Daftar butir sertifikat wajib &amp; keahlian:</div>
-      <div id="sheet-kom-items-list" style="display:flex; flex-direction:column; gap:8px;">
+      <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:10px;">Daftar butir sertifikat wajib &amp; keahlian</div>
+      <div id="sheet-kom-items-list" style="display:flex; flex-direction:column; gap:10px;">
         <div style="padding:20px 0; text-align:center; color:var(--muted); font-size:12px;">Memuat standar kompetensi...</div>
       </div>
     </div>
@@ -159,18 +178,15 @@
     <div class="sheet-footer">
       <button type="button" class="btn btn-secondary-md" onclick="Sheet.close('sheet-kom-panel', 'sheet-kom-overlay')">Tutup</button>
     </div>
-  </aside>
+  </div>
 
 </div>
 
-<!-- ── MODAL REKAM / REVALIDASI SERTIFIKAT (DESIGN.md §6.4) ── -->
+<!-- ── MODAL REKAM / REVALIDASI SERTIFIKAT ── -->
 <div id="modal-kom-save" class="modal-overlay">
   <div class="modal-box modal-box-lg">
     <div class="modal-header">
-      <div>
-        <div class="modal-title" id="modal-kom-title">Input / revalidasi sertifikat</div>
-        <div style="font-size:12px; color:var(--muted); margin-top:2px;">Mencatat sertifikasi kepelautan personil berdasarkan katalog SIKAP &amp; standar STCW-F.</div>
-      </div>
+      <div class="modal-title" id="modal-kom-title">Catat / revalidasi sertifikat</div>
       <button type="button" class="modal-close" aria-label="Tutup modal" onclick="Modal.close('modal-kom-save')">&times;</button>
     </div>
 
@@ -195,17 +211,17 @@
 
           <div id="kom-save-crew-selected-card" class="selected-crew-box hidden">
             <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-              <div id="kom-save-crew-avatar" class="avatar-sm" style="border-radius:3px; flex-shrink:0;">--</div>
+              <div id="kom-save-crew-avatar" class="avatar-sm" style="flex-shrink:0;">--</div>
               <div style="min-width:0; flex:1;">
                 <div id="kom-save-crew-name" class="cell-primary" style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
-                <div id="kom-save-crew-meta" class="cell-sub" style="font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
+                <div id="kom-save-crew-meta" class="cell-sub" style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
               </div>
             </div>
             <button type="button" id="btn-kom-change-crew" class="btn btn-secondary-sm" style="flex-shrink:0;">Ganti</button>
           </div>
         </div>
 
-        <!-- 2. Jenis Sertifikat / Diklat (Katalog SIKAP + Opsi Input Manual) -->
+        <!-- 2. Jenis Sertifikat / Diklat -->
         <div class="form-group">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <label class="form-label" for="kom-save-cert-search-input" style="margin-bottom:0;">Jenis sertifikat / diklat (data SIKAP)</label>
@@ -225,16 +241,16 @@
               <span id="kom-save-cert-code-badge" class="file-icon-badge" style="flex-shrink:0;">TRN</span>
               <div style="min-width:0; flex:1;">
                 <div id="kom-save-cert-name" class="cell-primary" style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
-                <div id="kom-save-cert-meta" class="cell-sub" style="font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
+                <div id="kom-save-cert-meta" class="cell-sub" style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
               </div>
             </div>
             <button type="button" id="btn-kom-change-cert" class="btn btn-secondary-sm" style="flex-shrink:0;">Ganti</button>
           </div>
 
           <!-- Input Manual Sertifikat di Luar Daftar SIKAP -->
-          <div id="kom-save-custom-cert-wrap" class="hidden" style="padding:12px; border:1px solid var(--border); border-radius:var(--radius-chip); background-color:var(--ground);">
+          <div id="kom-save-custom-cert-wrap" class="hidden" style="padding:14px; border:1px solid var(--border); border-radius:10px; background-color:var(--surface-subtle);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <span style="font-size:11px; font-weight:600; color:var(--text);">Input sertifikat tambahan (di luar daftar SIKAP)</span>
+              <span style="font-size:12px; font-weight:600; color:var(--text);">Input sertifikat tambahan (di luar daftar SIKAP)</span>
               <button type="button" id="btn-kom-back-catalog" class="btn btn-secondary-sm">Pilih dari daftar SIKAP</button>
             </div>
             <div class="form-grid-2">
@@ -266,23 +282,23 @@
         <div class="form-grid-2">
           <div class="form-group">
             <label class="form-label" for="kom-save-tgl-terbit">Tanggal terbit (pilih ikon kalender)</label>
-            <input type="date" id="kom-save-tgl-terbit" class="form-control-md mono" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;" required>
+            <input type="date" id="kom-save-tgl-terbit" class="form-control-md" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;" required>
           </div>
           <div class="form-group">
             <label class="form-label" for="kom-save-berlaku-sampai">Berlaku sampai (kosongkan jika permanen)</label>
-            <input type="date" id="kom-save-berlaku-sampai" class="form-control-md mono" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;">
+            <input type="date" id="kom-save-berlaku-sampai" class="form-control-md" onkeydown="if(event.key==='Tab'||event.key==='Escape')return true; return false;">
           </div>
         </div>
 
-        <!-- Berkas Bukti Evidence Upload (DESIGN.md §5.8) -->
+        <!-- Berkas Bukti Evidence Upload -->
         <div class="form-group">
-          <label class="form-label" for="kom-save-file">Upload scan sertifikat (PDF / JPG &le; 15 MB)</label>
+          <label class="form-label" for="kom-save-file">Unggah scan sertifikat (PDF / JPG &le; 15 MB)</label>
           <div class="upload-dropzone" id="kom-save-dropzone">
             <input type="file" id="kom-save-file" accept=".pdf,image/png,image/jpeg" style="display:none;">
             <div id="kom-save-file-prompt" class="dropzone-prompt">
-              <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--muted)" fill="none" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <div style="font-size:12px; font-weight:500; color:var(--text); margin-top:4px;">Klik untuk upload atau drag &amp; drop file sertifikat</div>
-              <div style="font-size:11px; color:var(--muted);">Format PDF, JPG, PNG (Maks 15 MB · Disimpan ke Google Drive satelit Nakhoda)</div>
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--accent)" fill="none" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <div style="font-size:12.5px; font-weight:600; color:var(--text); margin-top:4px;">Klik untuk unggah atau seret berkas sertifikat ke sini</div>
+              <div style="font-size:11.5px; color:var(--muted);">Format PDF, JPG, PNG (Maks 15 MB &middot; Disimpan ke Google Drive Nakhoda)</div>
             </div>
             <div id="kom-save-file-selected" class="dropzone-selected hidden">
               <div style="display:flex; align-items:center; gap:8px; min-width:0;">

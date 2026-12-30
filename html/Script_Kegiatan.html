@@ -230,17 +230,17 @@ var KegiatanView = (function () {
 
       var jenisLabel = JENIS_LABELS[keg.jenisKegiatan] || keg.jenisKegiatan;
       var wilayahPill = keg.wilayah
-        ? '<span style="display:inline-block; font-size:11px; padding:1px 6px; background:var(--surface); border:1px solid var(--border); border-radius:3px; color:var(--muted);">' + Format.escape(keg.wilayah) + '</span>'
+        ? '<span class="badge badge-neutral" style="height:20px; font-size:11px; padding:0 8px;">' + Format.escape(keg.wilayah) + '</span>'
         : '';
 
       var deskSnippet = keg.deskripsi
-        ? '<div style="font-size:11px; color:var(--muted); line-height:1.4; margin-top:2px; max-width:440px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + Format.escape(keg.deskripsi) + '</div>'
+        ? '<div style="font-size:12px; color:var(--muted); line-height:1.4; margin-top:3px; max-width:440px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + Format.escape(keg.deskripsi) + '</div>'
         : '';
 
       var evidenceHtml = '--';
       if (keg.evidenceCount > 0) {
-        evidenceHtml = '<span class="badge-neutral mono tnum" style="display:inline-flex; align-items:center; gap:4px; font-size:11px; padding:2px 6px;">' +
-          '<svg viewBox="0 0 24 24" style="width:11px; height:11px; stroke:currentColor; stroke-width:2; fill:none;"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>' +
+        evidenceHtml = '<span class="badge badge-accent tnum" style="display:inline-flex; align-items:center; gap:4px; font-size:11.5px;">' +
+          '<svg viewBox="0 0 24 24" style="width:12px; height:12px; stroke:currentColor; stroke-width:2; fill:none;"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>' +
           keg.evidenceCount +
           '</span>';
       }
@@ -260,16 +260,16 @@ var KegiatanView = (function () {
       html += '<tr style="' + (isVoid ? 'opacity:0.6;' : '') + '">' +
         '<td>' + statusBadgeHtml + '</td>' +
         '<td>' +
-          '<div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">' +
-            '<span class="mono tnum" style="font-size:11px; color:var(--muted);">' + Format.date(keg.tanggalMulai) + '</span>' +
+          '<div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">' +
+            '<span class="tnum" style="font-size:12px; font-weight:500; color:var(--muted);">' + Format.date(keg.tanggalMulai) + '</span>' +
             wilayahPill +
           '</div>' +
-          '<div class="cell-primary" style="font-size:13px; font-weight:600; color:var(--text);">' + Format.escape(keg.judulKegiatan) + '</div>' +
+          '<div class="cell-primary">' + Format.escape(keg.judulKegiatan) + '</div>' +
           deskSnippet +
         '</td>' +
-        '<td><span style="font-size:12px; color:var(--text);">' + Format.escape(jenisLabel) + '</span></td>' +
-        '<td><span class="mono tnum" style="font-size:12px; color:var(--text);">' + dateDisplay + '</span></td>' +
-        '<td style="text-align:right;"><span class="mono tnum" style="font-size:13px; font-weight:600; color:var(--text);">' + Format.number(keg.jumlahPeserta) + '</span> <span style="font-size:11px; color:var(--muted);">org</span></td>' +
+        '<td><span style="font-size:12.5px; font-weight:500; color:var(--ink-secondary);">' + Format.escape(jenisLabel) + '</span></td>' +
+        '<td><span class="tnum" style="font-size:12.5px; color:var(--text);">' + dateDisplay + '</span></td>' +
+        '<td style="text-align:right;"><span class="tnum" style="font-size:13.5px; font-weight:700; color:var(--text);">' + Format.number(keg.jumlahPeserta) + '</span> <span style="font-size:12px; color:var(--muted);">org</span></td>' +
         '<td style="text-align:center;">' + evidenceHtml + '</td>' +
         '<td style="text-align:right;">' + actions + '</td>' +
       '</tr>';
@@ -402,40 +402,40 @@ var KegiatanView = (function () {
         }
 
         var bHtml = voidInfo +
-          '<div style="display:flex; flex-direction:column; gap:16px;">' +
-            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-control);">' +
-              '<div>' +
-                '<div style="font-size:11px; color:var(--muted);">Jenis pembinaan</div>' +
-                '<div style="font-size:12px; font-weight:600; color:var(--text);">' + Format.escape(jenisLabel) + '</div>' +
+          '<div style="display:flex; flex-direction:column; gap:18px;">' +
+            '<div class="popup-info-grid">' +
+              '<div class="popup-info-tile">' +
+                '<div class="popup-info-label">Jenis pembinaan</div>' +
+                '<div class="popup-info-value">' + Format.escape(jenisLabel) + '</div>' +
               '</div>' +
-              '<div>' +
-                '<div style="font-size:11px; color:var(--muted);">Wilayah pangkalan</div>' +
-                '<div style="font-size:12px; font-weight:600; color:var(--text);">' + (Format.escape(k.Wilayah) || '—') + '</div>' +
+              '<div class="popup-info-tile">' +
+                '<div class="popup-info-label">Wilayah pangkalan</div>' +
+                '<div class="popup-info-value">' + (Format.escape(k.Wilayah) || '&mdash;') + '</div>' +
               '</div>' +
-              '<div>' +
-                '<div style="font-size:11px; color:var(--muted);">Jadwal pelaksanaan</div>' +
-                '<div class="mono tnum" style="font-size:12px; font-weight:600; color:var(--text);">' + Format.date(k.TanggalMulai) + (k.TanggalSelesai && k.TanggalSelesai !== k.TanggalMulai ? ' &ndash; ' + Format.date(k.TanggalSelesai) : '') + '</div>' +
+              '<div class="popup-info-tile">' +
+                '<div class="popup-info-label">Jadwal pelaksanaan</div>' +
+                '<div class="popup-info-value tnum">' + Format.date(k.TanggalMulai) + (k.TanggalSelesai && k.TanggalSelesai !== k.TanggalMulai ? ' &ndash; ' + Format.date(k.TanggalSelesai) : '') + '</div>' +
               '</div>' +
-              '<div>' +
-                '<div style="font-size:11px; color:var(--muted);">Jumlah peserta</div>' +
-                '<div class="mono tnum" style="font-size:12px; font-weight:600; color:var(--text);">' + Format.number(k.JumlahPeserta) + ' personil</div>' +
+              '<div class="popup-info-tile">' +
+                '<div class="popup-info-label">Jumlah peserta</div>' +
+                '<div class="popup-info-value tnum">' + Format.number(k.JumlahPeserta) + ' personil</div>' +
               '</div>' +
             '</div>' +
 
             '<div>' +
-              '<div style="font-size:12px; font-weight:600; color:var(--text); margin-bottom:6px;">Ringkasan notula &amp; pembahasan</div>' +
-              '<div style="font-size:12px; line-height:1.6; color:var(--text); padding:12px; background:var(--ground); border:1px solid var(--border); border-radius:var(--radius-control); white-space:pre-wrap;">' +
+              '<div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px;">Ringkasan notula &amp; pembahasan</div>' +
+              '<div style="font-size:13px; line-height:1.65; color:var(--text); padding:14px 16px; background:var(--surface-subtle); border:1px solid var(--border); border-radius:12px; white-space:pre-wrap;">' +
                 (Format.escape(k.Deskripsi) || 'Tidak ada notula terlampir.') +
               '</div>' +
             '</div>' +
 
             '<div>' +
-              '<div style="font-size:12px; font-weight:600; color:var(--text); margin-bottom:6px;">Dokumen bukti tersimpan</div>' +
+              '<div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px;">Dokumen bukti tersimpan</div>' +
               filesHtml +
             '</div>' +
 
-            '<div style="font-size:11px; color:var(--muted); border-top:1px solid var(--border); padding-top:12px;">' +
-              'Perekam: ' + Format.escape(k.SubmittedBy || '—') + ' · Dicatat pada ' + Format.date(k.Timestamp) +
+            '<div style="font-size:12px; color:var(--muted); border-top:1px solid var(--rule); padding-top:12px;">' +
+              'Dicatat oleh <strong style="color:var(--ink-secondary);">' + Format.escape(k.SubmittedBy || '&mdash;') + '</strong> pada ' + Format.date(k.Timestamp) +
             '</div>' +
           '</div>';
 
