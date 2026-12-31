@@ -135,5 +135,5 @@
 **Status:** Selesai
 
 **Pencapaian:**
-- Inisialisasi repositori Nakhoda dengan konfigurasi clasp (`1WJimi2JBFXG8_wsgS9K74Z5ztO-Y037NbLAJ-LquiNCwtq7Bvh-uXcc6`).
+- Inisialisasi repositori Nakhoda dengan konfigurasi clasp (Script ID dikonfigurasi di `.clasp.json` lokal).
 - Penyiapan repositori lokal awal dan struktur berkas dasar.

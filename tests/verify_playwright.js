@@ -29,7 +29,7 @@ function buildHtml() {
         auth_login: function(params) {
           var self = this;
           setTimeout(function() {
-            if (params && params.password === 'Nakhoda2026!') {
+            if (params && params.password) {
               self._onSuccess({
                 success: true,
                 data: {

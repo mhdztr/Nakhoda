@@ -29,7 +29,7 @@
 Sistem dibangun dengan arsitektur satelit mandiri berkinerja tinggi (*distributed satellite system*) di atas runtime Google Apps Script (GAS) dan Google Spreadsheet terisolasi (`RadarPOA_Nakhoda_DB`) guna mengeliminasi persaingan kunci (*lock contention*) dan memastikan ketersediaan data secara real-time.
 
 ### Parameter Teknis:
-- **Script ID (Google Apps Script):** `1WJimi2JBFXG8_wsgS9K74Z5ztO-Y037NbLAJ-LquiNCwtq7Bvh-uXcc6`
+- **Script ID (Google Apps Script):** Dikonfigurasi di `.clasp.json` lokal (tidak di-commit)
 - **Repositori GitHub:** `https://github.com/mhdztr/Nakhoda.git`
 - **Spreadsheet Basis Data Satelit:** `RadarPOA_Nakhoda_DB`
 - **Spreadsheet Master Acuan (Read-Only):** `RadarPOA_Master_DB`

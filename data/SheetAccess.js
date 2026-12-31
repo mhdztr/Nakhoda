@@ -116,6 +116,19 @@ function _ensureDefaultUsersSeeded(usersSheet) {
   }
 }
 
+function _resolveBootstrapPassword(propKey) {
+  try {
+    if (typeof PropertiesService !== 'undefined') {
+      var props = PropertiesService.getScriptProperties();
+      var val = String(props.getProperty(propKey) || props.getProperty('INIT_DEFAULT_PASSWORD') || '').trim();
+      if (val) return val;
+    }
+  } catch (e) {}
+  return (typeof Utilities !== 'undefined' && typeof Utilities.getUuid === 'function')
+    ? ('Init-' + Utilities.getUuid().slice(0, 12))
+    : ('Init-' + Math.random().toString(36).slice(2, 14));
+}
+
 function _appendDefaultUsers(usersSheet) {
   var now = new Date();
   var defaultUsers = [
@@ -124,7 +137,7 @@ function _appendDefaultUsers(usersSheet) {
       'Nama': 'Super Administrator Nakhoda',
       'Email': 'superadmin@nakhoda.go.id',
       'NIP': '198501012010011001',
-      'PasswordHash': hashPassword('Nakhoda2026!'),
+      'PasswordHash': hashPassword(_resolveBootstrapPassword('INIT_SUPERADMIN_PASSWORD')),
       'DivisiID': DIVISI_ID.AWAK,
       'Role': ROLE.SUPERADMIN,
       'Status': USER_STATUS.APPROVED,
@@ -137,7 +150,7 @@ function _appendDefaultUsers(usersSheet) {
       'Nama': 'Ketua Timja Pengawakan',
       'Email': 'katimja.awak@nakhoda.go.id',
       'NIP': '198207152006041002',
-      'PasswordHash': hashPassword('Katimja2026!'),
+      'PasswordHash': hashPassword(_resolveBootstrapPassword('INIT_KATIMJA_PASSWORD')),
       'DivisiID': DIVISI_ID.AWAK,
       'Role': ROLE.KADIV,
       'Status': USER_STATUS.APPROVED,
@@ -150,7 +163,7 @@ function _appendDefaultUsers(usersSheet) {
       'Nama': 'Staf Pengawakan Armada',
       'Email': 'staf.awak@nakhoda.go.id',
       'NIP': '199402102019021003',
-      'PasswordHash': hashPassword('StafAwak2026!'),
+      'PasswordHash': hashPassword(_resolveBootstrapPassword('INIT_STAF_PASSWORD')),
       'DivisiID': DIVISI_ID.AWAK,
       'Role': ROLE.STAF,
       'Status': USER_STATUS.APPROVED,
